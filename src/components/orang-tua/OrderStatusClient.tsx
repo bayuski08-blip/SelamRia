@@ -235,7 +235,7 @@ export default function OrderStatusClient() {
                         Kode Akses Keluarga Aktif
                       </span>
                       <span className="text-[13px] font-bold text-[#1A6E65]">
-                        Semua 18 bab PAUD · TK A · TK B siap dimainkan
+                        Semua 27 bab PAUD · TK A · TK B siap dimainkan
                       </span>
                     </div>
 

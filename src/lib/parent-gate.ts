@@ -37,7 +37,7 @@ export const FAMILY_PACKAGES: FamilyPackageTier[] = [
     durationLabel: "30 hari",
     priceIdr: 29000,
     priceFormatted: "Rp29.000",
-    summary: "Akses penuh 18 bab PAUD, TK A, dan TK B selama 30 hari.",
+    summary: "Akses penuh 27 bab PAUD, TK A, dan TK B selama 30 hari.",
   },
   {
     id: "semester",

@@ -6,7 +6,9 @@ import { useRouter } from "next/navigation";
 import type { DiveClassPlace, MockChapter } from "@/data/dive-map";
 import {
   getBantuQuestionsForChapter,
+  pickVariedSessionQuestions,
   type BantuOption,
+  type BantuQuestion,
 } from "@/data/bantu-questions";
 import {
   ChapterObjectIllustration,
@@ -58,7 +60,11 @@ export default function BantuPageClient({
   } = useDiveLocalState();
   const isChapterLocked = chapter.isLockedMock && !familyAccessActive;
   const { isSpeaking } = useSpeechStatus();
-  const questions = getBantuQuestionsForChapter(chapter);
+  const [questions, setQuestions] = useState<BantuQuestion[]>(() =>
+    getBantuQuestionsForChapter(chapter)
+      .filter((q) => !q.isBackup)
+      .slice(0, 6)
+  );
 
   const savedProgress = bantuProgressByChapter[chapter.id];
   const questionIndex = Math.max(
@@ -83,13 +89,26 @@ export default function BantuPageClient({
 
   useEffect(() => {
     let active = true;
-    fetch(`/api/chapters/${encodeURIComponent(chapter.id)}/bantu`)
+    fetch(`/api/chapters/${encodeURIComponent(chapter.id)}/bantu`, {
+      cache: "no-store",
+    })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data) => {
-        if (active && typeof data?.recordedAudioUrl === "string") {
-          setRecordedAudioUrl(data.recordedAudioUrl);
+      .then(
+        (
+          data: {
+            recordedAudioUrl?: string | null;
+            questions?: BantuQuestion[];
+          } | null
+        ) => {
+          if (!active || !data) return;
+          if (typeof data.recordedAudioUrl === "string") {
+            setRecordedAudioUrl(data.recordedAudioUrl);
+          }
+          if (Array.isArray(data.questions) && data.questions.length > 0) {
+            setQuestions(data.questions);
+          }
         }
-      })
+      )
       .catch(() => {});
     return () => {
       active = false;
@@ -432,7 +451,7 @@ export default function BantuPageClient({
 
               <button
                 type="button"
-                onClick={() => {
+                onClick={async () => {
                   resetBantuChapterProgress(chapter.id);
                   void fetch(
                     `/api/chapters/${encodeURIComponent(chapter.id)}/bantu/progress`,
@@ -443,6 +462,35 @@ export default function BantuPageClient({
                   setFeedback(null);
                   setSolvedCurrent(false);
                   playBubbleChime(soundOn, 1);
+
+                  try {
+                    const freshRes = await fetch(
+                      `/api/chapters/${encodeURIComponent(chapter.id)}/bantu?fresh=1`,
+                      { cache: "no-store" }
+                    );
+                    if (freshRes.ok) {
+                      const freshData = (await freshRes.json()) as {
+                        questions?: BantuQuestion[];
+                      };
+                      if (
+                        Array.isArray(freshData.questions) &&
+                        freshData.questions.length > 0
+                      ) {
+                        setQuestions(freshData.questions);
+                        return;
+                      }
+                    }
+                  } catch {
+                    // Fallback to local picker below
+                  }
+
+                  setQuestions((prev) =>
+                    pickVariedSessionQuestions(
+                      getBantuQuestionsForChapter(chapter),
+                      prev.map((q) => q.id),
+                      6
+                    )
+                  );
                 }}
                 className="sr-tap-btn inline-flex min-h-[64px] cursor-pointer items-center justify-center rounded-full border-2 border-[#0E7C9B]/35 bg-white px-6 py-3 text-[17px] font-extrabold text-[#0E2F44] hover:border-[#0E7C9B]"
               >

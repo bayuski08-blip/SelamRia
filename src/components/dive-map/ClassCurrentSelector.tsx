@@ -252,7 +252,7 @@ export default function ClassCurrentSelector({
                         onClick={onJumpToChapters}
                         className="sr-tap-btn inline-flex min-h-[64px] w-full cursor-pointer items-center justify-center gap-2 rounded-full bg-[#F2A03D] px-6 py-3 text-[17px] font-extrabold text-[#3A2000] shadow-[0_6px_0_-2px_#B96D12] sm:w-auto"
                       >
-                        <span>Lihat 6 Bab {cls.ageGroup}</span>
+                        <span>Lihat 9 Bab {cls.ageGroup}</span>
                         <svg
                           width="20"
                           height="20"

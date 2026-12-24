@@ -25,7 +25,7 @@ export const SCREEN_MOCK_NARRATIONS: Record<
       "Hai, aku Duma! Selamat datang di SelamRia. Yuk, pilih teman selam dan kelasmu untuk mulai menyelam!",
     buttonCues: {
       mulaiMenyelam: "Yuk, kita selam bersama ke jalur arus pilihan kelas!",
-      pilihKelas: "Ketuk pulau atau kapal selam untuk melihat enam bab hewan laut.",
+      pilihKelas: "Ketuk pulau atau kapal selam untuk melihat sembilan bab hewan laut.",
       pilihAvatar: "Pilih sahabat laut kesukaanmu sebagai teman menyelam.",
     },
   },
@@ -33,7 +33,7 @@ export const SCREEN_MOCK_NARRATIONS: Record<
     screenKind: "kelas",
     screenLabel: "Peta Bab Kelas",
     defaultVoiceText:
-      "Ini enam sahabat laut di kelasmu. Ketuk hewan laut untuk membuka empat kegiatan serunya!",
+      "Ini sembilan sahabat laut di kelasmu. Ketuk hewan laut untuk membuka empat kegiatan serunya!",
     buttonCues: {
       bukaBab: "Ayo masuk ke halaman bab dan lihat empat benda laut besar!",
       babTerkunci:
@@ -48,7 +48,7 @@ export const SCREEN_MOCK_NARRATIONS: Record<
     buttonCues: {
       intip: "Ayo intip lewat teropong untuk mengenal materi dengan cerita bergambar!",
       "utak-atik": "Sentuh dan geser benda di peti mainan sesuka hatimu!",
-      bantu: "Ayo bantu enam sahabat laut dengan tenang, tanpa skor dan tanpa hukuman.",
+      bantu: "Ayo bantu sahabat laut dengan tenang, tanpa skor dan tanpa hukuman.",
       jurnal: "Buka Buku Kerang Jurnal untuk melihat stiker dan pujian Duma!",
     },
   },

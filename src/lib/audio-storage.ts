@@ -1,5 +1,9 @@
 import fs from "node:fs";
 import path from "node:path";
+import { getAllMockChapters } from "@/data/dive-map";
+import { getBantuQuestionsForChapter } from "@/data/bantu-questions";
+import { getIntipSlidesForChapter } from "@/data/intip-lessons";
+import { getJurnalEntryForChapter } from "@/data/jurnal-entries";
 import { SCREEN_MOCK_NARRATIONS } from "@/data/mock-narration";
 import {
   ORIGINAL_SOUND_EFFECT_LIST,
@@ -64,10 +68,37 @@ export function ensureOriginalAudioAssets(): {
     };
   });
 
+  const allChapters = getAllMockChapters();
+  const chapterManifests = allChapters.map((ch) => ({
+    chapterId: ch.id,
+    levelId: ch.classId,
+    title: ch.title,
+    intip: getIntipSlidesForChapter(ch).map((s) => ({
+      slideId: s.id,
+      audioUrl: `/api/audio/intip/${s.id}`,
+      narration: s.narration,
+    })),
+    bantu: getBantuQuestionsForChapter(ch).map((q) => ({
+      questionId: q.id,
+      isBackup: q.isBackup,
+      audioUrl: `/api/audio/bantu/${q.id}`,
+      voicePrompt: q.voicePrompt,
+    })),
+    jurnal: (() => {
+      const j = getJurnalEntryForChapter(ch);
+      return {
+        animalAudioUrl: `/api/audio/jurnal/${ch.id}?kind=animal`,
+        praiseAudioUrl: `/api/audio/jurnal/${ch.id}?kind=praise`,
+        dumaPraiseVoice: j.dumaPraiseVoice,
+      };
+    })(),
+  }));
+
   const manifestDir = path.join(/*turbopackIgnore: true*/ AUDIO_ROOT, "narration");
   const manifestPath = path.join(/*turbopackIgnore: true*/ manifestDir, "manifest.json");
   const manifestPayload = {
-    version: 1,
+    version: 3,
+    chapterCount: allChapters.length,
     lang: "id-ID",
     originalOnly: true,
     noFailureBuzzers: true,
@@ -85,6 +116,7 @@ export function ensureOriginalAudioAssets(): {
       expectedStaticFile: `/audio/narration/screens/${screen.screenKind}.wav`,
       defaultVoiceText: screen.defaultVoiceText,
     })),
+    chapters: chapterManifests,
   };
 
   fs.writeFileSync(manifestPath, JSON.stringify(manifestPayload, null, 2), "utf8");

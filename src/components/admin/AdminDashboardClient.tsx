@@ -166,7 +166,7 @@ export default function AdminDashboardClient() {
                   {serverChapterCount ?? chapters.length} Bab
                 </strong>
                 <p className="mt-1 text-[13px] font-bold text-[#4A6B80]">
-                  Tersebar di PAUD, TK A, dan TK B (masing-masing 6 bab &amp; 6 soal Bantu).
+                  Tersebar di PAUD, TK A, dan TK B (masing-masing 9 bab dengan bank soal bervariasi).
                 </p>
               </div>
             )}

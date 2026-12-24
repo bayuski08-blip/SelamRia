@@ -45,16 +45,9 @@ export default function PetaPenyelamanClient() {
   const [parentOpen, setParentOpen] = useState(false);
   const [startedNotice, setStartedNotice] = useState<string | null>(null);
   const [gentleNotice, setGentleNotice] = useState<string | null>(null);
-  const [catalogStatusMap, setCatalogStatusMap] = useState<
-    Record<
-      string,
-      {
-        publishStatus?: ChapterPublishStatus;
-        scriptVersion?: number;
-        isFreeTrial?: boolean;
-      }
-    >
-  >({});
+  const [liveClassChapters, setLiveClassChapters] = useState<MockChapter[] | null>(
+    null
+  );
 
   useEffect(() => {
     let active = true;
@@ -65,6 +58,16 @@ export default function PetaPenyelamanClient() {
           data: {
             chapters?: Array<{
               id: string;
+              levelId: DiveClassId;
+              sortOrder: number;
+              title: string;
+              themeKey?: string | null;
+              characterName?: string | null;
+              animalName: string;
+              animalKind: MockChapter["animalKind"];
+              habitatNote: string;
+              voiceText: string;
+              stickerLabel?: string | null;
               publishStatus?: ChapterPublishStatus;
               scriptVersion?: number;
               isFreeTrial?: boolean;
@@ -72,22 +75,26 @@ export default function PetaPenyelamanClient() {
           } | null
         ) => {
           if (!active || !data?.chapters) return;
-          const nextMap: Record<
-            string,
-            {
-              publishStatus?: ChapterPublishStatus;
-              scriptVersion?: number;
-              isFreeTrial?: boolean;
-            }
-          > = {};
-          for (const ch of data.chapters) {
-            nextMap[ch.id] = {
-              publishStatus: ch.publishStatus,
-              scriptVersion: ch.scriptVersion,
-              isFreeTrial: ch.isFreeTrial,
-            };
-          }
-          setCatalogStatusMap(nextMap);
+          setLiveClassChapters(
+            data.chapters.map((ch) => ({
+              id: ch.id,
+              classId: ch.levelId,
+              sortOrder: ch.sortOrder,
+              title: ch.title,
+              themeKey: ch.themeKey ?? ch.id,
+              characterName: ch.characterName ?? ch.animalName,
+              animalName: ch.animalName,
+              animalKind: ch.animalKind,
+              habitatNote: ch.habitatNote,
+              voiceText: ch.voiceText,
+              isFreeTrial: Boolean(ch.isFreeTrial),
+              isLockedMock: !ch.isFreeTrial,
+              doneParts: 0,
+              stickerLabel: ch.stickerLabel ?? null,
+              publishStatus: ch.publishStatus ?? "terbit",
+              scriptVersion: ch.scriptVersion ?? 1,
+            }))
+          );
         }
       )
       .catch(() => {});
@@ -105,18 +112,13 @@ export default function PetaPenyelamanClient() {
     ANIMAL_AVATARS.find((a) => a.id === avatarId) ?? ANIMAL_AVATARS[0];
   const activeClass =
     DIVE_CLASSES.find((c) => c.id === classId) ?? DIVE_CLASSES[0];
+  const baseChaptersForClass = liveClassChapters
+    ? liveClassChapters
+        .filter((ch) => ch.classId === classId)
+        .sort((a, b) => a.sortOrder - b.sortOrder)
+    : MOCK_CHAPTERS[classId] ?? [];
   const chapters = applyProgressToChapters(
-    (MOCK_CHAPTERS[classId] ?? []).map((ch) => {
-      const live = catalogStatusMap[ch.id];
-      return live
-        ? {
-            ...ch,
-            publishStatus: live.publishStatus ?? ch.publishStatus,
-            scriptVersion: live.scriptVersion ?? ch.scriptVersion,
-            isFreeTrial: live.isFreeTrial ?? ch.isFreeTrial,
-          }
-        : ch;
-    }),
+    baseChaptersForClass,
     completedPartsByChapter,
     familyAccessActive
   );

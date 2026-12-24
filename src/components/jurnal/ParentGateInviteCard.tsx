@@ -157,7 +157,7 @@ export default function ParentGateInviteCard({
               Ajak Orang Tua Melihat Paket Keluarga
             </h2>
             <p className="mt-1 text-[16px] font-bold text-[#5C3607]">
-              Semua 18 bab di Pantai Dangkal, Taman Karang, dan Laut Biru bisa dibuka lewat Gerbang Orang Tua.
+              Semua 27 bab di Pantai Dangkal, Taman Karang, dan Laut Biru bisa dibuka lewat Gerbang Orang Tua.
             </p>
           </div>
 
@@ -293,7 +293,7 @@ export default function ParentGateInviteCard({
         ) : (
           <div className="mt-4">
             <p className="text-[15px] font-bold text-[#4A6B80]">
-              Satu akses keluarga membuka seluruh 18 bab di PAUD, TK A, dan TK B tanpa iklan dan tanpa data pribadi anak.
+              Satu akses keluarga membuka seluruh 27 bab di PAUD, TK A, dan TK B tanpa iklan dan tanpa data pribadi anak.
             </p>
 
             <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">

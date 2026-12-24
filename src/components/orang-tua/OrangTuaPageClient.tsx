@@ -33,7 +33,7 @@ export default function OrangTuaPageClient() {
                 Selamat Datang di Area Orang Tua
               </h1>
               <p className="mt-1 text-[16px] font-semibold text-[#4A6B80]">
-                Kelola akses keluarga untuk membuka semua 18 bab di PAUD, TK A, dan TK B — tanpa meminta data pribadi anak.
+                Kelola akses keluarga untuk membuka semua 27 bab di PAUD, TK A, dan TK B — tanpa meminta data pribadi anak.
               </p>
             </div>
 

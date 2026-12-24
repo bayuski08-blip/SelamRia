@@ -9,6 +9,7 @@ import {
   resolveMediaUploadsRoot,
 } from "@/db/bootstrap.mjs";
 import { recordAdminAudit, requireAdminRoles } from "@/lib/admin-auth";
+import { recomputeSingleChapterReadiness } from "@/lib/chapter-readiness";
 
 const ALLOWED_PARTS = new Set([
   "intip",
@@ -209,6 +210,8 @@ export async function POST(
       uploadedByAdminId: auth.admin.id,
     });
 
+    const readiness = await recomputeSingleChapterReadiness(chapterId);
+
     await recordAdminAudit({
       adminUserId: auth.admin.id,
       actorName: auth.admin.name,
@@ -222,6 +225,7 @@ export async function POST(
     return NextResponse.json(
       {
         ok: true,
+        readiness,
         asset: {
           id,
           chapterId,

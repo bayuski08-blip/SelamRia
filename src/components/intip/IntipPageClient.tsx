@@ -3,7 +3,10 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { DiveClassPlace, MockChapter } from "@/data/dive-map";
-import { getIntipSlidesForChapter } from "@/data/intip-lessons";
+import {
+  getIntipSlidesForChapter,
+  type IntipSlide,
+} from "@/data/intip-lessons";
 import { OceanBackdrop } from "@/components/dive-map/OceanIllustrations";
 import OceanHeader from "@/components/dive-map/OceanHeader";
 import DengarLagiButton from "@/components/suara/DengarLagiButton";
@@ -36,7 +39,9 @@ export default function IntipPageClient({
     useDiveLocalState();
   const isChapterLocked = chapter.isLockedMock && !familyAccessActive;
   const { isSpeaking } = useSpeechStatus();
-  const slides = getIntipSlidesForChapter(chapter);
+  const [slides, setSlides] = useState<IntipSlide[]>(() =>
+    getIntipSlidesForChapter(chapter)
+  );
   const [slideIndex, setSlideIndex] = useState(0);
   const [recordedAudioUrl, setRecordedAudioUrl] = useState<string | null>(null);
 
@@ -46,11 +51,22 @@ export default function IntipPageClient({
       cache: "no-store",
     })
       .then((res) => (res.ok ? res.json() : null))
-      .then((data: { recordedAudioUrl?: string | null } | null) => {
-        if (active && data?.recordedAudioUrl) {
-          setRecordedAudioUrl(data.recordedAudioUrl);
+      .then(
+        (
+          data: {
+            recordedAudioUrl?: string | null;
+            slides?: IntipSlide[];
+          } | null
+        ) => {
+          if (!active || !data) return;
+          if (data.recordedAudioUrl) {
+            setRecordedAudioUrl(data.recordedAudioUrl);
+          }
+          if (Array.isArray(data.slides) && data.slides.length > 0) {
+            setSlides(data.slides);
+          }
         }
-      })
+      )
       .catch(() => { });
     return () => {
       active = false;

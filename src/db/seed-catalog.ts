@@ -7,6 +7,7 @@ import {
 import { getIntipSlidesForChapter } from "@/data/intip-lessons";
 import { getBantuQuestionsForChapter } from "@/data/bantu-questions";
 import { getJurnalEntryForChapter } from "@/data/jurnal-entries";
+import { getUtakAtikConfigForChapter } from "@/data/utak-atik-sandbox";
 import { PARENT_PLANS } from "@/data/parent-area";
 import { ACTIVITY_SHEETS } from "@/data/activity-sheets";
 import { ADMIN_ROLE_PROFILES } from "@/data/admin-mock";
@@ -18,6 +19,7 @@ import {
   adminAuditLogs,
   adminUsers,
   chapterParts,
+  chapterReadinessChecks,
   chapters,
   db,
   intipLessons,
@@ -30,9 +32,12 @@ import {
   plans,
   questionOptions,
   questions,
+  utakAtikItems,
+  utakAtikSets,
 } from "@/db";
 import { hashAccessCode } from "@/lib/access-grant";
 import { hashAdminPassword } from "@/lib/admin-password";
+import { computeAndPersistAllChapterReadiness } from "@/lib/chapter-readiness";
 
 let seededPromise: Promise<void> | null = null;
 
@@ -80,22 +85,30 @@ export async function runCatalogSeed(): Promise<void> {
     const existingMedia = await db
       .select({ id: mediaAssets.id })
       .from(mediaAssets);
+    const existingUtakSets = await db
+      .select({ id: utakAtikSets.id })
+      .from(utakAtikSets);
+    const existingReadiness = await db
+      .select({ id: chapterReadinessChecks.id })
+      .from(chapterReadinessChecks);
     const existingDemoViny = await db
       .select({ id: parents.id, username: parents.username })
       .from(parents)
       .where(eq(parents.email, "vinykusbinawati26@gmail.com"))
       .limit(1);
     if (
-      existingChapters.length >= 18 &&
-      existingLessons.length >= 54 &&
-      existingQuestions.length >= 108 &&
-      existingJurnal.length >= 18 &&
+      existingChapters.length >= 27 &&
+      existingLessons.length >= 81 &&
+      existingQuestions.length >= 270 &&
+      existingJurnal.length >= 27 &&
+      existingUtakSets.length >= 27 &&
+      existingReadiness.length >= 27 &&
       existingPlans.length >= 4 &&
       existingSheets.length >= 6 &&
       existingAdmins.length >= 3 &&
       existingAdmins.every((a) => Boolean(a.username)) &&
       existingLegal.length >= 4 &&
-      existingMedia.length >= 36 &&
+      existingMedia.length >= 54 &&
       existingDemoViny.length >= 1 &&
       Boolean(existingDemoViny[0]?.username)
     ) {
@@ -130,6 +143,8 @@ export async function runCatalogSeed(): Promise<void> {
         id: ch.id,
         levelId: ch.classId,
         title: ch.title,
+        themeKey: ch.themeKey,
+        characterName: ch.characterName,
         animalName: ch.animalName,
         animalKind: ch.animalKind,
         habitatNote: ch.habitatNote,
@@ -140,11 +155,20 @@ export async function runCatalogSeed(): Promise<void> {
       })
       .onConflictDoNothing();
 
+    // Ensure Plan 3 themeKey/characterName exist on previously seeded 18 chapters
+    await db
+      .update(chapters)
+      .set({
+        themeKey: ch.themeKey,
+        characterName: ch.characterName,
+      })
+      .where(eq(chapters.id, ch.id));
+
     for (let pIdx = 0; pIdx < CHAPTER_OBJECTS.length; pIdx += 1) {
       const part = CHAPTER_OBJECTS[pIdx];
       const audioUrl =
         part.kind === "intip"
-          ? `/api/audio/intip/${ch.id}-1`
+          ? `/api/audio/intip/${ch.id}-slide-1`
           : part.kind === "bantu"
           ? `/api/audio/bantu/${ch.id}-q1`
           : null;
@@ -173,6 +197,7 @@ export async function runCatalogSeed(): Promise<void> {
           id: slide.id,
           chapterId: ch.id,
           sortOrder: sIdx + 1,
+          settingKey: slide.settingKey,
           title: slide.title,
           shortLine: slide.shortLine,
           narration: slide.narration,
@@ -184,49 +209,151 @@ export async function runCatalogSeed(): Promise<void> {
         })
         .onConflictDoNothing();
     }
+
+    // Seed chapter-specific Utak-atik grouping sandbox (Plan 3 A4)
+    const utakCfg = getUtakAtikConfigForChapter(ch);
+    const utakSetId = `utak-${ch.id}`;
+    await db
+      .insert(utakAtikSets)
+      .values({
+        id: utakSetId,
+        chapterId: ch.id,
+        introNarration: utakCfg.introNarration,
+        shortPrompt: utakCfg.shortPrompt,
+        zonesJson: JSON.stringify(utakCfg.zones),
+      })
+      .onConflictDoNothing();
+
+    const existingSetItems = await db
+      .select({ id: utakAtikItems.id })
+      .from(utakAtikItems)
+      .where(eq(utakAtikItems.setId, utakSetId));
+    if (existingSetItems.length === 0) {
+      for (let uIdx = 0; uIdx < utakCfg.items.length; uIdx += 1) {
+        const item = utakCfg.items[uIdx];
+        await db
+          .insert(utakAtikItems)
+          .values({
+            id: item.id,
+            setId: utakSetId,
+            label: item.label,
+            kind: item.kind,
+            colorTag: item.colorTag,
+            groupLabel: item.colorTag,
+            sizeScale: String(item.sizeScale),
+            pitchOffset: item.pitchOffset,
+            voiceReaction: item.voiceReaction,
+            initialZoneId: item.initialZoneId,
+            sortOrder: uIdx + 1,
+          })
+          .onConflictDoNothing();
+      }
+    }
+
     const bantuList = getBantuQuestionsForChapter(ch);
     for (const q of bantuList) {
       const mappedOrderIds = q.targetOrderIds?.map((oid) => `${q.id}:${oid}`);
-      await db
-        .insert(questions)
-        .values({
-          id: q.id,
-          chapterId: ch.id,
-          sortOrder: q.sortOrder,
-          type: q.type,
-          helpedAnimal: q.helpedAnimal,
-          helpedAnimalName: q.helpedAnimalName,
-          shortPrompt: q.shortPrompt,
-          voicePrompt: q.voicePrompt,
-          promptAudioUrl: `/api/audio/bantu/${q.id}`,
-          praiseFeedback: q.praiseFeedback,
-          gentleRetryFeedback: q.gentleRetryFeedback,
-          targetCount: q.targetCount ?? null,
-          targetSyllablesJson: q.targetSyllables
-            ? JSON.stringify(q.targetSyllables)
-            : null,
-          targetOrderIdsJson: mappedOrderIds
-            ? JSON.stringify(mappedOrderIds)
-            : null,
-        })
-        .onConflictDoNothing();
+      const [existingQ] = await db
+        .select({ id: questions.id, topic: questions.topic })
+        .from(questions)
+        .where(eq(questions.id, q.id))
+        .limit(1);
 
-      for (let oIdx = 0; oIdx < q.options.length; oIdx += 1) {
-        const opt = q.options[oIdx];
+      if (!existingQ) {
         await db
-          .insert(questionOptions)
+          .insert(questions)
           .values({
-            id: `${q.id}:${opt.id}`,
-            questionId: q.id,
-            label: opt.label,
-            animalKind: opt.animalKind,
-            imageUrl: null,
-            sizeScale: opt.sizeScale ? String(opt.sizeScale) : null,
-            syllable: opt.syllable ?? null,
-            sortOrder: oIdx + 1,
-            isCorrect: opt.isCorrect,
+            id: q.id,
+            chapterId: ch.id,
+            sortOrder: q.sortOrder,
+            type: q.type,
+            topic: q.topic,
+            difficulty: q.difficulty,
+            isActive: q.isActive,
+            isBackup: q.isBackup,
+            variantGroup: q.variantGroup,
+            helpedAnimal: q.helpedAnimal,
+            helpedAnimalName: q.helpedAnimalName,
+            shortPrompt: q.shortPrompt,
+            voicePrompt: q.voicePrompt,
+            promptAudioUrl: `/api/audio/bantu/${q.id}`,
+            praiseFeedback: q.praiseFeedback,
+            gentleRetryFeedback: q.gentleRetryFeedback,
+            targetCount: q.targetCount ?? null,
+            targetSyllablesJson: q.targetSyllables
+              ? JSON.stringify(q.targetSyllables)
+              : null,
+            targetOrderIdsJson: mappedOrderIds
+              ? JSON.stringify(mappedOrderIds)
+              : null,
           })
           .onConflictDoNothing();
+
+        for (let oIdx = 0; oIdx < q.options.length; oIdx += 1) {
+          const opt = q.options[oIdx];
+          await db
+            .insert(questionOptions)
+            .values({
+              id: `${q.id}:${opt.id}`,
+              questionId: q.id,
+              label: opt.label,
+              animalKind: opt.animalKind,
+              imageUrl: null,
+              sizeScale: opt.sizeScale ? String(opt.sizeScale) : null,
+              syllable: opt.syllable ?? null,
+              sortOrder: oIdx + 1,
+              isCorrect: opt.isCorrect,
+            })
+            .onConflictDoNothing();
+        }
+      } else if (!existingQ.topic) {
+        // Backfill Plan 3 metadata + varied chapter-specific question copy onto pre-Plan-3 rows
+        await db
+          .update(questions)
+          .set({
+            type: q.type,
+            topic: q.topic,
+            difficulty: q.difficulty,
+            isActive: q.isActive,
+            isBackup: q.isBackup,
+            variantGroup: q.variantGroup,
+            helpedAnimal: q.helpedAnimal,
+            helpedAnimalName: q.helpedAnimalName,
+            shortPrompt: q.shortPrompt,
+            voicePrompt: q.voicePrompt,
+            praiseFeedback: q.praiseFeedback,
+            gentleRetryFeedback: q.gentleRetryFeedback,
+            targetCount: q.targetCount ?? null,
+            targetSyllablesJson: q.targetSyllables
+              ? JSON.stringify(q.targetSyllables)
+              : null,
+            targetOrderIdsJson: mappedOrderIds
+              ? JSON.stringify(mappedOrderIds)
+              : null,
+          })
+          .where(eq(questions.id, q.id));
+
+        await db
+          .delete(questionOptions)
+          .where(eq(questionOptions.questionId, q.id));
+
+        for (let oIdx = 0; oIdx < q.options.length; oIdx += 1) {
+          const opt = q.options[oIdx];
+          await db
+            .insert(questionOptions)
+            .values({
+              id: `${q.id}:${opt.id}`,
+              questionId: q.id,
+              label: opt.label,
+              animalKind: opt.animalKind,
+              imageUrl: null,
+              sizeScale: opt.sizeScale ? String(opt.sizeScale) : null,
+              syllable: opt.syllable ?? null,
+              sortOrder: oIdx + 1,
+              isCorrect: opt.isCorrect,
+            })
+            .onConflictDoNothing();
+        }
       }
     }
 
@@ -521,4 +648,7 @@ export async function runCatalogSeed(): Promise<void> {
       .set({ username: demoParentUsername })
       .where(eq(parents.id, existingDemoParent.id));
   }
+
+  // Recompute readiness snapshot across all 27 chapters (Plan 3 C2)
+  await computeAndPersistAllChapterReadiness();
 }

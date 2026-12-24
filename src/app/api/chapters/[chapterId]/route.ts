@@ -1,6 +1,13 @@
 import { NextResponse, connection } from "next/server";
 import { asc, eq } from "drizzle-orm";
-import { chapterParts, chapters, db, levels } from "@/db";
+import {
+  chapterParts,
+  chapters,
+  db,
+  levels,
+  utakAtikItems,
+  utakAtikSets,
+} from "@/db";
 import { ensureCatalogSeeded } from "@/db/seed-catalog";
 
 export async function GET(
@@ -37,6 +44,57 @@ export async function GET(
       .where(eq(chapterParts.chapterId, chapter.id))
       .orderBy(asc(chapterParts.sortOrder));
 
+    const [utakSet] = await db
+      .select()
+      .from(utakAtikSets)
+      .where(eq(utakAtikSets.chapterId, chapter.id))
+      .limit(1);
+
+    let utakAtik: {
+      introNarration: string;
+      shortPrompt: string;
+      zones: unknown[];
+      items: Array<{
+        id: string;
+        label: string;
+        kind: string;
+        colorTag: string;
+        sizeScale: number;
+        pitchOffset: number;
+        voiceReaction: string;
+        initialZoneId: string;
+      }>;
+    } | null = null;
+
+    if (utakSet) {
+      const itemRows = await db
+        .select()
+        .from(utakAtikItems)
+        .where(eq(utakAtikItems.setId, utakSet.id))
+        .orderBy(asc(utakAtikItems.sortOrder));
+      let zones: unknown[] = [];
+      try {
+        zones = JSON.parse(utakSet.zonesJson) as unknown[];
+      } catch {
+        zones = [];
+      }
+      utakAtik = {
+        introNarration: utakSet.introNarration,
+        shortPrompt: utakSet.shortPrompt,
+        zones,
+        items: itemRows.map((it) => ({
+          id: it.id,
+          label: it.label,
+          kind: it.kind,
+          colorTag: it.colorTag,
+          sizeScale: Number(it.sizeScale) || 1,
+          pitchOffset: it.pitchOffset,
+          voiceReaction: it.voiceReaction,
+          initialZoneId: it.initialZoneId,
+        })),
+      };
+    }
+
     return NextResponse.json({
       level: level ?? null,
       chapter: {
@@ -46,6 +104,7 @@ export async function GET(
         isPublished: chapter.statusTerbit === "terbit",
       },
       parts,
+      utakAtik,
     });
   } catch (err) {
     console.error("GET /api/chapters/[chapterId] error:", err);

@@ -1,10 +1,11 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Link from "next/link";
 import type { DiveClassPlace, MockChapter } from "@/data/dive-map";
 import {
   getUtakAtikConfigForChapter,
+  type UtakAtikConfig,
   type UtakAtikToyItem,
 } from "@/data/utak-atik-sandbox";
 import {
@@ -52,7 +53,9 @@ export default function UtakAtikPageClient({
     useDiveLocalState();
   const isChapterLocked = chapter.isLockedMock && !familyAccessActive;
   const { isSpeaking } = useSpeechStatus();
-  const config = getUtakAtikConfigForChapter(chapter);
+  const [config, setConfig] = useState<UtakAtikConfig>(() =>
+    getUtakAtikConfigForChapter(chapter)
+  );
 
   const [itemZoneMap, setItemZoneMap] = useState<
     Record<string, UtakAtikToyItem["initialZoneId"]>
@@ -64,6 +67,31 @@ export default function UtakAtikPageClient({
   const [hoveredZoneId, setHoveredZoneId] = useState<DropZoneId | null>(null);
   const [trayResetPulse, setTrayResetPulse] = useState(false);
   const [playNote, setPlayNote] = useState<string>(config.shortPrompt);
+
+  useEffect(() => {
+    let active = true;
+    fetch(`/api/chapters/${encodeURIComponent(chapter.id)}`, {
+      cache: "no-store",
+    })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data: { utakAtik?: UtakAtikConfig | null } | null) => {
+        if (!active || !data?.utakAtik || data.utakAtik.items.length === 0) {
+          return;
+        }
+        const liveCfg = data.utakAtik;
+        setConfig(liveCfg);
+        setItemZoneMap(
+          Object.fromEntries(
+            liveCfg.items.map((it) => [it.id, it.initialZoneId])
+          )
+        );
+        setPlayNote(liveCfg.shortPrompt);
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+  }, [chapter.id]);
 
   const { markSpoken } = useAutoSpeakGuidance(config.introNarration, soundOn, {
     disabled: isChapterLocked,

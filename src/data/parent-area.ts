@@ -75,7 +75,7 @@ export const PARENT_PLANS: ParentPlanPackage[] = [
     durationDays: 30,
     priceIdr: 29000,
     priceLabel: "Rp29.000",
-    coverageLabel: "Semua 18 bab (PAUD, TK A, TK B)",
+    coverageLabel: "Semua 27 bab (PAUD, TK A, TK B)",
     highlights: [
       "Membuka penuh Pantai Dangkal, Taman Karang, dan Laut Biru",
       "Termasuk kode akses untuk dipakai di perangkat lain keluarga",
@@ -90,7 +90,7 @@ export const PARENT_PLANS: ParentPlanPackage[] = [
     durationDays: 180,
     priceIdr: 129000,
     priceLabel: "Rp129.000",
-    coverageLabel: "Semua 18 bab (PAUD, TK A, TK B)",
+    coverageLabel: "Semua 27 bab (PAUD, TK A, TK B)",
     badgeText: "Populer Keluarga",
     highlights: [
       "Pendampingan tenang 6 bulan penuh tanpa tagihan bulanan",
@@ -106,7 +106,7 @@ export const PARENT_PLANS: ParentPlanPackage[] = [
     durationDays: 365,
     priceIdr: 219000,
     priceLabel: "Rp219.000",
-    coverageLabel: "Semua 18 bab (PAUD, TK A, TK B)",
+    coverageLabel: "Semua 27 bab (PAUD, TK A, TK B)",
     badgeText: "Paling Hemat",
     highlights: [
       "Akses penuh satu tahun penuh untuk seluruh jenjang 3–6 tahun",
@@ -167,7 +167,7 @@ export const ORDER_STATUS_PRESENTATIONS: Record<
     label: "Lunas",
     shortMeaning: "Pembayaran diterima",
     nextStepText:
-      "Semua 18 bab aktif untuk keluarga! Kode akses tampil di layar ini dan salinannya dikirim ke email orang tua.",
+      "Semua 27 bab aktif untuk keluarga! Kode akses tampil di layar ini dan salinannya dikirim ke email orang tua.",
     badgeBg: "#D7F5EA",
     badgeText: "#0E4A36",
     borderColor: "#2BA699",

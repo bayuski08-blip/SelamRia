@@ -81,7 +81,7 @@ export async function POST(request: Request) {
       allChaptersUnlocked: true,
       email: result.email,
       endsAt: result.endsAt,
-      message: "Akses keluarga aktif! Seluruh 18 bab PAUD, TK A, dan TK B siap dimainkan tanpa data anak.",
+      message: "Akses keluarga aktif! Seluruh 27 bab PAUD, TK A, dan TK B siap dimainkan tanpa data anak.",
     });
 
     attachSessionCookie(res, sessionKey, isNew);

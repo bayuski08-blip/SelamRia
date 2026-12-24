@@ -649,6 +649,92 @@ export function SeaAnimalIllustration({
           <path d="M64 53 Q70 56 75 52" stroke="#0E2F44" strokeWidth="2.2" fill="none" strokeLinecap="round" />
         </g>
       )}
+
+      {kind === "dugong" && (
+        <g stroke="#4E748D" strokeWidth="2.2" strokeLinejoin="round">
+          <path d="M22 56 C10 46 8 38 14 48 C10 58 10 66 22 58 Z" fill="#7EA5BD" />
+          <ellipse cx="52" cy="54" rx="28" ry="20" fill="#8FB5CC" />
+          <ellipse cx="75" cy="58" rx="12" ry="9" fill="#B5D3E3" />
+          <circle cx="66" cy="47" r="2.8" fill="#0E2F44" stroke="none" />
+          <circle cx="65.2" cy="46.2" r="1" fill="#FFFFFF" stroke="none" />
+          <path d="M68 61 Q74 64 80 60" stroke="#0E2F44" strokeWidth="2" fill="none" strokeLinecap="round" />
+          <path d="M40 60 C46 66 56 66 62 60" stroke="#E87A61" strokeWidth="5" fill="none" strokeLinecap="round" />
+        </g>
+      )}
+
+      {kind === "belut-pita" && (
+        <g>
+          <path
+            d="M16 74 C24 38 42 74 52 44 C60 22 76 34 80 46"
+            fill="none"
+            stroke="#2B9FD9"
+            strokeWidth="14"
+            strokeLinecap="round"
+          />
+          <path
+            d="M18 70 C25 40 42 70 52 44 C59 25 74 34 78 44"
+            fill="none"
+            stroke="#F9C74F"
+            strokeWidth="5"
+            strokeLinecap="round"
+          />
+          <circle cx="76" cy="41" r="2.6" fill="#0E2F44" />
+          <circle cx="75.3" cy="40.3" r="0.9" fill="#FFFFFF" />
+        </g>
+      )}
+
+      {kind === "ikan-kupukupu" && (
+        <g stroke="#B87A14" strokeWidth="2" strokeLinejoin="round">
+          <path d="M22 50 L10 38 L10 62 Z" fill="#F29E38" />
+          <ellipse cx="52" cy="50" rx="26" ry="22" fill="#FFE066" />
+          <path d="M42 30 C44 43 44 57 42 70" stroke="#1E3A5F" strokeWidth="5" strokeLinecap="round" />
+          <path d="M58 29 C60 43 60 57 58 71" stroke="#1E3A5F" strokeWidth="5" strokeLinecap="round" />
+          <circle cx="70" cy="45" r="3" fill="#0E2F44" stroke="none" />
+          <circle cx="69.2" cy="44.2" r="1" fill="#FFFFFF" stroke="none" />
+          <path d="M72 54 Q76 57 80 53" stroke="#7C4D06" strokeWidth="2" fill="none" strokeLinecap="round" />
+        </g>
+      )}
+
+      {kind === "anjing-laut" && (
+        <g stroke="#5C6C7D" strokeWidth="2.2" strokeLinejoin="round">
+          <ellipse cx="50" cy="60" rx="26" ry="20" fill="#8D9FB3" />
+          <circle cx="52" cy="36" r="17" fill="#A5B7CA" />
+          <ellipse cx="52" cy="42" rx="8" ry="5.5" fill="#DCE6F0" stroke="none" />
+          <circle cx="45" cy="33" r="2.8" fill="#0E2F44" stroke="none" />
+          <circle cx="59" cy="33" r="2.8" fill="#0E2F44" stroke="none" />
+          <circle cx="52" cy="40" r="2.5" fill="#3B4754" stroke="none" />
+          <path d="M47 45 Q52 49 57 45" stroke="#0E2F44" strokeWidth="2" fill="none" strokeLinecap="round" />
+        </g>
+      )}
+
+      {kind === "nautilus" && (
+        <g stroke="#9D4E31" strokeWidth="2.2" strokeLinejoin="round">
+          <circle cx="48" cy="50" r="28" fill="#FAD7B8" />
+          <path
+            d="M48 50 C48 44 54 44 54 50 C54 58 42 58 42 48 C42 36 58 34 62 48 C65 62 44 70 32 58"
+            fill="none"
+            stroke="#DF7A57"
+            strokeWidth="4.2"
+            strokeLinecap="round"
+          />
+          <circle cx="72" cy="52" r="9" fill="#F29B7B" />
+          <circle cx="74" cy="50" r="2.5" fill="#0E2F44" stroke="none" />
+        </g>
+      )}
+
+      {kind === "hiu-paus" && (
+        <g stroke="#24577A" strokeWidth="2.2" strokeLinejoin="round">
+          <path d="M18 52 L8 34 L12 52 L8 70 Z" fill="#3D7EA6" />
+          <ellipse cx="54" cy="52" rx="34" ry="18" fill="#468AB5" />
+          <ellipse cx="56" cy="60" rx="26" ry="8" fill="#DDF2FC" stroke="none" />
+          <circle cx="38" cy="46" r="2.4" fill="#FFFFFF" stroke="none" />
+          <circle cx="48" cy="42" r="2.4" fill="#FFFFFF" stroke="none" />
+          <circle cx="58" cy="46" r="2.4" fill="#FFFFFF" stroke="none" />
+          <circle cx="46" cy="52" r="2" fill="#FFFFFF" stroke="none" />
+          <circle cx="74" cy="47" r="3" fill="#0E2F44" stroke="none" />
+          <path d="M72 56 Q79 59 84 55" stroke="#0E2F44" strokeWidth="2.2" fill="none" strokeLinecap="round" />
+        </g>
+      )}
     </svg>
   );
 }

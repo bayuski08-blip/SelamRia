@@ -34,7 +34,7 @@ export const levels = sqliteTable("levels", {
 });
 
 /**
- * Six sea-animal chapters per curriculum level (18 chapters total).
+ * Sea-animal chapters per curriculum level (Plan 3: 9 chapters per level = 27 chapters total).
  */
 export const chapters = sqliteTable("chapters", {
   id: text("id").primaryKey(),
@@ -42,6 +42,8 @@ export const chapters = sqliteTable("chapters", {
     .notNull()
     .references(() => levels.id, { onDelete: "cascade" }),
   title: text("title").notNull(),
+  themeKey: text("theme_key"),
+  characterName: text("character_name"),
   animalName: text("animal_name").notNull(),
   animalKind: text("animal_kind").notNull(),
   habitatNote: text("habitat_note").notNull(),
@@ -151,6 +153,7 @@ export const intipLessons = sqliteTable(
       .notNull()
       .references(() => chapters.id, { onDelete: "cascade" }),
     sortOrder: integer("sort_order").notNull(),
+    settingKey: text("setting_key"),
     title: text("title").notNull(),
     shortLine: text("short_line").notNull(),
     narration: text("narration").notNull(),
@@ -169,7 +172,43 @@ export const intipLessons = sqliteTable(
 );
 
 /**
- * Six voice-guided questions per chapter for the Bantu section.
+ * Chapter-specific Utak-atik grouping sandbox sets (Plan 3: unique per chapter).
+ */
+export const utakAtikSets = sqliteTable("utak_atik_sets", {
+  id: text("id").primaryKey(),
+  chapterId: text("chapter_id")
+    .notNull()
+    .unique()
+    .references(() => chapters.id, { onDelete: "cascade" }),
+  introNarration: text("intro_narration").notNull(),
+  shortPrompt: text("short_prompt").notNull(),
+  zonesJson: text("zones_json").notNull(),
+  updatedAt: integer("updated_at", { mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+/**
+ * Chapter-specific sea items inside an Utak-atik grouping sandbox.
+ */
+export const utakAtikItems = sqliteTable("utak_atik_items", {
+  id: text("id").primaryKey(),
+  setId: text("set_id")
+    .notNull()
+    .references(() => utakAtikSets.id, { onDelete: "cascade" }),
+  label: text("label").notNull(),
+  kind: text("kind").notNull(),
+  colorTag: text("color_tag").notNull(),
+  groupLabel: text("group_label"),
+  sizeScale: text("size_scale").notNull().default("1"),
+  pitchOffset: integer("pitch_offset").notNull().default(1),
+  voiceReaction: text("voice_reaction").notNull(),
+  initialZoneId: text("initial_zone_id").notNull().default("tray"),
+  sortOrder: integer("sort_order").notNull(),
+});
+
+/**
+ * Bank of voice-guided questions per chapter for the Bantu section (active + backup pool).
  */
 export const questions = sqliteTable(
   "questions",
@@ -178,8 +217,15 @@ export const questions = sqliteTable(
     chapterId: text("chapter_id")
       .notNull()
       .references(() => chapters.id, { onDelete: "cascade" }),
-    sortOrder: integer("sort_order").notNull(), // 1..6
+    sortOrder: integer("sort_order").notNull(),
     type: text("type").notNull(), // pilih_gambar | ketuk_hitung | pilih_jawaban | urutkan | ambil_sejumlah | susun_suku_kata
+    topic: text("topic"),
+    difficulty: integer("difficulty").notNull().default(1), // 1..3 balanced difficulty tier
+    isActive: integer("is_active", { mode: "boolean" }).notNull().default(true),
+    isBackup: integer("is_backup", { mode: "boolean" })
+      .notNull()
+      .default(false),
+    variantGroup: text("variant_group"),
     helpedAnimal: text("helped_animal").notNull(),
     helpedAnimalName: text("helped_animal_name").notNull(),
     shortPrompt: text("short_prompt").notNull(),
@@ -198,6 +244,24 @@ export const questions = sqliteTable(
     ),
   ]
 );
+
+/**
+ * Question serving history per device/session key (without child PII) used by the question picker
+ * to avoid serving identical questions consecutively when backup questions exist.
+ */
+export const questionServings = sqliteTable("question_servings", {
+  id: text("id").primaryKey(),
+  sessionKey: text("session_key").notNull(),
+  chapterId: text("chapter_id")
+    .notNull()
+    .references(() => chapters.id, { onDelete: "cascade" }),
+  questionId: text("question_id")
+    .notNull()
+    .references(() => questions.id, { onDelete: "cascade" }),
+  servedAt: integer("served_at", { mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
 
 /**
  * Options for each Bantu question (visual sea items, syllables, or size-scaled choices).
@@ -532,11 +596,15 @@ export const mediaAssets = sqliteTable("media_assets", {
     .references(() => chapters.id, { onDelete: "cascade" }),
   jenis: text("jenis").notNull(), // 'audio' | 'gambar'
   bagian: text("bagian").notNull(), // 'intip' | 'utak-atik' | 'bantu' | 'jurnal' | 'umum'
+  role: text("role"), // 'ilustrasi_intip' | 'stiker' | 'narasi_duma' | 'audio_bantu'
   kunci: text("kunci").notNull(),
   url: text("url").notNull(),
   durasiMs: integer("durasi_ms"),
   ukuranBytes: integer("ukuran_bytes"),
   checksum: text("checksum").notNull(),
+  isOriginal: integer("is_original", { mode: "boolean" })
+    .notNull()
+    .default(true),
   status: text("status").notNull().default("final"), // 'draf' | 'final'
   versi: integer("versi").notNull().default(1),
   uploadedByAdminId: text("uploaded_by_admin_id").references(
@@ -544,6 +612,32 @@ export const mediaAssets = sqliteTable("media_assets", {
     { onDelete: "set null" }
   ),
   createdAt: integer("created_at", { mode: "timestamp" })
+    .notNull()
+    .$defaultFn(() => new Date()),
+});
+
+/**
+ * Computed readiness snapshot per chapter for the Admin 27-chapter dashboard (C2).
+ */
+export const chapterReadinessChecks = sqliteTable("chapter_readiness_checks", {
+  id: text("id").primaryKey(),
+  chapterId: text("chapter_id")
+    .notNull()
+    .unique()
+    .references(() => chapters.id, { onDelete: "cascade" }),
+  hasIntip: integer("has_intip", { mode: "boolean" }).notNull().default(false),
+  hasUtakAtik: integer("has_utak_atik", { mode: "boolean" })
+    .notNull()
+    .default(false),
+  activeQuestionCount: integer("active_question_count").notNull().default(0),
+  backupQuestionCount: integer("backup_question_count").notNull().default(0),
+  hasIllustration: integer("has_illustration", { mode: "boolean" })
+    .notNull()
+    .default(false),
+  hasAudio: integer("has_audio", { mode: "boolean" }).notNull().default(false),
+  hasJurnal: integer("has_jurnal", { mode: "boolean" }).notNull().default(false),
+  isReady: integer("is_ready", { mode: "boolean" }).notNull().default(false),
+  checkedAt: integer("checked_at", { mode: "timestamp" })
     .notNull()
     .$defaultFn(() => new Date()),
 });

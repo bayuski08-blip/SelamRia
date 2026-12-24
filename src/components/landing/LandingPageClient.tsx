@@ -439,7 +439,7 @@ export default function LandingPageClient({
                   href={`/kelas/${cls.id}`}
                   className="sr-tap-btn mt-5 inline-flex min-h-[52px] items-center justify-center rounded-full border-2 border-[#0E7C9B] bg-[#F2F8FB] px-5 py-2.5 text-[15px] font-extrabold text-[#0E2F44] hover:bg-[#CBEBF6]"
                 >
-                  Lihat 6 Bab {cls.ageGroup}
+                  Lihat 9 Bab {cls.ageGroup}
                 </Link>
               </article>
             ))}

@@ -29,12 +29,7 @@ export default function ClassPageClient({ classId }: { classId: DiveClassId }) {
     familyAccessActive,
     completedPartsByChapter,
   } = useDiveLocalState();
-  const [catalogStatusMap, setCatalogStatusMap] = useState<
-    Record<
-      string,
-      { publishStatus?: ChapterPublishStatus; isFreeTrial?: boolean }
-    >
-  >({});
+  const [liveChapters, setLiveChapters] = useState<MockChapter[] | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -47,23 +42,43 @@ export default function ClassPageClient({ classId }: { classId: DiveClassId }) {
           data: {
             chapters?: Array<{
               id: string;
+              levelId: DiveClassId;
+              sortOrder: number;
+              title: string;
+              themeKey?: string | null;
+              characterName?: string | null;
+              animalName: string;
+              animalKind: MockChapter["animalKind"];
+              habitatNote: string;
+              voiceText: string;
+              stickerLabel?: string | null;
               publishStatus?: ChapterPublishStatus;
+              scriptVersion?: number;
               isFreeTrial?: boolean;
             }>;
           } | null
         ) => {
           if (!active || !data?.chapters) return;
-          const nextMap: Record<
-            string,
-            { publishStatus?: ChapterPublishStatus; isFreeTrial?: boolean }
-          > = {};
-          for (const ch of data.chapters) {
-            nextMap[ch.id] = {
-              publishStatus: ch.publishStatus,
-              isFreeTrial: ch.isFreeTrial,
-            };
-          }
-          setCatalogStatusMap(nextMap);
+          setLiveChapters(
+            data.chapters.map((ch) => ({
+              id: ch.id,
+              classId: ch.levelId,
+              sortOrder: ch.sortOrder,
+              title: ch.title,
+              themeKey: ch.themeKey ?? ch.id,
+              characterName: ch.characterName ?? ch.animalName,
+              animalName: ch.animalName,
+              animalKind: ch.animalKind,
+              habitatNote: ch.habitatNote,
+              voiceText: ch.voiceText,
+              isFreeTrial: Boolean(ch.isFreeTrial),
+              isLockedMock: !ch.isFreeTrial,
+              doneParts: 0,
+              stickerLabel: ch.stickerLabel ?? null,
+              publishStatus: ch.publishStatus ?? "terbit",
+              scriptVersion: ch.scriptVersion ?? 1,
+            }))
+          );
         }
       )
       .catch(() => {});
@@ -75,16 +90,9 @@ export default function ClassPageClient({ classId }: { classId: DiveClassId }) {
   const activeClass =
     DIVE_CLASSES.find((c) => c.id === classId) ?? DIVE_CLASSES[0];
   const chapters = applyProgressToChapters(
-    (MOCK_CHAPTERS[classId] ?? MOCK_CHAPTERS.paud).map((ch) => {
-      const live = catalogStatusMap[ch.id];
-      return live
-        ? {
-            ...ch,
-            publishStatus: live.publishStatus ?? ch.publishStatus,
-            isFreeTrial: live.isFreeTrial ?? ch.isFreeTrial,
-          }
-        : ch;
-    }),
+    (liveChapters ?? MOCK_CHAPTERS[classId] ?? MOCK_CHAPTERS.paud).sort(
+      (a, b) => a.sortOrder - b.sortOrder
+    ),
     completedPartsByChapter,
     familyAccessActive
   );

@@ -14,8 +14,14 @@ import type {
   BantuQuestionType,
 } from "@/data/bantu-questions";
 import type { IntipSlide } from "@/data/intip-lessons";
+import {
+  getUtakAtikConfigForChapter,
+  type UtakAtikConfig,
+  type UtakAtikToyItem,
+} from "@/data/utak-atik-sandbox";
 import AdminShell from "@/components/admin/AdminShell";
 import { SeaAnimalIllustration } from "@/components/dive-map/OceanIllustrations";
+import type { ChapterReadinessSnapshot } from "@/components/admin/AdminMateriClient";
 import {
   resolveChapterIntipSlides,
   resolveChapterQuestions,
@@ -52,6 +58,12 @@ const MEDIA_ANIMALS: SeaAnimalKind[] = [
   "kerang-mutiara",
   "pari-manta",
   "lobster",
+  "dugong",
+  "belut-pita",
+  "ikan-kupukupu",
+  "anjing-laut",
+  "nautilus",
+  "hiu-paus",
 ];
 
 export default function AdminChapterEditorClient({
@@ -63,12 +75,20 @@ export default function AdminChapterEditorClient({
   const chapter =
     chapters.find((c) => c.id === initialChapter.id) ?? initialChapter;
 
-  const [tab, setTab] = useState<"bantu" | "intip" | "aset">("bantu");
+  const [tab, setTab] = useState<"bantu" | "intip" | "utak-atik" | "aset">(
+    "bantu"
+  );
   const [questionsDraft, setQuestionsDraft] = useState<BantuQuestion[]>(() =>
     resolveChapterQuestions(chapter, questionsByChapter)
   );
   const [slidesDraft, setSlidesDraft] = useState<IntipSlide[]>(() =>
     resolveChapterIntipSlides(chapter, intipSlidesByChapter)
+  );
+  const [utakAtikDraft, setUtakAtikDraft] = useState<UtakAtikConfig>(() =>
+    getUtakAtikConfigForChapter(chapter)
+  );
+  const [readiness, setReadiness] = useState<ChapterReadinessSnapshot | null>(
+    null
   );
   const [activeQuestionIdx, setActiveQuestionIdx] = useState(0);
   const [saveMessage, setSaveMessage] = useState<string | null>(null);
@@ -113,7 +133,9 @@ export default function AdminChapterEditorClient({
               versiNaskah?: number;
             };
             intipSlides?: IntipSlide[];
+            utakAtik?: UtakAtikConfig | null;
             questions?: BantuQuestion[];
+            readiness?: ChapterReadinessSnapshot;
           } | null
         ) => {
           if (!active || !data) return;
@@ -123,8 +145,14 @@ export default function AdminChapterEditorClient({
           if (data.intipSlides && data.intipSlides.length > 0) {
             setSlidesDraft(data.intipSlides);
           }
+          if (data.utakAtik && data.utakAtik.items.length > 0) {
+            setUtakAtikDraft(data.utakAtik);
+          }
           if (data.questions && data.questions.length > 0) {
             setQuestionsDraft(data.questions);
+          }
+          if (data.readiness) {
+            setReadiness(data.readiness);
           }
         }
       )
@@ -179,10 +207,71 @@ export default function AdminChapterEditorClient({
   const activeQuestion =
     questionsDraft[activeQuestionIdx] ?? questionsDraft[0];
 
+  const activePoolCount = questionsDraft.filter((q) => !q.isBackup).length;
+  const backupPoolCount = questionsDraft.filter((q) => q.isBackup).length;
+
   function updateQuestion(patch: Partial<BantuQuestion>) {
     if (!activeQuestion) return;
     setQuestionsDraft((prev) =>
       prev.map((q, i) => (i === activeQuestionIdx ? { ...q, ...patch } : q))
+    );
+    setSaveMessage(null);
+  }
+
+  function handleAddBankQuestion(asBackup: boolean) {
+    const nextNum = questionsDraft.length + 1;
+    const defaultType: BantuQuestionType =
+      chapter.classId === "paud"
+        ? "pilih_gambar"
+        : chapter.classId === "tka"
+          ? "pilih_jawaban"
+          : "pilih_jawaban";
+    const newId = `${chapter.id}-${asBackup ? "b" : "q"}${Date.now().toString(36).slice(-4)}`;
+    const newQuestion: BantuQuestion = {
+      id: newId,
+      sortOrder: nextNum,
+      type: defaultType,
+      topic: chapter.themeKey ?? chapter.id,
+      difficulty: 2,
+      isActive: !asBackup,
+      isBackup: asBackup,
+      variantGroup: asBackup ? "cadangan-baru" : "tambahan",
+      helpedAnimal: chapter.animalKind,
+      helpedAnimalName: chapter.animalName,
+      shortPrompt: `Tugas baru #${nextNum} bersama ${chapter.animalName}`,
+      voicePrompt: `Ayo bantu ${chapter.animalName} di ${chapter.habitatNote}!`,
+      praiseFeedback: `Hebat! ${chapter.animalName} senang sekali!`,
+      gentleRetryFeedback: `Hampir pas! Yuk coba pelan-pelan bersama Duma.`,
+      options: [
+        {
+          id: `${newId}-opt1`,
+          label: chapter.animalName,
+          animalKind: chapter.animalKind,
+          isCorrect: true,
+        },
+        {
+          id: `${newId}-opt2`,
+          label: "Bintang Laut",
+          animalKind:
+            chapter.animalKind === "bintang-laut" ? "kepiting" : "bintang-laut",
+          isCorrect: false,
+        },
+      ],
+    };
+    setQuestionsDraft((prev) => [...prev, newQuestion]);
+    setActiveQuestionIdx(questionsDraft.length);
+    setSaveMessage(null);
+  }
+
+  function handleDeleteQuestion(idx: number) {
+    if (questionsDraft.length <= 1) return;
+    setQuestionsDraft((prev) =>
+      prev
+        .filter((_, i) => i !== idx)
+        .map((q, i) => ({ ...q, sortOrder: i + 1 }))
+    );
+    setActiveQuestionIdx((prevIdx) =>
+      Math.max(0, Math.min(questionsDraft.length - 2, prevIdx))
     );
     setSaveMessage(null);
   }
@@ -228,11 +317,15 @@ export default function AdminChapterEditorClient({
           body: JSON.stringify({ questions: questionsDraft }),
         }
       );
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        readiness?: ChapterReadinessSnapshot;
+      };
       if (!res.ok) {
-        const err = (await res.json().catch(() => ({}))) as { error?: string };
-        setSaveMessage(err.error ?? "Gagal menyimpan soal ke server.");
+        setSaveMessage(data.error ?? "Gagal menyimpan soal ke server.");
         return;
       }
+      if (data.readiness) setReadiness(data.readiness);
     } catch {
       setSaveMessage("Gagal menghubungi server untuk menyimpan soal.");
       return;
@@ -245,7 +338,7 @@ export default function AdminChapterEditorClient({
       profile.name
     );
     setSaveMessage(
-      `Berhasil menyimpan ${questionsDraft.length} soal Bantu & pilihan jawaban ke basis data untuk "${chapter.title}".`
+      `Berhasil menyimpan ${questionsDraft.length} soal (${activePoolCount} tayang, ${backupPoolCount} cadangan) ke basis data.`
     );
   }
 
@@ -266,11 +359,15 @@ export default function AdminChapterEditorClient({
           body: JSON.stringify({ intipSlides: slidesDraft }),
         }
       );
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        readiness?: ChapterReadinessSnapshot;
+      };
       if (!res.ok) {
-        const err = (await res.json().catch(() => ({}))) as { error?: string };
-        setSaveMessage(err.error ?? "Gagal menyimpan slide ke server.");
+        setSaveMessage(data.error ?? "Gagal menyimpan slide ke server.");
         return;
       }
+      if (data.readiness) setReadiness(data.readiness);
     } catch {
       setSaveMessage("Gagal menghubungi server untuk menyimpan slide Intip.");
       return;
@@ -283,8 +380,64 @@ export default function AdminChapterEditorClient({
       profile.name
     );
     setSaveMessage(
-      `Berhasil menyimpan ${slidesDraft.length} slide media & audio narasi Intip ke basis data untuk "${chapter.title}".`
+      `Berhasil menyimpan ${slidesDraft.length} slide cerita & audio narasi Intip ke basis data.`
     );
+  }
+
+  function updateUtakAtikItem(idx: number, patch: Partial<UtakAtikToyItem>) {
+    setUtakAtikDraft((prev) => ({
+      ...prev,
+      items: prev.items.map((it, i) => (i === idx ? { ...it, ...patch } : it)),
+    }));
+    setSaveMessage(null);
+  }
+
+  function handleAddUtakAtikItem() {
+    const nextIdx = utakAtikDraft.items.length + 1;
+    setUtakAtikDraft((prev) => ({
+      ...prev,
+      items: [
+        ...prev.items,
+        {
+          id: `${chapter.id}-toy-${Date.now().toString(36).slice(-4)}`,
+          label: `Teman Laut #${nextIdx}`,
+          kind: chapter.animalKind,
+          colorTag: "Khas Bab",
+          sizeScale: 1,
+          pitchOffset: nextIdx,
+          voiceReaction: `Halo! Aku teman laut baru di ${chapter.title}.`,
+          initialZoneId: "tray",
+        },
+      ],
+    }));
+    setSaveMessage(null);
+  }
+
+  async function handleSaveUtakAtik() {
+    try {
+      const res = await fetch(
+        `/api/admin/chapters/${encodeURIComponent(chapter.id)}/content`,
+        {
+          method: "PUT",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ utakAtik: utakAtikDraft }),
+        }
+      );
+      const data = (await res.json().catch(() => ({}))) as {
+        error?: string;
+        readiness?: ChapterReadinessSnapshot;
+      };
+      if (!res.ok) {
+        setSaveMessage(data.error ?? "Gagal menyimpan objek Utak-atik ke server.");
+        return;
+      }
+      if (data.readiness) setReadiness(data.readiness);
+      setSaveMessage(
+        `Berhasil menyimpan set Utak-atik (${utakAtikDraft.items.length} objek laut khas bab) ke basis data.`
+      );
+    } catch {
+      setSaveMessage("Gagal menghubungi server untuk menyimpan Utak-atik.");
+    }
   }
 
   return (
@@ -297,13 +450,13 @@ export default function AdminChapterEditorClient({
                 href="/admin/materi"
                 className="inline-flex items-center gap-1.5 text-[14px] font-extrabold text-[#0E7C9B] hover:underline"
               >
-                ← Kembali ke Daftar Bab Materi
+                ← Kembali ke Daftar 27 Bab Materi
               </Link>
               <h1 className="sr-display mt-2 text-[26px] font-extrabold text-[#0E2F44] sm:text-[32px]">
-                Editor Soal, Pilihan &amp; Media · {chapter.title}
+                Editor Bab &amp; Bank Soal · {chapter.title}
               </h1>
               <p className="mt-1 text-[15px] font-semibold text-[#4A6B80]">
-                Kelola 6 soal Bantu bersuara, opsi jawaban, umpan balik positif, serta slide gambar &amp; audio narasi Intip.
+                Kelola bank soal Bantu ({activePoolCount} tayang + {backupPoolCount} cadangan), cerita Intip, objek Utak-atik, serta aset gambar &amp; suara manusia.
               </p>
             </div>
 
@@ -314,6 +467,47 @@ export default function AdminChapterEditorClient({
               </span>
             </div>
           </div>
+
+          {readiness && (
+            <div className="mt-4 flex flex-wrap items-center gap-2 rounded-[18px] border border-[#C6DEEB] bg-[#F2F8FB] px-4 py-3 text-[12px] font-extrabold">
+              <span className="text-[#0E2F44]">Status Kelengkapan Bab:</span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 ${readiness.hasIntip ? "bg-[#DCFCE7] text-[#14532D]" : "bg-[#FEF3C7] text-[#92400E]"}`}
+              >
+                {readiness.hasIntip ? "✓ Cerita Intip" : "○ Cerita Intip"}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 ${readiness.hasUtakAtik ? "bg-[#DCFCE7] text-[#14532D]" : "bg-[#FEF3C7] text-[#92400E]"}`}
+              >
+                {readiness.hasUtakAtik ? "✓ Objek Utak-atik" : "○ Objek Utak-atik"}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 ${readiness.activeQuestionCount >= 6 ? "bg-[#DCFCE7] text-[#14532D]" : "bg-[#FEF3C7] text-[#92400E]"}`}
+              >
+                Soal Tayang {readiness.activeQuestionCount}/6
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 ${readiness.backupQuestionCount >= 4 ? "bg-[#DCFCE7] text-[#14532D]" : "bg-[#FEF3C7] text-[#92400E]"}`}
+              >
+                Cadangan {readiness.backupQuestionCount}/4
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 ${readiness.hasIllustration ? "bg-[#DCFCE7] text-[#14532D]" : "bg-[#FEF3C7] text-[#92400E]"}`}
+              >
+                {readiness.hasIllustration ? "✓ Ilustrasi" : "○ Ilustrasi"}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 ${readiness.hasAudio ? "bg-[#DCFCE7] text-[#14532D]" : "bg-[#FEF3C7] text-[#92400E]"}`}
+              >
+                {readiness.hasAudio ? "✓ Audio" : "○ Audio"}
+              </span>
+              <span
+                className={`rounded-full px-2.5 py-0.5 ${readiness.hasJurnal ? "bg-[#DCFCE7] text-[#14532D]" : "bg-[#FEF3C7] text-[#92400E]"}`}
+              >
+                {readiness.hasJurnal ? "✓ Jurnal" : "○ Jurnal"}
+              </span>
+            </div>
+          )}
 
           {/* Editor Tabs */}
           <div className="mt-5 flex flex-wrap gap-2.5">
@@ -330,7 +524,7 @@ export default function AdminChapterEditorClient({
                   : "border-[#C6DEEB] bg-[#F2F8FB] text-[#0E2F44]"
               }`}
             >
-              Soal &amp; Pilihan Jawaban Bantu ({questionsDraft.length})
+              Bank Soal Bantu ({questionsDraft.length})
             </button>
             <button
               type="button"
@@ -345,7 +539,22 @@ export default function AdminChapterEditorClient({
                   : "border-[#C6DEEB] bg-[#F2F8FB] text-[#0E2F44]"
               }`}
             >
-              Media &amp; Narasi Slide Intip ({slidesDraft.length})
+              Cerita Intip ({slidesDraft.length})
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                setTab("utak-atik");
+                setSaveMessage(null);
+              }}
+              aria-pressed={tab === "utak-atik"}
+              className={`min-h-[44px] cursor-pointer rounded-full border-2 px-5 py-1.5 text-[14px] font-extrabold transition ${
+                tab === "utak-atik"
+                  ? "border-[#0E7C9B] bg-[#0E7C9B] text-white"
+                  : "border-[#C6DEEB] bg-[#F2F8FB] text-[#0E2F44]"
+              }`}
+            >
+              Objek Utak-atik ({utakAtikDraft.items.length})
             </button>
             <button
               type="button"
@@ -360,7 +569,7 @@ export default function AdminChapterEditorClient({
                   : "border-[#C6DEEB] bg-[#F2F8FB] text-[#0E2F44]"
               }`}
             >
-              Aset Suara Manusia &amp; Status Bab
+              Aset Suara &amp; Status Bab
             </button>
           </div>
 
@@ -373,30 +582,65 @@ export default function AdminChapterEditorClient({
             </p>
           )}
 
-          {tab === "bantu" && activeQuestion ? (
+          {tab === "bantu" && activeQuestion && (
             <div className="mt-6 space-y-5">
-              {/* Question Selector 1..6 */}
-              <div className="flex flex-wrap gap-2">
-                {questionsDraft.map((q, idx) => (
+              {/* Question Bank Selector + Add Active/Backup Buttons */}
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <div className="flex flex-wrap gap-2">
+                  {questionsDraft.map((q, idx) => (
+                    <button
+                      key={q.id}
+                      type="button"
+                      onClick={() => setActiveQuestionIdx(idx)}
+                      aria-pressed={idx === activeQuestionIdx}
+                      className={`min-h-[40px] cursor-pointer rounded-full border-2 px-3.5 py-1 text-[13px] font-extrabold transition ${
+                        idx === activeQuestionIdx
+                          ? "border-[#F2A03D] bg-[#FDE7C6] text-[#3A2000]"
+                          : q.isBackup
+                            ? "border-[#C6DEEB] bg-[#E4F1F8] text-[#27485E]"
+                            : "border-[#C6DEEB] bg-white text-[#0E2F44] hover:border-[#0E7C9B]"
+                      }`}
+                    >
+                      {q.isBackup ? `Cadangan #${idx + 1}` : `Tayang #${idx + 1}`}
+                    </button>
+                  ))}
+                </div>
+
+                <div className="flex flex-wrap gap-2">
                   <button
-                    key={q.id}
                     type="button"
-                    onClick={() => setActiveQuestionIdx(idx)}
-                    aria-pressed={idx === activeQuestionIdx}
-                    className={`min-h-[42px] cursor-pointer rounded-full border-2 px-4 py-1 text-[14px] font-extrabold transition ${
-                      idx === activeQuestionIdx
-                        ? "border-[#F2A03D] bg-[#FDE7C6] text-[#3A2000]"
-                        : "border-[#C6DEEB] bg-white text-[#0E2F44] hover:border-[#0E7C9B]"
-                    }`}
+                    onClick={() => handleAddBankQuestion(false)}
+                    className="min-h-[38px] cursor-pointer rounded-full border-2 border-[#0E7C9B] bg-white px-3.5 py-1 text-[12px] font-extrabold text-[#0E2F44] hover:bg-[#CBEBF6]"
                   >
-                    Soal {idx + 1}
+                    + Tambah Soal Tayang
                   </button>
-                ))}
+                  <button
+                    type="button"
+                    onClick={() => handleAddBankQuestion(true)}
+                    className="min-h-[38px] cursor-pointer rounded-full bg-[#0E7C9B] px-3.5 py-1 text-[12px] font-extrabold text-white hover:bg-[#0B6782]"
+                  >
+                    + Tambah Soal Cadangan
+                  </button>
+                </div>
               </div>
 
               {/* Active Question Fields */}
-              <div className="rounded-[24px] border-2 border-[#C6DEEB] bg-[#F2F8FB] p-5 space-y-4">
-                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-4 rounded-[24px] border-2 border-[#C6DEEB] bg-[#F2F8FB] p-5">
+                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#C6DEEB] pb-3">
+                  <strong className="text-[15px] font-extrabold text-[#0E2F44]">
+                    Butir #{activeQuestionIdx + 1} · {activeQuestion.isBackup ? "Pool Cadangan" : "Pool Tayang"}
+                  </strong>
+                  <button
+                    type="button"
+                    disabled={questionsDraft.length <= 1}
+                    onClick={() => handleDeleteQuestion(activeQuestionIdx)}
+                    className="cursor-pointer rounded-full border border-[#FCA5A5] bg-white px-3 py-1 text-[12px] font-extrabold text-[#B91C1C] disabled:opacity-40"
+                  >
+                    Hapus Soal Ini
+                  </button>
+                </div>
+
+                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
                   <label className="block">
                     <span className="text-[13px] font-extrabold text-[#0E2F44]">
                       Jenis Soal
@@ -415,6 +659,42 @@ export default function AdminChapterEditorClient({
                           {qt.label}
                         </option>
                       ))}
+                    </select>
+                  </label>
+
+                  <label className="block">
+                    <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                      Status Pool (Tayang vs Cadangan)
+                    </span>
+                    <select
+                      value={activeQuestion.isBackup ? "backup" : "active"}
+                      onChange={(e) => {
+                        const isBackup = e.target.value === "backup";
+                        updateQuestion({ isBackup, isActive: !isBackup });
+                      }}
+                      className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 text-[14px] font-bold text-[#0E2F44]"
+                    >
+                      <option value="active">Soal Tayang Utama</option>
+                      <option value="backup">Soal Cadangan (Rotasi)</option>
+                    </select>
+                  </label>
+
+                  <label className="block">
+                    <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                      Tingkat Kesulitan (Keseimbangan)
+                    </span>
+                    <select
+                      value={activeQuestion.difficulty ?? 1}
+                      onChange={(e) =>
+                        updateQuestion({
+                          difficulty: Number(e.target.value) as 1 | 2 | 3,
+                        })
+                      }
+                      className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 text-[14px] font-bold text-[#0E2F44]"
+                    >
+                      <option value={1}>1 · Mudah (Pembuka)</option>
+                      <option value={2}>2 · Sedang (Inti)</option>
+                      <option value={3}>3 · Tantangan Ringan</option>
                     </select>
                   </label>
 
@@ -439,7 +719,77 @@ export default function AdminChapterEditorClient({
                     </select>
                   </label>
 
-                  <label className="block sm:col-span-2">
+                  <label className="block">
+                    <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                      Topik Soal Khas Bab
+                    </span>
+                    <input
+                      type="text"
+                      value={activeQuestion.topic ?? ""}
+                      onChange={(e) =>
+                        updateQuestion({ topic: e.target.value })
+                      }
+                      className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 text-[14px] font-bold text-[#0E2F44]"
+                    />
+                  </label>
+
+                  <label className="block">
+                    <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                      Grup Varian (Anti-Duplikat Sesi)
+                    </span>
+                    <input
+                      type="text"
+                      value={activeQuestion.variantGroup ?? ""}
+                      onChange={(e) =>
+                        updateQuestion({ variantGroup: e.target.value })
+                      }
+                      className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 text-[14px] font-bold text-[#0E2F44]"
+                    />
+                  </label>
+
+                  {(activeQuestion.type === "ketuk_hitung" ||
+                    activeQuestion.type === "ambil_sejumlah") && (
+                    <label className="block">
+                      <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                        Jumlah Target Hitungan / Ambil
+                      </span>
+                      <input
+                        type="number"
+                        min={1}
+                        max={10}
+                        value={activeQuestion.targetCount ?? 3}
+                        onChange={(e) =>
+                          updateQuestion({
+                            targetCount: Math.max(1, Number(e.target.value) || 1),
+                          })
+                        }
+                        className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 text-[14px] font-bold text-[#0E2F44]"
+                      />
+                    </label>
+                  )}
+
+                  {activeQuestion.type === "susun_suku_kata" && (
+                    <label className="block">
+                      <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                        Suku Kata Target (pisah koma, mis. PA, RI)
+                      </span>
+                      <input
+                        type="text"
+                        value={(activeQuestion.targetSyllables ?? []).join(", ")}
+                        onChange={(e) =>
+                          updateQuestion({
+                            targetSyllables: e.target.value
+                              .split(",")
+                              .map((s) => s.trim().toUpperCase())
+                              .filter(Boolean),
+                          })
+                        }
+                        className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 text-[14px] font-bold text-[#0E2F44]"
+                      />
+                    </label>
+                  )}
+
+                  <label className="block sm:col-span-2 lg:col-span-3">
                     <span className="text-[13px] font-extrabold text-[#0E2F44]">
                       Teks Singkat Soal (Layar Anak)
                     </span>
@@ -453,7 +803,7 @@ export default function AdminChapterEditorClient({
                     />
                   </label>
 
-                  <label className="block sm:col-span-2">
+                  <label className="block sm:col-span-2 lg:col-span-3">
                     <span className="text-[13px] font-extrabold text-[#0E2F44]">
                       Naskah Audio Pemandu Soal (/api/audio/bantu/{activeQuestion.id})
                     </span>
@@ -481,7 +831,7 @@ export default function AdminChapterEditorClient({
                     />
                   </label>
 
-                  <label className="block">
+                  <label className="block sm:col-span-2">
                     <span className="text-[13px] font-extrabold text-[#8A4E04]">
                       Ajakan Coba Lagi Lembut (Tanpa Kata Salah/Gagal)
                     </span>
@@ -575,10 +925,12 @@ export default function AdminChapterEditorClient({
                 onClick={handleSaveQuestions}
                 className="sr-tap-btn min-h-[52px] cursor-pointer rounded-full bg-[#2BA699] px-7 py-2.5 text-[16px] font-extrabold text-white hover:bg-[#238E82]"
               >
-                Simpan Semua Soal &amp; Pilihan Bab Ini
+                Simpan Bank Soal ({questionsDraft.length} Butir) Bab Ini
               </button>
             </div>
-          ) : (
+          )}
+
+          {tab === "intip" && (
             <div className="mt-6 space-y-4">
               {slidesDraft.map((slide, sIdx) => (
                 <div
@@ -669,6 +1021,192 @@ export default function AdminChapterEditorClient({
             </div>
           )}
 
+          {tab === "utak-atik" && (
+            <div className="mt-6 space-y-5">
+              <div className="space-y-4 rounded-[24px] border-2 border-[#C6DEEB] bg-[#F2F8FB] p-5">
+                <strong className="sr-display block text-[19px] font-extrabold text-[#0E2F44]">
+                  Pengaturan Peti Mainan &amp; Kelompok Utak-atik
+                </strong>
+
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                  <label className="block sm:col-span-2">
+                    <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                      Narasi Pembuka Duma (Utak-atik)
+                    </span>
+                    <textarea
+                      rows={2}
+                      value={utakAtikDraft.introNarration}
+                      onChange={(e) =>
+                        setUtakAtikDraft((prev) => ({
+                          ...prev,
+                          introNarration: e.target.value,
+                        }))
+                      }
+                      className="mt-1 w-full rounded-[12px] border-2 border-[#C6DEEB] bg-white px-3 py-2 text-[14px] font-bold"
+                    />
+                  </label>
+
+                  <label className="block sm:col-span-2">
+                    <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                      Ajakan Singkat di Layar
+                    </span>
+                    <input
+                      type="text"
+                      value={utakAtikDraft.shortPrompt}
+                      onChange={(e) =>
+                        setUtakAtikDraft((prev) => ({
+                          ...prev,
+                          shortPrompt: e.target.value,
+                        }))
+                      }
+                      className="mt-1 min-h-[42px] w-full rounded-[12px] border-2 border-[#C6DEEB] bg-white px-3 py-1.5 text-[14px] font-bold"
+                    />
+                  </label>
+
+                  {utakAtikDraft.zones.map((zone, zIdx) => (
+                    <div
+                      key={zone.id}
+                      className="rounded-[16px] border border-[#C6DEEB] bg-white p-3.5"
+                    >
+                      <span className="text-[12px] font-extrabold uppercase text-[#0E7C9B]">
+                        Zona Kelompok {zIdx + 1}
+                      </span>
+                      <input
+                        type="text"
+                        value={zone.title}
+                        onChange={(e) =>
+                          setUtakAtikDraft((prev) => {
+                            const nextZones: UtakAtikConfig["zones"] = [
+                              { ...prev.zones[0] },
+                              { ...prev.zones[1] },
+                            ];
+                            nextZones[zIdx] = {
+                              ...nextZones[zIdx],
+                              title: e.target.value,
+                            };
+                            return { ...prev, zones: nextZones };
+                          })
+                        }
+                        className="mt-1 min-h-[38px] w-full rounded-[10px] border border-[#C6DEEB] px-3 text-[13px] font-bold"
+                      />
+                      <input
+                        type="text"
+                        value={zone.hint}
+                        onChange={(e) =>
+                          setUtakAtikDraft((prev) => {
+                            const nextZones: UtakAtikConfig["zones"] = [
+                              { ...prev.zones[0] },
+                              { ...prev.zones[1] },
+                            ];
+                            nextZones[zIdx] = {
+                              ...nextZones[zIdx],
+                              hint: e.target.value,
+                            };
+                            return { ...prev, zones: nextZones };
+                          })
+                        }
+                        className="mt-2 min-h-[38px] w-full rounded-[10px] border border-[#C6DEEB] px-3 text-[12px] font-semibold text-[#4A6B80]"
+                      />
+                    </div>
+                  ))}
+                </div>
+
+                <div className="border-t border-[#C6DEEB] pt-4">
+                  <div className="flex flex-wrap items-center justify-between gap-2">
+                    <strong className="text-[16px] font-extrabold text-[#0E2F44]">
+                      Daftar Objek Laut Khas Bab ({utakAtikDraft.items.length})
+                    </strong>
+                    <button
+                      type="button"
+                      onClick={handleAddUtakAtikItem}
+                      className="cursor-pointer rounded-full border-2 border-[#0E7C9B] bg-white px-3.5 py-1 text-[13px] font-extrabold text-[#0E2F44] hover:bg-[#CBEBF6]"
+                    >
+                      + Tambah Objek Laut
+                    </button>
+                  </div>
+
+                  <div className="mt-3 space-y-2.5">
+                    {utakAtikDraft.items.map((item, idx) => (
+                      <div
+                        key={item.id}
+                        className="grid grid-cols-1 items-center gap-2.5 rounded-[16px] border border-[#C6DEEB] bg-white p-3 md:grid-cols-[1.2fr_1fr_0.9fr_1.5fr_auto]"
+                      >
+                        <input
+                          type="text"
+                          value={item.label}
+                          aria-label={`Nama objek ${idx + 1}`}
+                          onChange={(e) =>
+                            updateUtakAtikItem(idx, { label: e.target.value })
+                          }
+                          className="min-h-[38px] rounded-[10px] border border-[#C6DEEB] bg-[#F2F8FB] px-2.5 text-[13px] font-bold"
+                        />
+                        <select
+                          value={item.kind}
+                          aria-label={`Ilustrasi objek ${idx + 1}`}
+                          onChange={(e) =>
+                            updateUtakAtikItem(idx, {
+                              kind: e.target.value as SeaAnimalKind,
+                            })
+                          }
+                          className="min-h-[38px] rounded-[10px] border border-[#C6DEEB] bg-[#F2F8FB] px-2 text-[13px] font-bold"
+                        >
+                          {MEDIA_ANIMALS.map((kind) => (
+                            <option key={kind} value={kind}>
+                              {kind}
+                            </option>
+                          ))}
+                        </select>
+                        <input
+                          type="text"
+                          value={item.colorTag}
+                          aria-label={`Tag warna atau ciri objek ${idx + 1}`}
+                          onChange={(e) =>
+                            updateUtakAtikItem(idx, {
+                              colorTag: e.target.value,
+                            })
+                          }
+                          className="min-h-[38px] rounded-[10px] border border-[#C6DEEB] bg-[#F2F8FB] px-2.5 text-[13px] font-bold"
+                        />
+                        <input
+                          type="text"
+                          value={item.voiceReaction}
+                          aria-label={`Suara reaksi objek ${idx + 1}`}
+                          onChange={(e) =>
+                            updateUtakAtikItem(idx, {
+                              voiceReaction: e.target.value,
+                            })
+                          }
+                          className="min-h-[38px] rounded-[10px] border border-[#C6DEEB] bg-[#F2F8FB] px-2.5 text-[13px] font-semibold"
+                        />
+                        <button
+                          type="button"
+                          disabled={utakAtikDraft.items.length <= 2}
+                          onClick={() =>
+                            setUtakAtikDraft((prev) => ({
+                              ...prev,
+                              items: prev.items.filter((_, i) => i !== idx),
+                            }))
+                          }
+                          className="cursor-pointer rounded-full border border-[#FCA5A5] px-3 py-1 text-[12px] font-extrabold text-[#B91C1C] disabled:opacity-40"
+                        >
+                          Hapus
+                        </button>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={handleSaveUtakAtik}
+                className="sr-tap-btn min-h-[52px] cursor-pointer rounded-full bg-[#2BA699] px-7 py-2.5 text-[16px] font-extrabold text-white hover:bg-[#238E82]"
+              >
+                Simpan Objek &amp; Kelompok Utak-atik
+              </button>
+            </div>
+          )}
+
           {tab === "aset" && (
             <div className="mt-6 space-y-5">
               <div className="rounded-[24px] border-2 border-[#C6DEEB] bg-[#F2F8FB] p-5">
@@ -678,7 +1216,7 @@ export default function AdminChapterEditorClient({
                       Status Penerbitan Bab (v{liveVersion}: Draf → Ditinjau → Terbit)
                     </strong>
                     <p className="mt-0.5 text-[13px] font-semibold text-[#4A6B80]">
-                      Hanya bab berstatus <strong>Terbit</strong> dengan seluruh aset final yang bisa dimainkan anak.
+                      Hanya bab berstatus <strong>Terbit</strong> dengan seluruh aset final dan bank soal lengkap yang terbuka ke anak.
                     </p>
                   </div>
 
@@ -763,7 +1301,7 @@ export default function AdminChapterEditorClient({
                   },
                   {
                     key: "bantuAudio",
-                    title: "Narasi Suara Manusia · Soal Bantu (1–6)",
+                    title: "Narasi Suara Manusia · Bank Soal Bantu",
                     previewText:
                       activeQuestion?.voicePrompt ?? chapter.voiceText,
                     accept: "audio/*",
@@ -817,7 +1355,7 @@ export default function AdminChapterEditorClient({
                           </button>
                         )}
 
-                        <label className="min-h-[38px] inline-flex cursor-pointer items-center rounded-full border-2 border-[#C6DEEB] bg-[#F2F8FB] px-3.5 py-1 text-[12px] font-extrabold text-[#0E2F44] hover:border-[#0E7C9B]">
+                        <label className="inline-flex min-h-[38px] cursor-pointer items-center rounded-full border-2 border-[#C6DEEB] bg-[#F2F8FB] px-3.5 py-1 text-[12px] font-extrabold text-[#0E2F44] hover:border-[#0E7C9B]">
                           <span>Ganti Berkas</span>
                           <input
                             type="file"

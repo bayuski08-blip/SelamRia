@@ -7,11 +7,15 @@ import {
   intipLessons,
   questionOptions,
   questions,
+  utakAtikItems,
+  utakAtikSets,
 } from "@/db";
 import { recordAdminAudit, requireAdminRoles } from "@/lib/admin-auth";
+import { recomputeSingleChapterReadiness } from "@/lib/chapter-readiness";
 
 interface IncomingIntipSlide {
   id?: string;
+  settingKey?: string | null;
   title: string;
   shortLine: string;
   narration: string;
@@ -27,7 +31,7 @@ interface IncomingQuestionOption {
   label: string;
   animalKind?: string;
   imageUrl?: string | null;
-  sizeScale?: string | null;
+  sizeScale?: string | number | null;
   syllable?: string | null;
   isCorrect: boolean;
 }
@@ -35,6 +39,11 @@ interface IncomingQuestionOption {
 interface IncomingQuestion {
   id?: string;
   type: string;
+  topic?: string | null;
+  difficulty?: number | null;
+  isActive?: boolean;
+  isBackup?: boolean;
+  variantGroup?: string | null;
   helpedAnimal?: string;
   helpedAnimalName?: string;
   shortPrompt: string;
@@ -46,6 +55,28 @@ interface IncomingQuestion {
   targetSyllables?: string[] | null;
   targetOrderIds?: string[] | null;
   options: IncomingQuestionOption[];
+}
+
+interface IncomingUtakAtik {
+  introNarration: string;
+  shortPrompt: string;
+  zones: Array<{
+    id: string;
+    title: string;
+    hint: string;
+    bgGradient: string;
+    borderColor: string;
+  }>;
+  items: Array<{
+    id?: string;
+    label: string;
+    kind: string;
+    colorTag: string;
+    sizeScale?: number;
+    pitchOffset?: number;
+    voiceReaction: string;
+    initialZoneId?: string;
+  }>;
 }
 
 export async function PUT(
@@ -74,14 +105,21 @@ export async function PUT(
     const body = (await req.json().catch(() => ({}))) as {
       intipSlides?: IncomingIntipSlide[];
       questions?: IncomingQuestion[];
+      utakAtik?: IncomingUtakAtik;
     };
 
     const hasSlides = Array.isArray(body.intipSlides);
     const hasQuestions = Array.isArray(body.questions);
+    const hasUtakAtik = Boolean(
+      body.utakAtik && Array.isArray(body.utakAtik.items)
+    );
 
-    if (!hasSlides && !hasQuestions) {
+    if (!hasSlides && !hasQuestions && !hasUtakAtik) {
       return NextResponse.json(
-        { error: "Kirim minimal intipSlides atau questions untuk diperbarui." },
+        {
+          error:
+            "Kirim minimal intipSlides, utakAtik, atau questions untuk diperbarui.",
+        },
         { status: 400 }
       );
     }
@@ -106,6 +144,7 @@ export async function PUT(
 
     let savedSlideCount = 0;
     let savedQuestionCount = 0;
+    let savedUtakCount = 0;
 
     db.transaction((tx) => {
       if (hasSlides && body.intipSlides) {
@@ -124,11 +163,12 @@ export async function PUT(
               id: slideId,
               chapterId,
               sortOrder: idx + 1,
+              settingKey: slide.settingKey?.trim() || chapter.themeKey || chapterId,
               title: slide.title.trim(),
               shortLine: slide.shortLine.trim(),
               narration: slide.narration.trim(),
               audioUrl: slide.audioUrl ?? null,
-              badge: slide.badge?.trim() || `Bagian ${idx + 1}`,
+              badge: slide.badge?.trim() || `Kenalan ${idx + 1} dari ${slides.length}`,
               animalKind: slide.animalKind?.trim() || chapter.animalKind,
               accentColor: slide.accentColor?.trim() || "#0E7C9B",
               backdropGradient:
@@ -139,11 +179,70 @@ export async function PUT(
         });
       }
 
+      if (hasUtakAtik && body.utakAtik) {
+        const utak = body.utakAtik;
+        savedUtakCount = utak.items.length;
+        const setId = `utak-${chapterId}`;
+
+        const [existingSet] = tx
+          .select({ id: utakAtikSets.id })
+          .from(utakAtikSets)
+          .where(eq(utakAtikSets.chapterId, chapterId))
+          .limit(1)
+          .all();
+
+        const targetSetId = existingSet?.id ?? setId;
+        if (existingSet) {
+          tx.update(utakAtikSets)
+            .set({
+              introNarration: utak.introNarration.trim(),
+              shortPrompt: utak.shortPrompt.trim(),
+              zonesJson: JSON.stringify(utak.zones),
+              updatedAt: new Date(),
+            })
+            .where(eq(utakAtikSets.id, targetSetId))
+            .run();
+        } else {
+          tx.insert(utakAtikSets)
+            .values({
+              id: targetSetId,
+              chapterId,
+              introNarration: utak.introNarration.trim(),
+              shortPrompt: utak.shortPrompt.trim(),
+              zonesJson: JSON.stringify(utak.zones),
+            })
+            .run();
+        }
+
+        tx.delete(utakAtikItems)
+          .where(eq(utakAtikItems.setId, targetSetId))
+          .run();
+
+        utak.items.forEach((item, idx) => {
+          tx.insert(utakAtikItems)
+            .values({
+              id:
+                item.id?.trim() ||
+                `${chapterId}-toy-${idx + 1}-${crypto.randomBytes(2).toString("hex")}`,
+              setId: targetSetId,
+              label: item.label.trim(),
+              kind: item.kind.trim() || chapter.animalKind,
+              colorTag: item.colorTag.trim() || "Sahabat",
+              groupLabel: item.colorTag.trim() || "Sahabat",
+              sizeScale: String(item.sizeScale ?? 1),
+              pitchOffset: item.pitchOffset ?? idx + 1,
+              voiceReaction: item.voiceReaction.trim() || item.label.trim(),
+              initialZoneId: item.initialZoneId ?? "tray",
+              sortOrder: idx + 1,
+            })
+            .run();
+        });
+      }
+
       if (hasQuestions && body.questions) {
         const incomingQuestions = body.questions;
         savedQuestionCount = incomingQuestions.length;
 
-        // Offset existing questions' sortOrder to prevent UNIQUE(chapter_id, sort_order) collisions
         const existingQuestions = tx
           .select({ id: questions.id })
           .from(questions)
@@ -166,10 +265,21 @@ export async function PUT(
           retainedQuestionIds.add(qId);
 
           const isExisting = existingQuestions.some((row) => row.id === qId);
+          const isBackup = Boolean(q.isBackup);
+          const isActive =
+            typeof q.isActive === "boolean" ? q.isActive : !isBackup;
+          const difficulty =
+            q.difficulty === 2 || q.difficulty === 3 ? q.difficulty : 1;
+
           const qValues = {
             chapterId,
             sortOrder: idx + 1,
             type: q.type || "pilih_gambar",
+            topic: q.topic?.trim() || chapter.themeKey || chapterId,
+            difficulty,
+            isActive,
+            isBackup,
+            variantGroup: q.variantGroup?.trim() || `group-${idx + 1}`,
             helpedAnimal: q.helpedAnimal?.trim() || chapter.animalKind,
             helpedAnimalName: q.helpedAnimalName?.trim() || chapter.animalName,
             shortPrompt: q.shortPrompt.trim(),
@@ -209,7 +319,10 @@ export async function PUT(
                 label: opt.label.trim(),
                 animalKind: opt.animalKind?.trim() || chapter.animalKind,
                 imageUrl: opt.imageUrl ?? null,
-                sizeScale: opt.sizeScale ?? null,
+                sizeScale:
+                  opt.sizeScale !== undefined && opt.sizeScale !== null
+                    ? String(opt.sizeScale)
+                    : null,
                 syllable: opt.syllable ?? null,
                 sortOrder: optIdx + 1,
                 isCorrect: Boolean(opt.isCorrect),
@@ -226,14 +339,20 @@ export async function PUT(
       }
     });
 
+    const readiness = await recomputeSingleChapterReadiness(chapterId);
+
     await recordAdminAudit({
       adminUserId: auth.admin.id,
       actorName: auth.admin.name,
       actorRole: auth.admin.role,
-      action: `Menyimpan materi bab "${chapter.title}" (${savedQuestionCount} soal, ${savedSlideCount} slide media)`,
-      targetType: hasQuestions ? "question" : "intip_lesson",
+      action: `Menyimpan materi bab "${chapter.title}" (${savedQuestionCount} soal, ${savedSlideCount} slide, ${savedUtakCount} objek utak-atik)`,
+      targetType: hasQuestions
+        ? "question"
+        : hasUtakAtik
+          ? "utak_atik"
+          : "intip_lesson",
       targetId: chapterId,
-      details: { savedSlideCount, savedQuestionCount },
+      details: { savedSlideCount, savedQuestionCount, savedUtakCount },
     });
 
     return NextResponse.json({
@@ -241,6 +360,8 @@ export async function PUT(
       chapterId,
       savedSlideCount,
       savedQuestionCount,
+      savedUtakCount,
+      readiness,
     });
   } catch (err) {
     console.error("PUT /api/admin/chapters/[chapterId]/content error:", err);

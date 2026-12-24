@@ -1,13 +1,8 @@
 import { NextResponse, connection } from "next/server";
-import { count, eq } from "drizzle-orm";
-import {
-  chapters,
-  db,
-  intipLessons,
-  mediaAssets,
-  questions,
-} from "@/db";
+import { eq } from "drizzle-orm";
+import { chapters, db } from "@/db";
 import { recordAdminAudit, requireAdminRoles } from "@/lib/admin-auth";
+import { recomputeSingleChapterReadiness } from "@/lib/chapter-readiness";
 
 const ALLOWED_STATUSES = new Set(["draf", "ditinjau", "terbit"]);
 
@@ -53,36 +48,31 @@ export async function PATCH(
       );
     }
 
-    if (nextStatus === "terbit") {
-      const [lessonCount] = await db
-        .select({ value: count() })
-        .from(intipLessons)
-        .where(eq(intipLessons.chapterId, chapterId));
-      const [questionCount] = await db
-        .select({ value: count() })
-        .from(questions)
-        .where(eq(questions.chapterId, chapterId));
-      const chapterAssets = await db
-        .select()
-        .from(mediaAssets)
-        .where(eq(mediaAssets.chapterId, chapterId));
+    const readiness = await recomputeSingleChapterReadiness(chapterId);
 
-      if ((lessonCount?.value ?? 0) < 1 || (questionCount?.value ?? 0) < 6) {
+    if (nextStatus === "terbit") {
+      if (
+        !readiness.hasIntip ||
+        !readiness.hasUtakAtik ||
+        !readiness.hasJurnal ||
+        readiness.activeQuestionCount < 6
+      ) {
         return NextResponse.json(
           {
             error:
-              "Bab belum siap terbit: wajib memiliki minimal 1 slide Intip dan 6 soal Bantu.",
+              "Bab belum siap terbit: wajib memiliki cerita Intip, objek Utak-atik, Jurnal, dan minimal 6 soal tayang Bantu.",
+            readiness,
           },
           { status: 422 }
         );
       }
 
-      const draftAssets = chapterAssets.filter((a) => a.status !== "final");
-      if (chapterAssets.length === 0 || draftAssets.length > 0) {
+      if (!readiness.hasIllustration || !readiness.hasAudio) {
         return NextResponse.json(
           {
             error:
               "Bab belum dapat diterbitkan sebelum seluruh aset audio dan gambar berstatus final.",
+            readiness,
           },
           { status: 422 }
         );
@@ -119,6 +109,7 @@ export async function PATCH(
       statusTerbit: nextStatus,
       versiNaskah: nextVersion,
       terbitPada: terbitPada?.toISOString() ?? null,
+      readiness,
     });
   } catch (err) {
     console.error("PATCH /api/admin/chapters/[chapterId]/status error:", err);

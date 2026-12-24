@@ -1,6 +1,6 @@
-import { notFound } from "next/navigation";
 import { getAllMockChapters, getMockChapterById } from "@/data/dive-map";
 import UtakAtikPageClient from "@/components/utak-atik/UtakAtikPageClient";
+import DynamicChapterFallback from "@/components/dive-map/DynamicChapterFallback";
 
 export function generateStaticParams() {
   return getAllMockChapters().map((ch) => ({ chapterId: ch.id }));
@@ -14,7 +14,7 @@ export default async function ChapterUtakAtikPage({
   const { chapterId } = await params;
   const resolved = getMockChapterById(chapterId);
   if (!resolved) {
-    notFound();
+    return <DynamicChapterFallback chapterId={chapterId} target="utak-atik" />;
   }
 
   return (

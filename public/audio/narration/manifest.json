@@ -1,5 +1,6 @@
 {
-  "version": 1,
+  "version": 3,
+  "chapterCount": 27,
   "lang": "id-ID",
   "originalOnly": true,
   "noFailureBuzzers": true,
@@ -71,7 +72,7 @@
       "screenKind": "kelas",
       "screenLabel": "Peta Bab Kelas",
       "expectedStaticFile": "/audio/narration/screens/kelas.wav",
-      "defaultVoiceText": "Ini enam sahabat laut di kelasmu. Ketuk hewan laut untuk membuka empat kegiatan serunya!"
+      "defaultVoiceText": "Ini sembilan sahabat laut di kelasmu. Ketuk hewan laut untuk membuka empat kegiatan serunya!"
     },
     {
       "screenKind": "bab",
@@ -102,6 +103,2411 @@
       "screenLabel": "Jurnal (Buku Kerang)",
       "expectedStaticFile": "/audio/narration/screens/jurnal.wav",
       "defaultVoiceText": "Wah, kamu hebat sekali hari ini! Ketuk stiker berkilau dan sahabat laut untuk mendengar pujian Duma."
+    }
+  ],
+  "chapters": [
+    {
+      "chapterId": "paud-penyu-warna",
+      "levelId": "paud",
+      "title": "Warna Bersama Penyu",
+      "intip": [
+        {
+          "slideId": "paud-penyu-warna-slide-1",
+          "audioUrl": "/api/audio/intip/paud-penyu-warna-slide-1",
+          "narration": "Ini Penyu Hijau Nori! Pagi ini cahaya matahari menyinari laguna lamun yang jernih."
+        },
+        {
+          "slideId": "paud-penyu-warna-slide-2",
+          "audioUrl": "/api/audio/intip/paud-penyu-warna-slide-2",
+          "narration": "Di dekat rumah Nori ada karang kuning cerah, koral merah muda, dan air biru lembut."
+        },
+        {
+          "slideId": "paud-penyu-warna-slide-3",
+          "audioUrl": "/api/audio/intip/paud-penyu-warna-slide-3",
+          "narration": "Nori makan daun lamun hijau supaya kuat berenang. Yuk coba pilih warna di Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "paud-penyu-warna-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-penyu-warna-q1",
+          "voicePrompt": "Ayo temukan gambar Penyu Hijau yang bertempurung hijau cerah!"
+        },
+        {
+          "questionId": "paud-penyu-warna-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-penyu-warna-q2",
+          "voicePrompt": "Ayo ketuk 2 Daun Lamun satu per satu sambil berhitung pelan!"
+        },
+        {
+          "questionId": "paud-penyu-warna-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-penyu-warna-q3",
+          "voicePrompt": "Penyu Hijau mengundang Bintang Laut. Mana gambar Bintang Laut?"
+        },
+        {
+          "questionId": "paud-penyu-warna-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-penyu-warna-q4",
+          "voicePrompt": "Mari ketuk 3 Ikan Badut satu demi satu!"
+        },
+        {
+          "questionId": "paud-penyu-warna-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-penyu-warna-q5",
+          "voicePrompt": "Cari gambar Kuda Laut yang bermain di sekitar sini ya."
+        },
+        {
+          "questionId": "paud-penyu-warna-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-penyu-warna-q6",
+          "voicePrompt": "Hitung pelan sampai 4 ya, lalu lihat kejutannya!"
+        },
+        {
+          "questionId": "paud-penyu-warna-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-penyu-warna-b1",
+          "voicePrompt": "Siapa sahabat utama di Laguna lamun? Ketuk gambar Penyu Hijau!"
+        },
+        {
+          "questionId": "paud-penyu-warna-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-penyu-warna-b2",
+          "voicePrompt": "Ada 2 Ubur-Ubur lewat di sini. Ayo ketuk sambil berhitung!"
+        },
+        {
+          "questionId": "paud-penyu-warna-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-penyu-warna-b3",
+          "voicePrompt": "Mana gambar Dugong Sahabat? Ketuk pelan-pelan ya."
+        },
+        {
+          "questionId": "paud-penyu-warna-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-penyu-warna-b4",
+          "voicePrompt": "Ketuk 3 gelembung Daun Lamun satu per satu bersama Duma!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/paud-penyu-warna?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/paud-penyu-warna?kind=praise",
+        "dumaPraiseVoice": "Wah, kamu hebat sekali menyelam hari ini! Duma bangga melihatmu bermain dengan tenang dan membantu Penyu Nori."
+      }
+    },
+    {
+      "chapterId": "paud-ikan-hitung",
+      "levelId": "paud",
+      "title": "Hitung Ikan Badut",
+      "intip": [
+        {
+          "slideId": "paud-ikan-hitung-slide-1",
+          "audioUrl": "/api/audio/intip/paud-ikan-hitung-slide-1",
+          "narration": "Halo, ini Ikan Badut Mimo! Ia bermain petak umpet di tentakel anemon yang lembut."
+        },
+        {
+          "slideId": "paud-ikan-hitung-slide-2",
+          "audioUrl": "/api/audio/intip/paud-ikan-hitung-slide-2",
+          "narration": "Teman-teman Mimo berenang datang satu per satu: satu, dua, tiga! Pelan tapi pasti."
+        },
+        {
+          "slideId": "paud-ikan-hitung-slide-3",
+          "audioUrl": "/api/audio/intip/paud-ikan-hitung-slide-3",
+          "narration": "Semua ikan kecil pulang ke anemon hangat. Sebentar lagi kita hitung bersama di Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "paud-ikan-hitung-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ikan-hitung-q1",
+          "voicePrompt": "Ayo temukan gambar Ikan Badut yang bergaris oranye putih!"
+        },
+        {
+          "questionId": "paud-ikan-hitung-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ikan-hitung-q2",
+          "voicePrompt": "Ayo ketuk 1 Ikan Anemon satu per satu sambil berhitung pelan!"
+        },
+        {
+          "questionId": "paud-ikan-hitung-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ikan-hitung-q3",
+          "voicePrompt": "Ikan Badut mengundang Lumba Kecil. Mana gambar Lumba Kecil?"
+        },
+        {
+          "questionId": "paud-ikan-hitung-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ikan-hitung-q4",
+          "voicePrompt": "Mari ketuk 2 Kerang Mutiara satu demi satu!"
+        },
+        {
+          "questionId": "paud-ikan-hitung-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ikan-hitung-q5",
+          "voicePrompt": "Cari gambar Kuda Laut yang bermain di sekitar sini ya."
+        },
+        {
+          "questionId": "paud-ikan-hitung-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ikan-hitung-q6",
+          "voicePrompt": "Hitung pelan sampai 3 ya, lalu lihat kejutannya!"
+        },
+        {
+          "questionId": "paud-ikan-hitung-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-ikan-hitung-b1",
+          "voicePrompt": "Siapa sahabat utama di Anemon hangat? Ketuk gambar Ikan Badut!"
+        },
+        {
+          "questionId": "paud-ikan-hitung-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-ikan-hitung-b2",
+          "voicePrompt": "Ada 4 Penyu Hijau lewat di sini. Ayo ketuk sambil berhitung!"
+        },
+        {
+          "questionId": "paud-ikan-hitung-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-ikan-hitung-b3",
+          "voicePrompt": "Mana gambar Kepiting Kecil? Ketuk pelan-pelan ya."
+        },
+        {
+          "questionId": "paud-ikan-hitung-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-ikan-hitung-b4",
+          "voicePrompt": "Ketuk 3 gelembung Ikan Anemon satu per satu bersama Duma!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/paud-ikan-hitung?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/paud-ikan-hitung?kind=praise",
+        "dumaPraiseVoice": "Asyik! Kamu sudah berhitung bersama Ikan Badut Mimo. Duma senang sekali menemanimu hari ini!"
+      }
+    },
+    {
+      "chapterId": "paud-bintang-bentuk",
+      "levelId": "paud",
+      "title": "Bentuk Bintang Laut",
+      "intip": [
+        {
+          "slideId": "paud-bintang-bentuk-slide-1",
+          "audioUrl": "/api/audio/intip/paud-bintang-bentuk-slide-1",
+          "narration": "Lihat Bintang Laut Binar! Ia berjemur tenang di atas pasir putih pantai dangkal."
+        },
+        {
+          "slideId": "paud-bintang-bentuk-slide-2",
+          "audioUrl": "/api/audio/intip/paud-bintang-bentuk-slide-2",
+          "narration": "Di pasir ada mutiara bulat, batu lonjong, dan bentuk bintang bersudut lima seperti Binar."
+        },
+        {
+          "slideId": "paud-bintang-bentuk-slide-3",
+          "audioUrl": "/api/audio/intip/paud-bintang-bentuk-slide-3",
+          "narration": "Binar melangkah pelan meninggalkan jejak bintang lucu. Yuk mainkan bentuk di Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "paud-bintang-bentuk-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-bintang-bentuk-q1",
+          "voicePrompt": "Ayo temukan gambar Bintang Laut yang bersudut lima di pasir!"
+        },
+        {
+          "questionId": "paud-bintang-bentuk-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-bintang-bentuk-q2",
+          "voicePrompt": "Ayo ketuk 2 Bintang Pasir satu per satu sambil berhitung pelan!"
+        },
+        {
+          "questionId": "paud-bintang-bentuk-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-bintang-bentuk-q3",
+          "voicePrompt": "Bintang Laut mengundang Kerang Mutiara. Mana gambar Kerang Mutiara?"
+        },
+        {
+          "questionId": "paud-bintang-bentuk-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-bintang-bentuk-q4",
+          "voicePrompt": "Mari ketuk 4 Ikan Buntal satu demi satu!"
+        },
+        {
+          "questionId": "paud-bintang-bentuk-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-bintang-bentuk-q5",
+          "voicePrompt": "Cari gambar Nautilus yang bermain di sekitar sini ya."
+        },
+        {
+          "questionId": "paud-bintang-bentuk-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-bintang-bentuk-q6",
+          "voicePrompt": "Hitung pelan sampai 5 ya, lalu lihat kejutannya!"
+        },
+        {
+          "questionId": "paud-bintang-bentuk-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-bintang-bentuk-b1",
+          "voicePrompt": "Siapa sahabat utama di Pasir putih dangkal? Ketuk gambar Bintang Laut!"
+        },
+        {
+          "questionId": "paud-bintang-bentuk-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-bintang-bentuk-b2",
+          "voicePrompt": "Ada 3 Kepiting Kecil lewat di sini. Ayo ketuk sambil berhitung!"
+        },
+        {
+          "questionId": "paud-bintang-bentuk-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-bintang-bentuk-b3",
+          "voicePrompt": "Mana gambar Penyu Hijau? Ketuk pelan-pelan ya."
+        },
+        {
+          "questionId": "paud-bintang-bentuk-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-bintang-bentuk-b4",
+          "voicePrompt": "Ketuk 4 gelembung Bintang Pasir satu per satu bersama Duma!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/paud-bintang-bentuk?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/paud-bintang-bentuk?kind=praise",
+        "dumaPraiseVoice": "Hebat! Duma senang melihatmu mengenali bentuk bintang dan mutiara bersama Binar."
+      }
+    },
+    {
+      "chapterId": "paud-kuda-laut-suara",
+      "levelId": "paud",
+      "title": "Bunyi Kuda Laut",
+      "intip": [
+        {
+          "slideId": "paud-kuda-laut-suara-slide-1",
+          "audioUrl": "/api/audio/intip/paud-kuda-laut-suara-slide-1",
+          "narration": "Ini Kuda Laut Kiki! Ia melingkarkan ekor mungilnya pada batang rumput laut hijau."
+        },
+        {
+          "slideId": "paud-kuda-laut-suara-slide-2",
+          "audioUrl": "/api/audio/intip/paud-kuda-laut-suara-slide-2",
+          "narration": "Kiki berbisik 'tik-tik' pelan, sementara gelembung air berbunyi 'blub-blub' ceria."
+        },
+        {
+          "slideId": "paud-kuda-laut-suara-slide-3",
+          "audioUrl": "/api/audio/intip/paud-kuda-laut-suara-slide-3",
+          "narration": "Yuk tirukan dan dengarkan bunyi teman laut Kiki di Peti Mainan Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "paud-kuda-laut-suara-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kuda-laut-suara-q1",
+          "voicePrompt": "Ayo temukan gambar Kuda Laut yang berbunyi tik-tik lembut!"
+        },
+        {
+          "questionId": "paud-kuda-laut-suara-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kuda-laut-suara-q2",
+          "voicePrompt": "Ayo ketuk 3 Nada Gelembung satu per satu sambil berhitung pelan!"
+        },
+        {
+          "questionId": "paud-kuda-laut-suara-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kuda-laut-suara-q3",
+          "voicePrompt": "Kuda Laut mengundang Ubur-Ubur. Mana gambar Ubur-Ubur?"
+        },
+        {
+          "questionId": "paud-kuda-laut-suara-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kuda-laut-suara-q4",
+          "voicePrompt": "Mari ketuk 2 Lumba Kecil satu demi satu!"
+        },
+        {
+          "questionId": "paud-kuda-laut-suara-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kuda-laut-suara-q5",
+          "voicePrompt": "Cari gambar Kerang Mutiara yang bermain di sekitar sini ya."
+        },
+        {
+          "questionId": "paud-kuda-laut-suara-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kuda-laut-suara-q6",
+          "voicePrompt": "Hitung pelan sampai 4 ya, lalu lihat kejutannya!"
+        },
+        {
+          "questionId": "paud-kuda-laut-suara-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kuda-laut-suara-b1",
+          "voicePrompt": "Siapa sahabat utama di Rumpun rumput laut? Ketuk gambar Kuda Laut!"
+        },
+        {
+          "questionId": "paud-kuda-laut-suara-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kuda-laut-suara-b2",
+          "voicePrompt": "Ada 5 Ikan Badut lewat di sini. Ayo ketuk sambil berhitung!"
+        },
+        {
+          "questionId": "paud-kuda-laut-suara-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kuda-laut-suara-b3",
+          "voicePrompt": "Mana gambar Belut Pita? Ketuk pelan-pelan ya."
+        },
+        {
+          "questionId": "paud-kuda-laut-suara-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kuda-laut-suara-b4",
+          "voicePrompt": "Ketuk 2 gelembung Nada Gelembung satu per satu bersama Duma!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/paud-kuda-laut-suara?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/paud-kuda-laut-suara?kind=praise",
+        "dumaPraiseVoice": "Bagus sekali! Duma bangga kamu mendengarkan bunyi teman laut bersama Kuda Laut Kiki!"
+      }
+    },
+    {
+      "chapterId": "paud-kepiting-kiri-kanan",
+      "levelId": "paud",
+      "title": "Jalan Kepiting Kecil",
+      "intip": [
+        {
+          "slideId": "paud-kepiting-kiri-kanan-slide-1",
+          "audioUrl": "/api/audio/intip/paud-kepiting-kiri-kanan-slide-1",
+          "narration": "Lucunya Kepiting Kecil Koko! Ia berjalan miring ke kiri dan ke kanan di sela batu pantai."
+        },
+        {
+          "slideId": "paud-kepiting-kiri-kanan-slide-2",
+          "audioUrl": "/api/audio/intip/paud-kepiting-kiri-kanan-slide-2",
+          "narration": "Di sebelah kiri ada kerang merah, di sebelah kanan ada kolam air hangat untuk bermain."
+        },
+        {
+          "slideId": "paud-kepiting-kiri-kanan-slide-3",
+          "audioUrl": "/api/audio/intip/paud-kepiting-kiri-kanan-slide-3",
+          "narration": "Pintar! Sekarang bantu Koko mencoba berpindah kiri-kanan di Utak-atik ya!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "paud-kepiting-kiri-kanan-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kepiting-kiri-kanan-q1",
+          "voicePrompt": "Ayo temukan gambar Kepiting Kecil yang berjalan ke samping di batu!"
+        },
+        {
+          "questionId": "paud-kepiting-kiri-kanan-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kepiting-kiri-kanan-q2",
+          "voicePrompt": "Ayo ketuk 2 Langkah Pantai satu per satu sambil berhitung pelan!"
+        },
+        {
+          "questionId": "paud-kepiting-kiri-kanan-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kepiting-kiri-kanan-q3",
+          "voicePrompt": "Kepiting Kecil mengundang Lobster Karang. Mana gambar Lobster Karang?"
+        },
+        {
+          "questionId": "paud-kepiting-kiri-kanan-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kepiting-kiri-kanan-q4",
+          "voicePrompt": "Mari ketuk 5 Bintang Laut satu demi satu!"
+        },
+        {
+          "questionId": "paud-kepiting-kiri-kanan-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kepiting-kiri-kanan-q5",
+          "voicePrompt": "Cari gambar Penyu Hijau yang bermain di sekitar sini ya."
+        },
+        {
+          "questionId": "paud-kepiting-kiri-kanan-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kepiting-kiri-kanan-q6",
+          "voicePrompt": "Hitung pelan sampai 3 ya, lalu lihat kejutannya!"
+        },
+        {
+          "questionId": "paud-kepiting-kiri-kanan-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kepiting-kiri-kanan-b1",
+          "voicePrompt": "Siapa sahabat utama di Batu pantai? Ketuk gambar Kepiting Kecil!"
+        },
+        {
+          "questionId": "paud-kepiting-kiri-kanan-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kepiting-kiri-kanan-b2",
+          "voicePrompt": "Ada 4 Kerang Mutiara lewat di sini. Ayo ketuk sambil berhitung!"
+        },
+        {
+          "questionId": "paud-kepiting-kiri-kanan-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kepiting-kiri-kanan-b3",
+          "voicePrompt": "Mana gambar Anjing Laut? Ketuk pelan-pelan ya."
+        },
+        {
+          "questionId": "paud-kepiting-kiri-kanan-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kepiting-kiri-kanan-b4",
+          "voicePrompt": "Ketuk 5 gelembung Langkah Pantai satu per satu bersama Duma!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/paud-kepiting-kiri-kanan?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/paud-kepiting-kiri-kanan?kind=praise",
+        "dumaPraiseVoice": "Pintar sekali! Duma bangga kamu sudah membantu Kepiting Koko mengenal arah kiri dan kanan!"
+      }
+    },
+    {
+      "chapterId": "paud-ubur-pelan",
+      "levelId": "paud",
+      "title": "Tari Ubur-Ubur",
+      "intip": [
+        {
+          "slideId": "paud-ubur-pelan-slide-1",
+          "audioUrl": "/api/audio/intip/paud-ubur-pelan-slide-1",
+          "narration": "Ini Ubur-Ubur Lala! Ia berenang naik turun dengan gerakan yang sangat pelan dan lembut."
+        },
+        {
+          "slideId": "paud-ubur-pelan-slide-2",
+          "audioUrl": "/api/audio/intip/paud-ubur-pelan-slide-2",
+          "narration": "Tidak perlu terburu-buru. Lala menari mengikuti arus tenang sambil tersenyum ramah."
+        },
+        {
+          "slideId": "paud-ubur-pelan-slide-3",
+          "audioUrl": "/api/audio/intip/paud-ubur-pelan-slide-3",
+          "narration": "Hebat! Yuk lihat tarian pelan Lala dan atur posisinya di Peti Mainan!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "paud-ubur-pelan-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ubur-pelan-q1",
+          "voicePrompt": "Ayo temukan gambar Ubur-Ubur yang mengapung lembut seperti payung!"
+        },
+        {
+          "questionId": "paud-ubur-pelan-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ubur-pelan-q2",
+          "voicePrompt": "Ayo ketuk 3 Tari Pelan satu per satu sambil berhitung pelan!"
+        },
+        {
+          "questionId": "paud-ubur-pelan-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ubur-pelan-q3",
+          "voicePrompt": "Ubur-Ubur mengundang Belut Pita. Mana gambar Belut Pita?"
+        },
+        {
+          "questionId": "paud-ubur-pelan-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ubur-pelan-q4",
+          "voicePrompt": "Mari ketuk 4 Pari Manta satu demi satu!"
+        },
+        {
+          "questionId": "paud-ubur-pelan-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ubur-pelan-q5",
+          "voicePrompt": "Cari gambar Kuda Laut yang bermain di sekitar sini ya."
+        },
+        {
+          "questionId": "paud-ubur-pelan-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-ubur-pelan-q6",
+          "voicePrompt": "Hitung pelan sampai 2 ya, lalu lihat kejutannya!"
+        },
+        {
+          "questionId": "paud-ubur-pelan-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-ubur-pelan-b1",
+          "voicePrompt": "Siapa sahabat utama di Arus tenang? Ketuk gambar Ubur-Ubur!"
+        },
+        {
+          "questionId": "paud-ubur-pelan-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-ubur-pelan-b2",
+          "voicePrompt": "Ada 5 Penyu Hijau lewat di sini. Ayo ketuk sambil berhitung!"
+        },
+        {
+          "questionId": "paud-ubur-pelan-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-ubur-pelan-b3",
+          "voicePrompt": "Mana gambar Nautilus? Ketuk pelan-pelan ya."
+        },
+        {
+          "questionId": "paud-ubur-pelan-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-ubur-pelan-b4",
+          "voicePrompt": "Ketuk 3 gelembung Tari Pelan satu per satu bersama Duma!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/paud-ubur-pelan?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/paud-ubur-pelan?kind=praise",
+        "dumaPraiseVoice": "Tenang sekali! Duma senang melihatmu mengikuti irama lembut bersama Ubur-Ubur Lala!"
+      }
+    },
+    {
+      "chapterId": "paud-dugong-lamun",
+      "levelId": "paud",
+      "title": "Bekal Padang Lamun",
+      "intip": [
+        {
+          "slideId": "paud-dugong-lamun-slide-1",
+          "audioUrl": "/api/audio/intip/paud-dugong-lamun-slide-1",
+          "narration": "Kenalkan, ini Dugong Didi! Di padang lamun yang luas, tumbuh ribuan daun hijau lembut."
+        },
+        {
+          "slideId": "paud-dugong-lamun-slide-2",
+          "audioUrl": "/api/audio/intip/paud-dugong-lamun-slide-2",
+          "narration": "Didi mengumpulkan bekal daun lamun dan memisahkan ranting kayu yang terbawa ombak."
+        },
+        {
+          "slideId": "paud-dugong-lamun-slide-3",
+          "audioUrl": "/api/audio/intip/paud-dugong-lamun-slide-3",
+          "narration": "Didi membagi bekalnya dengan adil. Yuk rapikan keranjang lamun di Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "paud-dugong-lamun-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-dugong-lamun-q1",
+          "voicePrompt": "Ayo temukan gambar Dugong Sahabat yang makan daun lamun hijau segar!"
+        },
+        {
+          "questionId": "paud-dugong-lamun-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-dugong-lamun-q2",
+          "voicePrompt": "Ayo ketuk 4 Ikat Lamun satu per satu sambil berhitung pelan!"
+        },
+        {
+          "questionId": "paud-dugong-lamun-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-dugong-lamun-q3",
+          "voicePrompt": "Dugong Sahabat mengundang Penyu Hijau. Mana gambar Penyu Hijau?"
+        },
+        {
+          "questionId": "paud-dugong-lamun-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-dugong-lamun-q4",
+          "voicePrompt": "Mari ketuk 5 Ikan Kupu-Kupu satu demi satu!"
+        },
+        {
+          "questionId": "paud-dugong-lamun-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-dugong-lamun-q5",
+          "voicePrompt": "Cari gambar Nautilus yang bermain di sekitar sini ya."
+        },
+        {
+          "questionId": "paud-dugong-lamun-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-dugong-lamun-q6",
+          "voicePrompt": "Hitung pelan sampai 3 ya, lalu lihat kejutannya!"
+        },
+        {
+          "questionId": "paud-dugong-lamun-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-dugong-lamun-b1",
+          "voicePrompt": "Siapa sahabat utama di Padang lamun hijau? Ketuk gambar Dugong Sahabat!"
+        },
+        {
+          "questionId": "paud-dugong-lamun-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-dugong-lamun-b2",
+          "voicePrompt": "Ada 2 Ikan Badut lewat di sini. Ayo ketuk sambil berhitung!"
+        },
+        {
+          "questionId": "paud-dugong-lamun-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-dugong-lamun-b3",
+          "voicePrompt": "Mana gambar Bintang Laut? Ketuk pelan-pelan ya."
+        },
+        {
+          "questionId": "paud-dugong-lamun-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-dugong-lamun-b4",
+          "voicePrompt": "Ketuk 4 gelembung Ikat Lamun satu per satu bersama Duma!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/paud-dugong-lamun?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/paud-dugong-lamun?kind=praise",
+        "dumaPraiseVoice": "Wah, hebat! Duma bangga kamu membantu Dugong Didi mengumpulkan bekal daun lamun!"
+      }
+    },
+    {
+      "chapterId": "paud-belut-gua",
+      "levelId": "paud",
+      "title": "Gua Cahaya Belut Pita",
+      "intip": [
+        {
+          "slideId": "paud-belut-gua-slide-1",
+          "audioUrl": "/api/audio/intip/paud-belut-gua-slide-1",
+          "narration": "Coba lihat di mulut gua dangkal! Ada Belut Pita yang menyapa ramah seperti pita menari."
+        },
+        {
+          "slideId": "paud-belut-gua-slide-2",
+          "audioUrl": "/api/audio/intip/paud-belut-gua-slide-2",
+          "narration": "Belut Pita tubuhnya panjang lentur, sementara batu kristal gua bentuknya pendek mungil."
+        },
+        {
+          "slideId": "paud-belut-gua-slide-3",
+          "audioUrl": "/api/audio/intip/paud-belut-gua-slide-3",
+          "narration": "Di dalam gua tidak gelap karena pantulan matahari siang. Ayo main di Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "paud-belut-gua-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-belut-gua-q1",
+          "voicePrompt": "Ayo temukan gambar Belut Pita yang panjang biru bergaris kuning!"
+        },
+        {
+          "questionId": "paud-belut-gua-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-belut-gua-q2",
+          "voicePrompt": "Ayo ketuk 2 Kristal Gua satu per satu sambil berhitung pelan!"
+        },
+        {
+          "questionId": "paud-belut-gua-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-belut-gua-q3",
+          "voicePrompt": "Belut Pita mengundang Gurita Ramah. Mana gambar Gurita Ramah?"
+        },
+        {
+          "questionId": "paud-belut-gua-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-belut-gua-q4",
+          "voicePrompt": "Mari ketuk 3 Kerang Mutiara satu demi satu!"
+        },
+        {
+          "questionId": "paud-belut-gua-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-belut-gua-q5",
+          "voicePrompt": "Cari gambar Kepiting Kecil yang bermain di sekitar sini ya."
+        },
+        {
+          "questionId": "paud-belut-gua-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-belut-gua-q6",
+          "voicePrompt": "Hitung pelan sampai 5 ya, lalu lihat kejutannya!"
+        },
+        {
+          "questionId": "paud-belut-gua-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-belut-gua-b1",
+          "voicePrompt": "Siapa sahabat utama di Gua bawah laut dangkal? Ketuk gambar Belut Pita!"
+        },
+        {
+          "questionId": "paud-belut-gua-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-belut-gua-b2",
+          "voicePrompt": "Ada 4 Ubur-Ubur lewat di sini. Ayo ketuk sambil berhitung!"
+        },
+        {
+          "questionId": "paud-belut-gua-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-belut-gua-b3",
+          "voicePrompt": "Mana gambar Kuda Laut? Ketuk pelan-pelan ya."
+        },
+        {
+          "questionId": "paud-belut-gua-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-belut-gua-b4",
+          "voicePrompt": "Ketuk 2 gelembung Kristal Gua satu per satu bersama Duma!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/paud-belut-gua?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/paud-belut-gua?kind=praise",
+        "dumaPraiseVoice": "Bagus sekali! Kamu sudah menolong Belut Pita menghias gua cahaya dengan sangat rapi!"
+      }
+    },
+    {
+      "chapterId": "paud-kupukupu-kapal",
+      "levelId": "paud",
+      "title": "Ikan Kupu-Kupu Kapal",
+      "intip": [
+        {
+          "slideId": "paud-kupukupu-kapal-slide-1",
+          "audioUrl": "/api/audio/intip/paud-kupukupu-kapal-slide-1",
+          "narration": "Di air dangkal ada perahu kayu tua yang sudah berubah menjadi taman bermain ikan kupu-kupu!"
+        },
+        {
+          "slideId": "paud-kupukupu-kapal-slide-2",
+          "audioUrl": "/api/audio/intip/paud-kupukupu-kapal-slide-2",
+          "narration": "Ikan Kupu-Kupu Kiki suka berenang berpasangan menyusuri jendela perahu kayu."
+        },
+        {
+          "slideId": "paud-kupukupu-kapal-slide-3",
+          "audioUrl": "/api/audio/intip/paud-kupukupu-kapal-slide-3",
+          "narration": "Bukan emas sungguhan, melainkan kerang cantik! Yuk mainkan dek perahu di Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "paud-kupukupu-kapal-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kupukupu-kapal-q1",
+          "voicePrompt": "Ayo temukan gambar Ikan Kupu-Kupu yang berwarna kuning di perahu kayu!"
+        },
+        {
+          "questionId": "paud-kupukupu-kapal-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kupukupu-kapal-q2",
+          "voicePrompt": "Ayo ketuk 3 Dek Perahu satu per satu sambil berhitung pelan!"
+        },
+        {
+          "questionId": "paud-kupukupu-kapal-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kupukupu-kapal-q3",
+          "voicePrompt": "Ikan Kupu-Kupu mengundang Anjing Laut. Mana gambar Anjing Laut?"
+        },
+        {
+          "questionId": "paud-kupukupu-kapal-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kupukupu-kapal-q4",
+          "voicePrompt": "Mari ketuk 5 Ikan Badut satu demi satu!"
+        },
+        {
+          "questionId": "paud-kupukupu-kapal-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kupukupu-kapal-q5",
+          "voicePrompt": "Cari gambar Bintang Laut yang bermain di sekitar sini ya."
+        },
+        {
+          "questionId": "paud-kupukupu-kapal-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/paud-kupukupu-kapal-q6",
+          "voicePrompt": "Hitung pelan sampai 4 ya, lalu lihat kejutannya!"
+        },
+        {
+          "questionId": "paud-kupukupu-kapal-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kupukupu-kapal-b1",
+          "voicePrompt": "Siapa sahabat utama di Bangkai perahu kayu dangkal? Ketuk gambar Ikan Kupu-Kupu!"
+        },
+        {
+          "questionId": "paud-kupukupu-kapal-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kupukupu-kapal-b2",
+          "voicePrompt": "Ada 2 Penyu Hijau lewat di sini. Ayo ketuk sambil berhitung!"
+        },
+        {
+          "questionId": "paud-kupukupu-kapal-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kupukupu-kapal-b3",
+          "voicePrompt": "Mana gambar Lumba Kecil? Ketuk pelan-pelan ya."
+        },
+        {
+          "questionId": "paud-kupukupu-kapal-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/paud-kupukupu-kapal-b4",
+          "voicePrompt": "Ketuk 5 gelembung Dek Perahu satu per satu bersama Duma!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/paud-kupukupu-kapal?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/paud-kupukupu-kapal?kind=praise",
+        "dumaPraiseVoice": "Hore! Kamu sudah membantu Ikan Kupu-Kupu Kiki di taman perahu kayu!"
+      }
+    },
+    {
+      "chapterId": "tka-gurita-urut",
+      "levelId": "tka",
+      "title": "Urutan Batu Gurita",
+      "intip": [
+        {
+          "slideId": "tka-gurita-urut-slide-1",
+          "audioUrl": "/api/audio/intip/tka-gurita-urut-slide-1",
+          "narration": "Ini Gurita Ramah Guri! Ia suka menyusun batu karang di depan celah rumahnya agar rapi."
+        },
+        {
+          "slideId": "tka-gurita-urut-slide-2",
+          "audioUrl": "/api/audio/intip/tka-gurita-urut-slide-2",
+          "narration": "Kalau disusun dari paling kecil ke paling besar, tangga batu Guri mudah dilompati!"
+        },
+        {
+          "slideId": "tka-gurita-urut-slide-3",
+          "audioUrl": "/api/audio/intip/tka-gurita-urut-slide-3",
+          "narration": "Yuk susun batu dan teman laut milik Guri sesuka hatimu di Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tka-gurita-urut-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-gurita-urut-q1",
+          "voicePrompt": "Teman mana yang memakai delapan lengan lentur untuk menyusun batu?"
+        },
+        {
+          "questionId": "tka-gurita-urut-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-gurita-urut-q2",
+          "voicePrompt": "Ayo ketuk berurutan mulai dari Kecil, Sedang, lalu Besar!"
+        },
+        {
+          "questionId": "tka-gurita-urut-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-gurita-urut-q3",
+          "voicePrompt": "Hewan karang mana yang membuka cangkangnya memperlihatkan mutiara?"
+        },
+        {
+          "questionId": "tka-gurita-urut-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-gurita-urut-q4",
+          "voicePrompt": "Sekarang ketuk mulai dari Besar, Sedang, lalu Kecil!"
+        },
+        {
+          "questionId": "tka-gurita-urut-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-gurita-urut-q5",
+          "voicePrompt": "Di Celah karang ungu, siapa sahabat utama kita hari ini?"
+        },
+        {
+          "questionId": "tka-gurita-urut-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-gurita-urut-q6",
+          "voicePrompt": "Ketuk dari yang paling kecil ke yang paling besar untuk menutup perjalanan ini!"
+        },
+        {
+          "questionId": "tka-gurita-urut-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-gurita-urut-b1",
+          "voicePrompt": "Dari tiga gambar ini, mana teman yang ukurannya kecil?"
+        },
+        {
+          "questionId": "tka-gurita-urut-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-gurita-urut-b2",
+          "voicePrompt": "Ayo urutkan tiga teman laut berikut dari kecil sampai besar!"
+        },
+        {
+          "questionId": "tka-gurita-urut-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-gurita-urut-b3",
+          "voicePrompt": "Antara sahabat ini, mana yang paling besar?"
+        },
+        {
+          "questionId": "tka-gurita-urut-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-gurita-urut-b4",
+          "voicePrompt": "Ketuk mulai dari ukuran terbesar menuju yang terkecil ya!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tka-gurita-urut?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tka-gurita-urut?kind=praise",
+        "dumaPraiseVoice": "Rapi sekali! Duma suka melihat caramu mengurutkan benda laut dengan sabar bersama Gurita Guri."
+      }
+    },
+    {
+      "chapterId": "tka-kerang-besar-kecil",
+      "levelId": "tka",
+      "title": "Ukuran Kerang Mutiara",
+      "intip": [
+        {
+          "slideId": "tka-kerang-besar-kecil-slide-1",
+          "audioUrl": "/api/audio/intip/tka-kerang-besar-kecil-slide-1",
+          "narration": "Kerang Mutiara Muti menyimpan mutiara berbagai ukuran di teras karang merah muda."
+        },
+        {
+          "slideId": "tka-kerang-besar-kecil-slide-2",
+          "audioUrl": "/api/audio/intip/tka-kerang-besar-kecil-slide-2",
+          "narration": "Dengan membandingkan dua benda, Muti tahu mutiara mana yang cocok untuk bros atau kalung."
+        },
+        {
+          "slideId": "tka-kerang-besar-kecil-slide-3",
+          "audioUrl": "/api/audio/intip/tka-kerang-besar-kecil-slide-3",
+          "narration": "Ayo bantu Muti mengelompokkan ukuran benda di Peti Mainan Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tka-kerang-besar-kecil-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kerang-besar-kecil-q1",
+          "voicePrompt": "Pilih hewan cangkang yang membuat mutiara berkilau!"
+        },
+        {
+          "questionId": "tka-kerang-besar-kecil-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kerang-besar-kecil-q2",
+          "voicePrompt": "Ayo ketuk berurutan mulai dari Mungil, Tanggung, lalu Jumbo!"
+        },
+        {
+          "questionId": "tka-kerang-besar-kecil-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kerang-besar-kecil-q3",
+          "voicePrompt": "Antara teman berikut, mana yang tubuhnya paling besar?"
+        },
+        {
+          "questionId": "tka-kerang-besar-kecil-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kerang-besar-kecil-q4",
+          "voicePrompt": "Sekarang ketuk mulai dari Jumbo, Tanggung, lalu Mungil!"
+        },
+        {
+          "questionId": "tka-kerang-besar-kecil-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kerang-besar-kecil-q5",
+          "voicePrompt": "Di Teras karang, siapa sahabat utama kita hari ini?"
+        },
+        {
+          "questionId": "tka-kerang-besar-kecil-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kerang-besar-kecil-q6",
+          "voicePrompt": "Ketuk dari yang paling kecil ke yang paling besar untuk menutup perjalanan ini!"
+        },
+        {
+          "questionId": "tka-kerang-besar-kecil-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kerang-besar-kecil-b1",
+          "voicePrompt": "Dari tiga gambar ini, mana teman yang ukurannya mungil?"
+        },
+        {
+          "questionId": "tka-kerang-besar-kecil-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kerang-besar-kecil-b2",
+          "voicePrompt": "Ayo urutkan tiga teman laut berikut dari kecil sampai besar!"
+        },
+        {
+          "questionId": "tka-kerang-besar-kecil-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kerang-besar-kecil-b3",
+          "voicePrompt": "Antara sahabat ini, mana yang paling jumbo?"
+        },
+        {
+          "questionId": "tka-kerang-besar-kecil-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kerang-besar-kecil-b4",
+          "voicePrompt": "Ketuk mulai dari ukuran terbesar menuju yang terkecil ya!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tka-kerang-besar-kecil?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tka-kerang-besar-kecil?kind=praise",
+        "dumaPraiseVoice": "Hebat sekali! Kamu membantu Muti merapikan koleksi mutiara dengan cermat!"
+      }
+    },
+    {
+      "chapterId": "tka-buntal-pola",
+      "levelId": "tka",
+      "title": "Pola Ikan Buntal",
+      "intip": [
+        {
+          "slideId": "tka-buntal-pola-slide-1",
+          "audioUrl": "/api/audio/intip/tka-buntal-pola-slide-1",
+          "narration": "Ikan Buntal Boni menghias taman kipas laut dengan barisan kipas yang punya pola berulang!"
+        },
+        {
+          "slideId": "tka-buntal-pola-slide-2",
+          "audioUrl": "/api/audio/intip/tka-buntal-pola-slide-2",
+          "narration": "Lihat urutannya: besar-kecil-besar-kecil! Jika satu hilang, kita mudah menebak lanjutannya."
+        },
+        {
+          "slideId": "tka-buntal-pola-slide-3",
+          "audioUrl": "/api/audio/intip/tka-buntal-pola-slide-3",
+          "narration": "Sebentar lagi kamu bisa menyusun pola sendiri di Peti Mainan Utak-atik bersama Boni!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tka-buntal-pola-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-buntal-pola-q1",
+          "voicePrompt": "Teman laut mana yang bisa menggembung bulat di Taman Kipas?"
+        },
+        {
+          "questionId": "tka-buntal-pola-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-buntal-pola-q2",
+          "voicePrompt": "Ayo ketuk berurutan mulai dari Pendek, Sedang, lalu Panjang!"
+        },
+        {
+          "questionId": "tka-buntal-pola-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-buntal-pola-q3",
+          "voicePrompt": "Mana sahabat yang tubuhnya panjang menyerupai pita?"
+        },
+        {
+          "questionId": "tka-buntal-pola-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-buntal-pola-q4",
+          "voicePrompt": "Sekarang ketuk mulai dari Lebar, Sedang, lalu Ramping!"
+        },
+        {
+          "questionId": "tka-buntal-pola-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-buntal-pola-q5",
+          "voicePrompt": "Di Taman kipas laut, siapa sahabat utama kita hari ini?"
+        },
+        {
+          "questionId": "tka-buntal-pola-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-buntal-pola-q6",
+          "voicePrompt": "Ketuk dari yang paling kecil ke yang paling besar untuk menutup perjalanan ini!"
+        },
+        {
+          "questionId": "tka-buntal-pola-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-buntal-pola-b1",
+          "voicePrompt": "Dari tiga gambar ini, mana teman yang ukurannya pendek?"
+        },
+        {
+          "questionId": "tka-buntal-pola-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-buntal-pola-b2",
+          "voicePrompt": "Ayo urutkan tiga teman laut berikut dari kecil sampai besar!"
+        },
+        {
+          "questionId": "tka-buntal-pola-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-buntal-pola-b3",
+          "voicePrompt": "Antara sahabat ini, mana yang paling lebar?"
+        },
+        {
+          "questionId": "tka-buntal-pola-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-buntal-pola-b4",
+          "voicePrompt": "Ketuk mulai dari ukuran terbesar menuju yang terkecil ya!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tka-buntal-pola?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tka-buntal-pola?kind=praise",
+        "dumaPraiseVoice": "Keren sekali! Kamu berhasil membantu Ikan Buntal Boni menyusun pola Taman Kipas!"
+      }
+    },
+    {
+      "chapterId": "tka-kuda-pasang",
+      "levelId": "tka",
+      "title": "Pasangan Kuda Laut",
+      "intip": [
+        {
+          "slideId": "tka-kuda-pasang-slide-1",
+          "audioUrl": "/api/audio/intip/tka-kuda-pasang-slide-1",
+          "narration": "Kuda Laut Kana mengajak sepupunya menari berpasangan di antara terumbu pelangi."
+        },
+        {
+          "slideId": "tka-kuda-pasang-slide-2",
+          "audioUrl": "/api/audio/intip/tka-kuda-pasang-slide-2",
+          "narration": "Agar tidak tertukar saat arus lewat, pasangan kuda laut mencocokkan warna siripnya."
+        },
+        {
+          "slideId": "tka-kuda-pasang-slide-3",
+          "audioUrl": "/api/audio/intip/tka-kuda-pasang-slide-3",
+          "narration": "Yuk jodohkan pasangan laut yang lucu di Utak-atik sebelum masuk ke Bantu!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tka-kuda-pasang-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kuda-pasang-q1",
+          "voicePrompt": "Hewan mana di Terumbu Pelangi yang berpegangan memakai ekor mungilnya?"
+        },
+        {
+          "questionId": "tka-kuda-pasang-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kuda-pasang-q2",
+          "voicePrompt": "Ayo ketuk berurutan mulai dari Tipis, Sedang, lalu Tebal!"
+        },
+        {
+          "questionId": "tka-kuda-pasang-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kuda-pasang-q3",
+          "voicePrompt": "Mana ikan kuning bergaris hitam yang berenang berpasangan?"
+        },
+        {
+          "questionId": "tka-kuda-pasang-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kuda-pasang-q4",
+          "voicePrompt": "Sekarang ketuk mulai dari Tinggi, Sedang, lalu Rendah!"
+        },
+        {
+          "questionId": "tka-kuda-pasang-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kuda-pasang-q5",
+          "voicePrompt": "Di Terumbu pelangi, siapa sahabat utama kita hari ini?"
+        },
+        {
+          "questionId": "tka-kuda-pasang-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kuda-pasang-q6",
+          "voicePrompt": "Ketuk dari yang paling kecil ke yang paling besar untuk menutup perjalanan ini!"
+        },
+        {
+          "questionId": "tka-kuda-pasang-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kuda-pasang-b1",
+          "voicePrompt": "Dari tiga gambar ini, mana teman yang ukurannya tipis?"
+        },
+        {
+          "questionId": "tka-kuda-pasang-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kuda-pasang-b2",
+          "voicePrompt": "Ayo urutkan tiga teman laut berikut dari kecil sampai besar!"
+        },
+        {
+          "questionId": "tka-kuda-pasang-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kuda-pasang-b3",
+          "voicePrompt": "Antara sahabat ini, mana yang paling tinggi?"
+        },
+        {
+          "questionId": "tka-kuda-pasang-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kuda-pasang-b4",
+          "voicePrompt": "Ketuk mulai dari ukuran terbesar menuju yang terkecil ya!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tka-kuda-pasang?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tka-kuda-pasang?kind=praise",
+        "dumaPraiseVoice": "Bagus sekali! Kamu membantu Kuda Laut Kana menjodohkan semua pasangan di terumbu pelangi!"
+      }
+    },
+    {
+      "chapterId": "tka-lobster-kelompok",
+      "levelId": "tka",
+      "title": "Kelompok Lobster Karang",
+      "intip": [
+        {
+          "slideId": "tka-lobster-kelompok-slide-1",
+          "audioUrl": "/api/audio/intip/tka-lobster-kelompok-slide-1",
+          "narration": "Lobster Karang Lobi menjadi ketua piknik di lengkung batu! Ia mengelompokkan tamu laut."
+        },
+        {
+          "slideId": "tka-lobster-kelompok-slide-2",
+          "audioUrl": "/api/audio/intip/tka-lobster-kelompok-slide-2",
+          "narration": "Hewan bercangkang duduk di batu hangat, hewan berenang cepat bermain di dekat lengkungan."
+        },
+        {
+          "slideId": "tka-lobster-kelompok-slide-3",
+          "audioUrl": "/api/audio/intip/tka-lobster-kelompok-slide-3",
+          "narration": "Di Peti Mainan Utak-atik, kamu bebas menentukan aturan kelompokmu sendiri!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tka-lobster-kelompok-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-lobster-kelompok-q1",
+          "voicePrompt": "Siapa ketua piknik Lengkung Batu yang mempunyai dua capit besar?"
+        },
+        {
+          "questionId": "tka-lobster-kelompok-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-lobster-kelompok-q2",
+          "voicePrompt": "Ayo ketuk berurutan mulai dari Ringan, Sedang, lalu Berat!"
+        },
+        {
+          "questionId": "tka-lobster-kelompok-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-lobster-kelompok-q3",
+          "voicePrompt": "Selain lobster, hewan mana yang juga punya capit dan berjalan ke samping?"
+        },
+        {
+          "questionId": "tka-lobster-kelompok-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-lobster-kelompok-q4",
+          "voicePrompt": "Sekarang ketuk mulai dari Bercapit Besar, Sedang, lalu Mungil!"
+        },
+        {
+          "questionId": "tka-lobster-kelompok-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-lobster-kelompok-q5",
+          "voicePrompt": "Di Lengkung batu, siapa sahabat utama kita hari ini?"
+        },
+        {
+          "questionId": "tka-lobster-kelompok-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-lobster-kelompok-q6",
+          "voicePrompt": "Ketuk dari yang paling kecil ke yang paling besar untuk menutup perjalanan ini!"
+        },
+        {
+          "questionId": "tka-lobster-kelompok-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-lobster-kelompok-b1",
+          "voicePrompt": "Dari tiga gambar ini, mana teman yang ukurannya ringan?"
+        },
+        {
+          "questionId": "tka-lobster-kelompok-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-lobster-kelompok-b2",
+          "voicePrompt": "Ayo urutkan tiga teman laut berikut dari kecil sampai besar!"
+        },
+        {
+          "questionId": "tka-lobster-kelompok-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-lobster-kelompok-b3",
+          "voicePrompt": "Antara sahabat ini, mana yang paling bercapit besar?"
+        },
+        {
+          "questionId": "tka-lobster-kelompok-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-lobster-kelompok-b4",
+          "voicePrompt": "Ketuk mulai dari ukuran terbesar menuju yang terkecil ya!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tka-lobster-kelompok?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tka-lobster-kelompok?kind=praise",
+        "dumaPraiseVoice": "Mantap! Duma suka caramu membantu Lobster Lobi mengelompokkan teman piknik!"
+      }
+    },
+    {
+      "chapterId": "tka-penyu-jejak",
+      "levelId": "tka",
+      "title": "Jejak Arus Penyu",
+      "intip": [
+        {
+          "slideId": "tka-penyu-jejak-slide-1",
+          "audioUrl": "/api/audio/intip/tka-penyu-jejak-slide-1",
+          "narration": "Penyu Karang Riko adalah penunjuk jalan! Ia mengenali jalur gerbang karang dari jejak gelembung."
+        },
+        {
+          "slideId": "tka-penyu-jejak-slide-2",
+          "audioUrl": "/api/audio/intip/tka-penyu-jejak-slide-2",
+          "narration": "Setiap gerbang punya angka penanda agar rombongan penyu muda tidak tersesat."
+        },
+        {
+          "slideId": "tka-penyu-jejak-slide-3",
+          "audioUrl": "/api/audio/intip/tka-penyu-jejak-slide-3",
+          "narration": "Yuk susun jalur arus dan tanda arah bersama Riko di Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tka-penyu-jejak-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-penyu-jejak-q1",
+          "voicePrompt": "Siapa penunjuk jalan bertempurung yang membaca gelembung di gerbang karang?"
+        },
+        {
+          "questionId": "tka-penyu-jejak-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-penyu-jejak-q2",
+          "voicePrompt": "Ayo ketuk berurutan mulai dari Gerbang 1, Gerbang 2, lalu Gerbang 3!"
+        },
+        {
+          "questionId": "tka-penyu-jejak-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-penyu-jejak-q3",
+          "voicePrompt": "Teman mana yang suka melompat lincah bersama arus penyu?"
+        },
+        {
+          "questionId": "tka-penyu-jejak-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-penyu-jejak-q4",
+          "voicePrompt": "Sekarang ketuk mulai dari Terakhir, Tengah, lalu Pertama!"
+        },
+        {
+          "questionId": "tka-penyu-jejak-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-penyu-jejak-q5",
+          "voicePrompt": "Di Gerbang karang, siapa sahabat utama kita hari ini?"
+        },
+        {
+          "questionId": "tka-penyu-jejak-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-penyu-jejak-q6",
+          "voicePrompt": "Ketuk dari yang paling kecil ke yang paling besar untuk menutup perjalanan ini!"
+        },
+        {
+          "questionId": "tka-penyu-jejak-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-penyu-jejak-b1",
+          "voicePrompt": "Dari tiga gambar ini, mana teman yang ukurannya gerbang 1?"
+        },
+        {
+          "questionId": "tka-penyu-jejak-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-penyu-jejak-b2",
+          "voicePrompt": "Ayo urutkan tiga teman laut berikut dari kecil sampai besar!"
+        },
+        {
+          "questionId": "tka-penyu-jejak-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-penyu-jejak-b3",
+          "voicePrompt": "Antara sahabat ini, mana yang paling terakhir?"
+        },
+        {
+          "questionId": "tka-penyu-jejak-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-penyu-jejak-b4",
+          "voicePrompt": "Ketuk mulai dari ukuran terbesar menuju yang terkecil ya!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tka-penyu-jejak?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tka-penyu-jejak?kind=praise",
+        "dumaPraiseVoice": "Luar biasa! Kamu sukses membantu Penyu Riko membaca jejak arus di gerbang karang!"
+      }
+    },
+    {
+      "chapterId": "tka-anjing-laut-rumput",
+      "levelId": "tka",
+      "title": "Ladang Rumput Anjing Laut",
+      "intip": [
+        {
+          "slideId": "tka-anjing-laut-rumput-slide-1",
+          "audioUrl": "/api/audio/intip/tka-anjing-laut-rumput-slide-1",
+          "narration": "Kenalkan Anjing Laut Sisi! Ia meluncur lincah di ladang rumput laut setinggi pohon kecil."
+        },
+        {
+          "slideId": "tka-anjing-laut-rumput-slide-2",
+          "audioUrl": "/api/audio/intip/tka-anjing-laut-rumput-slide-2",
+          "narration": "Sisi menyusun tongkat rumput laut dari yang paling pendek ke paling tinggi untuk jembatan main."
+        },
+        {
+          "slideId": "tka-anjing-laut-rumput-slide-3",
+          "audioUrl": "/api/audio/intip/tka-anjing-laut-rumput-slide-3",
+          "narration": "Ayo susun batang rumput laut di Utak-atik dan uji ketelitianmu di Bantu!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tka-anjing-laut-rumput-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-anjing-laut-rumput-q1",
+          "voicePrompt": "Mana Anjing Laut yang senang melompat di ladang rumput laut?"
+        },
+        {
+          "questionId": "tka-anjing-laut-rumput-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-anjing-laut-rumput-q2",
+          "voicePrompt": "Ayo ketuk berurutan mulai dari Pendek, Sedang, lalu Tinggi!"
+        },
+        {
+          "questionId": "tka-anjing-laut-rumput-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-anjing-laut-rumput-q3",
+          "voicePrompt": "Hewan panjang warna biru kuning mana yang suka bersembunyi di dasar ladang?"
+        },
+        {
+          "questionId": "tka-anjing-laut-rumput-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-anjing-laut-rumput-q4",
+          "voicePrompt": "Sekarang ketuk mulai dari Paling Tinggi, Sedang, lalu Paling Pendek!"
+        },
+        {
+          "questionId": "tka-anjing-laut-rumput-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-anjing-laut-rumput-q5",
+          "voicePrompt": "Di Ladang rumput laut tinggi, siapa sahabat utama kita hari ini?"
+        },
+        {
+          "questionId": "tka-anjing-laut-rumput-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-anjing-laut-rumput-q6",
+          "voicePrompt": "Ketuk dari yang paling kecil ke yang paling besar untuk menutup perjalanan ini!"
+        },
+        {
+          "questionId": "tka-anjing-laut-rumput-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-anjing-laut-rumput-b1",
+          "voicePrompt": "Dari tiga gambar ini, mana teman yang ukurannya pendek?"
+        },
+        {
+          "questionId": "tka-anjing-laut-rumput-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-anjing-laut-rumput-b2",
+          "voicePrompt": "Ayo urutkan tiga teman laut berikut dari kecil sampai besar!"
+        },
+        {
+          "questionId": "tka-anjing-laut-rumput-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-anjing-laut-rumput-b3",
+          "voicePrompt": "Antara sahabat ini, mana yang paling paling tinggi?"
+        },
+        {
+          "questionId": "tka-anjing-laut-rumput-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-anjing-laut-rumput-b4",
+          "voicePrompt": "Ketuk mulai dari ukuran terbesar menuju yang terkecil ya!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tka-anjing-laut-rumput?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tka-anjing-laut-rumput?kind=praise",
+        "dumaPraiseVoice": "Hebat! Kamu membantu Anjing Laut Sisi membangun jembatan di ladang rumput laut!"
+      }
+    },
+    {
+      "chapterId": "tka-nautilus-kolam",
+      "levelId": "tka",
+      "title": "Kolam Hangat Nautilus",
+      "intip": [
+        {
+          "slideId": "tka-nautilus-kolam-slide-1",
+          "audioUrl": "/api/audio/intip/tka-nautilus-kolam-slide-1",
+          "narration": "Ini Nautilus Noli! Ia berendam santai di kolam air hangat alami yang gelembungnya menyala."
+        },
+        {
+          "slideId": "tka-nautilus-kolam-slide-2",
+          "audioUrl": "/api/audio/intip/tka-nautilus-kolam-slide-2",
+          "narration": "Cangkang Noli punya bilik berurutan. Noli mengisi setiap bilik dengan hitungan gelembung yang rapi."
+        },
+        {
+          "slideId": "tka-nautilus-kolam-slide-3",
+          "audioUrl": "/api/audio/intip/tka-nautilus-kolam-slide-3",
+          "narration": "Mari mainkan gelembung hangat di Peti Mainan Utak-atik bersama Noli!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tka-nautilus-kolam-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-nautilus-kolam-q1",
+          "voicePrompt": "Cari hewan laut yang memiliki cangkang melingkar spiral di kolam hangat!"
+        },
+        {
+          "questionId": "tka-nautilus-kolam-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-nautilus-kolam-q2",
+          "voicePrompt": "Ayo ketuk berurutan mulai dari Bilik 1, Bilik 2, lalu Bilik 3!"
+        },
+        {
+          "questionId": "tka-nautilus-kolam-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-nautilus-kolam-q3",
+          "voicePrompt": "Teman mana yang berenang lembut dengan tentakel ungu di kolam hangat?"
+        },
+        {
+          "questionId": "tka-nautilus-kolam-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-nautilus-kolam-q4",
+          "voicePrompt": "Sekarang ketuk mulai dari Kamar Luar, Tengah, lalu Kamar Dalam!"
+        },
+        {
+          "questionId": "tka-nautilus-kolam-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-nautilus-kolam-q5",
+          "voicePrompt": "Di Kolam gelembung air hangat, siapa sahabat utama kita hari ini?"
+        },
+        {
+          "questionId": "tka-nautilus-kolam-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-nautilus-kolam-q6",
+          "voicePrompt": "Ketuk dari yang paling kecil ke yang paling besar untuk menutup perjalanan ini!"
+        },
+        {
+          "questionId": "tka-nautilus-kolam-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-nautilus-kolam-b1",
+          "voicePrompt": "Dari tiga gambar ini, mana teman yang ukurannya bilik 1?"
+        },
+        {
+          "questionId": "tka-nautilus-kolam-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-nautilus-kolam-b2",
+          "voicePrompt": "Ayo urutkan tiga teman laut berikut dari kecil sampai besar!"
+        },
+        {
+          "questionId": "tka-nautilus-kolam-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-nautilus-kolam-b3",
+          "voicePrompt": "Antara sahabat ini, mana yang paling kamar luar?"
+        },
+        {
+          "questionId": "tka-nautilus-kolam-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-nautilus-kolam-b4",
+          "voicePrompt": "Ketuk mulai dari ukuran terbesar menuju yang terkecil ya!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tka-nautilus-kolam?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tka-nautilus-kolam?kind=praise",
+        "dumaPraiseVoice": "Bagus sekali! Kamu membantu Nautilus Noli merapikan gelembung kolam air hangat!"
+      }
+    },
+    {
+      "chapterId": "tka-kupukupu-terumbu",
+      "levelId": "tka",
+      "title": "Jembatan Ikan Kupu-Kupu",
+      "intip": [
+        {
+          "slideId": "tka-kupukupu-terumbu-slide-1",
+          "audioUrl": "/api/audio/intip/tka-kupukupu-terumbu-slide-1",
+          "narration": "Ikan Kupu-Kupu Tara tinggal di jembatan karang cerah tempat banyak sahabat laut berpapasan."
+        },
+        {
+          "slideId": "tka-kupukupu-terumbu-slide-2",
+          "audioUrl": "/api/audio/intip/tka-kupukupu-terumbu-slide-2",
+          "narration": "Tara membantu menghitung teman yang lewat jembatan agar semuanya kebagian buah karang."
+        },
+        {
+          "slideId": "tka-kupukupu-terumbu-slide-3",
+          "audioUrl": "/api/audio/intip/tka-kupukupu-terumbu-slide-3",
+          "narration": "Yuk atur lalu lintas teman laut di Utak-atik bersama Tara!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tka-kupukupu-terumbu-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kupukupu-terumbu-q1",
+          "voicePrompt": "Mana Ikan Kupu-Kupu yang menjaga lalu lintas jembatan terumbu?"
+        },
+        {
+          "questionId": "tka-kupukupu-terumbu-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kupukupu-terumbu-q2",
+          "voicePrompt": "Ayo ketuk berurutan mulai dari Baris 1, Baris 2, lalu Baris 3!"
+        },
+        {
+          "questionId": "tka-kupukupu-terumbu-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kupukupu-terumbu-q3",
+          "voicePrompt": "Siapa yang meluncur di atas jembatan karang dengan sayap lebarnya?"
+        },
+        {
+          "questionId": "tka-kupukupu-terumbu-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kupukupu-terumbu-q4",
+          "voicePrompt": "Sekarang ketuk mulai dari Rombongan 3, Rombongan 2, lalu Rombongan 1!"
+        },
+        {
+          "questionId": "tka-kupukupu-terumbu-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kupukupu-terumbu-q5",
+          "voicePrompt": "Di Jembatan terumbu karang, siapa sahabat utama kita hari ini?"
+        },
+        {
+          "questionId": "tka-kupukupu-terumbu-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tka-kupukupu-terumbu-q6",
+          "voicePrompt": "Ketuk dari yang paling kecil ke yang paling besar untuk menutup perjalanan ini!"
+        },
+        {
+          "questionId": "tka-kupukupu-terumbu-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kupukupu-terumbu-b1",
+          "voicePrompt": "Dari tiga gambar ini, mana teman yang ukurannya baris 1?"
+        },
+        {
+          "questionId": "tka-kupukupu-terumbu-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kupukupu-terumbu-b2",
+          "voicePrompt": "Ayo urutkan tiga teman laut berikut dari kecil sampai besar!"
+        },
+        {
+          "questionId": "tka-kupukupu-terumbu-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kupukupu-terumbu-b3",
+          "voicePrompt": "Antara sahabat ini, mana yang paling rombongan 3?"
+        },
+        {
+          "questionId": "tka-kupukupu-terumbu-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tka-kupukupu-terumbu-b4",
+          "voicePrompt": "Ketuk mulai dari ukuran terbesar menuju yang terkecil ya!"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tka-kupukupu-terumbu?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tka-kupukupu-terumbu?kind=praise",
+        "dumaPraiseVoice": "Hore! Kamu sukses membantu Ikan Kupu-Kupu Tara menjaga jembatan terumbu karang!"
+      }
+    },
+    {
+      "chapterId": "tkb-pari-suku-kata",
+      "levelId": "tkb",
+      "title": "Suku Kata Pari Manta",
+      "intip": [
+        {
+          "slideId": "tkb-pari-suku-kata-slide-1",
+          "audioUrl": "/api/audio/intip/tkb-pari-suku-kata-slide-1",
+          "narration": "Lihat Pari Manta Maya meluncur di gua biru! Gerakannya lebar, tenang, dan berwibawa."
+        },
+        {
+          "slideId": "tkb-pari-suku-kata-slide-2",
+          "audioUrl": "/api/audio/intip/tkb-pari-suku-kata-slide-2",
+          "narration": "Setiap nama teman laut punya potongan bunyi yang jelas: PA-RI, BI-RU, GU-A."
+        },
+        {
+          "slideId": "tkb-pari-suku-kata-slide-3",
+          "audioUrl": "/api/audio/intip/tkb-pari-suku-kata-slide-3",
+          "narration": "Di Utak-atik nanti, sentuh kartu suku katanya dan rangkai dengan senang hati!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tkb-pari-suku-kata-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-pari-suku-kata-q1",
+          "voicePrompt": "Ketuk gambar Pari Manta untuk memulai petualangan di Gua biru bercahaya!"
+        },
+        {
+          "questionId": "tkb-pari-suku-kata-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-pari-suku-kata-q2",
+          "voicePrompt": "Pari Manta butuh 2 Lampu Gua. Ketuk 2 benda lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-pari-suku-kata-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-pari-suku-kata-q3",
+          "voicePrompt": "Ketuk suku kata PA lalu RI untuk menyusun kata Pari!"
+        },
+        {
+          "questionId": "tkb-pari-suku-kata-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-pari-suku-kata-q4",
+          "voicePrompt": "Ayo ambil tepat 4 Lampu Gua lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-pari-suku-kata-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-pari-suku-kata-q5",
+          "voicePrompt": "Ketuk suku kata LA lalu UT supaya menjadi kata Laut!"
+        },
+        {
+          "questionId": "tkb-pari-suku-kata-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-pari-suku-kata-q6",
+          "voicePrompt": "Mana Ubur-Ubur sahabat kita di bab ini?"
+        },
+        {
+          "questionId": "tkb-pari-suku-kata-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-pari-suku-kata-b1",
+          "voicePrompt": "Susun suku kata BI diikuti RU untuk kata Biru!"
+        },
+        {
+          "questionId": "tkb-pari-suku-kata-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-pari-suku-kata-b2",
+          "voicePrompt": "Kali ini masukkan tepat 3 Lampu Gua ke keranjang lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-pari-suku-kata-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-pari-suku-kata-b3",
+          "voicePrompt": "Ketuk suku kata GU lalu A menjadi Gua!"
+        },
+        {
+          "questionId": "tkb-pari-suku-kata-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-pari-suku-kata-b4",
+          "voicePrompt": "Siapa teman laut utama yang tinggal di Gua biru bercahaya?"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tkb-pari-suku-kata?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tkb-pari-suku-kata?kind=praise",
+        "dumaPraiseVoice": "Hebat sekali! Duma bangga kamu mendengarkan bunyi suku kata dan membantu Pari Maya dengan tenang."
+      }
+    },
+    {
+      "chapterId": "tkb-gurita-ambil",
+      "levelId": "tkb",
+      "title": "Ambil Mutiara Gurita",
+      "intip": [
+        {
+          "slideId": "tkb-gurita-ambil-slide-1",
+          "audioUrl": "/api/audio/intip/tkb-gurita-ambil-slide-1",
+          "narration": "Gurita Biru Bima membantu kapten kapal selam membagi persediaan mutiara cahaya."
+        },
+        {
+          "slideId": "tkb-gurita-ambil-slide-2",
+          "audioUrl": "/api/audio/intip/tkb-gurita-ambil-slide-2",
+          "narration": "Bima menghitung perlahan sebelum menekan tombol selesai agar jumlahnya pas tepat."
+        },
+        {
+          "slideId": "tkb-gurita-ambil-slide-3",
+          "audioUrl": "/api/audio/intip/tkb-gurita-ambil-slide-3",
+          "narration": "Ayo latih mengambil jumlah benda sesukamu di Utak-atik sebelum misi Bantu!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tkb-gurita-ambil-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-gurita-ambil-q1",
+          "voicePrompt": "Ketuk gambar Gurita Biru untuk memulai petualangan di Dekat kapal selam!"
+        },
+        {
+          "questionId": "tkb-gurita-ambil-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-gurita-ambil-q2",
+          "voicePrompt": "Gurita Biru butuh 3 Mutiara Cahaya. Ketuk 3 benda lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-gurita-ambil-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-gurita-ambil-q3",
+          "voicePrompt": "Ketuk suku kata KA lalu PAL untuk menyusun kata Kapal!"
+        },
+        {
+          "questionId": "tkb-gurita-ambil-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-gurita-ambil-q4",
+          "voicePrompt": "Ayo ambil tepat 5 Mutiara Cahaya lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-gurita-ambil-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-gurita-ambil-q5",
+          "voicePrompt": "Ketuk suku kata SE lalu LAM supaya menjadi kata Selam!"
+        },
+        {
+          "questionId": "tkb-gurita-ambil-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-gurita-ambil-q6",
+          "voicePrompt": "Mana Kerang Mutiara sahabat kita di bab ini?"
+        },
+        {
+          "questionId": "tkb-gurita-ambil-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-gurita-ambil-b1",
+          "voicePrompt": "Susun suku kata GU diikuti RI untuk kata Guri!"
+        },
+        {
+          "questionId": "tkb-gurita-ambil-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-gurita-ambil-b2",
+          "voicePrompt": "Kali ini masukkan tepat 4 Mutiara Cahaya ke keranjang lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-gurita-ambil-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-gurita-ambil-b3",
+          "voicePrompt": "Ketuk suku kata BI lalu MA menjadi Bima!"
+        },
+        {
+          "questionId": "tkb-gurita-ambil-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-gurita-ambil-b4",
+          "voicePrompt": "Siapa teman laut utama yang tinggal di Dekat kapal selam?"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tkb-gurita-ambil?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tkb-gurita-ambil?kind=praise",
+        "dumaPraiseVoice": "Tepat sekali! Kamu membantu Gurita Bima menyiapkan mutiara di kapal selam dengan teliti!"
+      }
+    },
+    {
+      "chapterId": "tkb-ubur-lampu",
+      "levelId": "tkb",
+      "title": "Lampu Ubur-Ubur",
+      "intip": [
+        {
+          "slideId": "tkb-ubur-lampu-slide-1",
+          "audioUrl": "/api/audio/intip/tkb-ubur-lampu-slide-1",
+          "narration": "Di laut lebih dalam, Ubur-Ubur Cahaya Caca menyalakan pendar lembut seperti lentera malam."
+        },
+        {
+          "slideId": "tkb-ubur-lampu-slide-2",
+          "audioUrl": "/api/audio/intip/tkb-ubur-lampu-slide-2",
+          "narration": "Setiap pos jaga meminta jumlah lentera berbeda supaya jalur selam terang dan aman."
+        },
+        {
+          "slideId": "tkb-ubur-lampu-slide-3",
+          "audioUrl": "/api/audio/intip/tkb-ubur-lampu-slide-3",
+          "narration": "Yuk susun lentera dan kata pos jaga di Peti Mainan Utak-atik bersama Caca!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tkb-ubur-lampu-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-ubur-lampu-q1",
+          "voicePrompt": "Ketuk gambar Ubur-Ubur Cahaya untuk memulai petualangan di Taman lentera biru!"
+        },
+        {
+          "questionId": "tkb-ubur-lampu-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-ubur-lampu-q2",
+          "voicePrompt": "Ubur-Ubur Cahaya butuh 4 Lentera Ubur. Ketuk 4 benda lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-ubur-lampu-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-ubur-lampu-q3",
+          "voicePrompt": "Ketuk suku kata LAM lalu PU untuk menyusun kata Lampu!"
+        },
+        {
+          "questionId": "tkb-ubur-lampu-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-ubur-lampu-q4",
+          "voicePrompt": "Ayo ambil tepat 5 Lentera Ubur lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-ubur-lampu-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-ubur-lampu-q5",
+          "voicePrompt": "Ketuk suku kata SI lalu NAR supaya menjadi kata Sinar!"
+        },
+        {
+          "questionId": "tkb-ubur-lampu-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-ubur-lampu-q6",
+          "voicePrompt": "Mana Nautilus sahabat kita di bab ini?"
+        },
+        {
+          "questionId": "tkb-ubur-lampu-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-ubur-lampu-b1",
+          "voicePrompt": "Susun suku kata U diikuti BUR untuk kata Ubur!"
+        },
+        {
+          "questionId": "tkb-ubur-lampu-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-ubur-lampu-b2",
+          "voicePrompt": "Kali ini masukkan tepat 3 Lentera Ubur ke keranjang lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-ubur-lampu-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-ubur-lampu-b3",
+          "voicePrompt": "Ketuk suku kata CA lalu HA menjadi Caha!"
+        },
+        {
+          "questionId": "tkb-ubur-lampu-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-ubur-lampu-b4",
+          "voicePrompt": "Siapa teman laut utama yang tinggal di Taman lentera biru?"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tkb-ubur-lampu?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tkb-ubur-lampu?kind=praise",
+        "dumaPraiseVoice": "Cemerlang! Kamu membantu Ubur-Ubur Caca menerangi seluruh pos jaga dengan rapi!"
+      }
+    },
+    {
+      "chapterId": "tkb-lobster-kata",
+      "levelId": "tkb",
+      "title": "Rangkai Kata Lobster",
+      "intip": [
+        {
+          "slideId": "tkb-lobster-kata-slide-1",
+          "audioUrl": "/api/audio/intip/tkb-lobster-kata-slide-1",
+          "narration": "Lobster Laut Leo menemukan prasasti batu tua di taman biru yang suku katanya terpisah."
+        },
+        {
+          "slideId": "tkb-lobster-kata-slide-2",
+          "audioUrl": "/api/audio/intip/tkb-lobster-kata-slide-2",
+          "narration": "Jika kita menyusun suku katanya berurutan dari kiri ke kanan, prasasti batu terbaca utuh!"
+        },
+        {
+          "slideId": "tkb-lobster-kata-slide-3",
+          "audioUrl": "/api/audio/intip/tkb-lobster-kata-slide-3",
+          "narration": "Ayo sentuh dan kelompokkan batu kata di Utak-atik bersama Leo!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tkb-lobster-kata-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lobster-kata-q1",
+          "voicePrompt": "Ketuk gambar Lobster Laut untuk memulai petualangan di Taman batu biru!"
+        },
+        {
+          "questionId": "tkb-lobster-kata-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lobster-kata-q2",
+          "voicePrompt": "Lobster Laut butuh 3 Batu Prasasti. Ketuk 3 benda lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-lobster-kata-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lobster-kata-q3",
+          "voicePrompt": "Ketuk suku kata BA lalu TU untuk menyusun kata Batu!"
+        },
+        {
+          "questionId": "tkb-lobster-kata-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lobster-kata-q4",
+          "voicePrompt": "Ayo ambil tepat 6 Batu Prasasti lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-lobster-kata-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lobster-kata-q5",
+          "voicePrompt": "Ketuk suku kata KA lalu RANG supaya menjadi kata Karang!"
+        },
+        {
+          "questionId": "tkb-lobster-kata-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lobster-kata-q6",
+          "voicePrompt": "Mana Pari Manta sahabat kita di bab ini?"
+        },
+        {
+          "questionId": "tkb-lobster-kata-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-lobster-kata-b1",
+          "voicePrompt": "Susun suku kata TA diikuti MAN untuk kata Taman!"
+        },
+        {
+          "questionId": "tkb-lobster-kata-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-lobster-kata-b2",
+          "voicePrompt": "Kali ini masukkan tepat 4 Batu Prasasti ke keranjang lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-lobster-kata-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-lobster-kata-b3",
+          "voicePrompt": "Ketuk suku kata LE lalu O menjadi Leo!"
+        },
+        {
+          "questionId": "tkb-lobster-kata-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-lobster-kata-b4",
+          "voicePrompt": "Siapa teman laut utama yang tinggal di Taman batu biru?"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tkb-lobster-kata?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tkb-lobster-kata?kind=praise",
+        "dumaPraiseVoice": "Luar biasa! Duma bangga kamu membantu Lobster Leo merangkai kata pada prasasti batu!"
+      }
+    },
+    {
+      "chapterId": "tkb-buntal-bekal",
+      "levelId": "tkb",
+      "title": "Bekal Ikan Buntal",
+      "intip": [
+        {
+          "slideId": "tkb-buntal-bekal-slide-1",
+          "audioUrl": "/api/audio/intip/tkb-buntal-bekal-slide-1",
+          "narration": "Di Dermaga Selam, Ikan Buntal Bagas mengepak ransel bekal untuk perjalanan jauh ke palung!"
+        },
+        {
+          "slideId": "tkb-buntal-bekal-slide-2",
+          "audioUrl": "/api/audio/intip/tkb-buntal-bekal-slide-2",
+          "narration": "Bagas mengecek daftar barang supaya tidak ada tim penyelam yang kekurangan bekal."
+        },
+        {
+          "slideId": "tkb-buntal-bekal-slide-3",
+          "audioUrl": "/api/audio/intip/tkb-buntal-bekal-slide-3",
+          "narration": "Yuk bantu Bagas menata kotak bekal di Utak-atik sebelum misi menghitung!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tkb-buntal-bekal-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-buntal-bekal-q1",
+          "voicePrompt": "Ketuk gambar Ikan Buntal untuk memulai petualangan di Dermaga selam!"
+        },
+        {
+          "questionId": "tkb-buntal-bekal-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-buntal-bekal-q2",
+          "voicePrompt": "Ikan Buntal butuh 4 Kotak Bekal. Ketuk 4 benda lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-buntal-bekal-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-buntal-bekal-q3",
+          "voicePrompt": "Ketuk suku kata BE lalu KAL untuk menyusun kata Bekal!"
+        },
+        {
+          "questionId": "tkb-buntal-bekal-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-buntal-bekal-q4",
+          "voicePrompt": "Ayo ambil tepat 6 Kotak Bekal lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-buntal-bekal-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-buntal-bekal-q5",
+          "voicePrompt": "Ketuk suku kata LA lalu MUN supaya menjadi kata Lamun!"
+        },
+        {
+          "questionId": "tkb-buntal-bekal-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-buntal-bekal-q6",
+          "voicePrompt": "Mana Dugong Sahabat sahabat kita di bab ini?"
+        },
+        {
+          "questionId": "tkb-buntal-bekal-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-buntal-bekal-b1",
+          "voicePrompt": "Susun suku kata KOM diikuti PAS untuk kata Kompas!"
+        },
+        {
+          "questionId": "tkb-buntal-bekal-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-buntal-bekal-b2",
+          "voicePrompt": "Kali ini masukkan tepat 5 Kotak Bekal ke keranjang lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-buntal-bekal-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-buntal-bekal-b3",
+          "voicePrompt": "Ketuk suku kata BU lalu AH menjadi Buah!"
+        },
+        {
+          "questionId": "tkb-buntal-bekal-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-buntal-bekal-b4",
+          "voicePrompt": "Siapa teman laut utama yang tinggal di Dermaga selam?"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tkb-buntal-bekal?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tkb-buntal-bekal?kind=praise",
+        "dumaPraiseVoice": "Mantap sekali! Kamu sudah membantu Ikan Buntal Bagas menyiapkan bekal ekspedisi!"
+      }
+    },
+    {
+      "chapterId": "tkb-kerang-kisah",
+      "levelId": "tkb",
+      "title": "Kisah Kerang Tua",
+      "intip": [
+        {
+          "slideId": "tkb-kerang-kisah-slide-1",
+          "audioUrl": "/api/audio/intip/tkb-kerang-kisah-slide-1",
+          "narration": "Di Gua Berkilau tinggal Kerang Tua Tika yang bijak. Ia menyimpan kisah semua sahabat laut."
+        },
+        {
+          "slideId": "tkb-kerang-kisah-slide-2",
+          "audioUrl": "/api/audio/intip/tkb-kerang-kisah-slide-2",
+          "narration": "Tika mengajar cara menebak bagian kata yang hilang agar kisah samudra terbaca lancar."
+        },
+        {
+          "slideId": "tkb-kerang-kisah-slide-3",
+          "audioUrl": "/api/audio/intip/tkb-kerang-kisah-slide-3",
+          "narration": "Mainkan kartu kisah di Utak-atik sebelum membantu Tika menyusun kata!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tkb-kerang-kisah-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-kerang-kisah-q1",
+          "voicePrompt": "Ketuk gambar Kerang Mutiara untuk memulai petualangan di Gua berkilau!"
+        },
+        {
+          "questionId": "tkb-kerang-kisah-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-kerang-kisah-q2",
+          "voicePrompt": "Kerang Mutiara butuh 2 Gulungan Kisah. Ketuk 2 benda lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-kerang-kisah-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-kerang-kisah-q3",
+          "voicePrompt": "Ketuk suku kata KI lalu SAH untuk menyusun kata Kisah!"
+        },
+        {
+          "questionId": "tkb-kerang-kisah-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-kerang-kisah-q4",
+          "voicePrompt": "Ayo ambil tepat 5 Gulungan Kisah lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-kerang-kisah-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-kerang-kisah-q5",
+          "voicePrompt": "Ketuk suku kata BU lalu KU supaya menjadi kata Buku!"
+        },
+        {
+          "questionId": "tkb-kerang-kisah-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-kerang-kisah-q6",
+          "voicePrompt": "Mana Nautilus sahabat kita di bab ini?"
+        },
+        {
+          "questionId": "tkb-kerang-kisah-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-kerang-kisah-b1",
+          "voicePrompt": "Susun suku kata KA diikuti BAR untuk kata Kabar!"
+        },
+        {
+          "questionId": "tkb-kerang-kisah-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-kerang-kisah-b2",
+          "voicePrompt": "Kali ini masukkan tepat 4 Gulungan Kisah ke keranjang lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-kerang-kisah-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-kerang-kisah-b3",
+          "voicePrompt": "Ketuk suku kata BI lalu JAK menjadi Bijak!"
+        },
+        {
+          "questionId": "tkb-kerang-kisah-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-kerang-kisah-b4",
+          "voicePrompt": "Siapa teman laut utama yang tinggal di Gua berkilau?"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tkb-kerang-kisah?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tkb-kerang-kisah?kind=praise",
+        "dumaPraiseVoice": "Hebat sekali! Kamu membantu Kerang Tua Tika melengkapi gulungan kisah samudra!"
+      }
+    },
+    {
+      "chapterId": "tkb-hiu-paus-palung",
+      "levelId": "tkb",
+      "title": "Penjaga Palung Hiu Paus",
+      "intip": [
+        {
+          "slideId": "tkb-hiu-paus-palung-slide-1",
+          "audioUrl": "/api/audio/intip/tkb-hiu-paus-palung-slide-1",
+          "narration": "Temui Hiu Paus Hipo! Meski tubuhnya paling besar di Laut Biru, Hipo sangat ramah dan penyabar."
+        },
+        {
+          "slideId": "tkb-hiu-paus-palung-slide-2",
+          "audioUrl": "/api/audio/intip/tkb-hiu-paus-palung-slide-2",
+          "narration": "Hipo makan plankton kecil yang menyala biru. Kita bantu mengambil jumlahnya dengan tepat!"
+        },
+        {
+          "slideId": "tkb-hiu-paus-palung-slide-3",
+          "audioUrl": "/api/audio/intip/tkb-hiu-paus-palung-slide-3",
+          "narration": "Ikan kecil suka berenang di dekat Hipo. Yuk mainkan kelompok plankton di Utak-atik!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tkb-hiu-paus-palung-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-hiu-paus-palung-q1",
+          "voicePrompt": "Ketuk gambar Hiu Paus untuk memulai petualangan di Palung dalam bercahaya!"
+        },
+        {
+          "questionId": "tkb-hiu-paus-palung-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-hiu-paus-palung-q2",
+          "voicePrompt": "Hiu Paus butuh 5 Plankton Biru. Ketuk 5 benda lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-hiu-paus-palung-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-hiu-paus-palung-q3",
+          "voicePrompt": "Ketuk suku kata PA lalu LUNG untuk menyusun kata Palung!"
+        },
+        {
+          "questionId": "tkb-hiu-paus-palung-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-hiu-paus-palung-q4",
+          "voicePrompt": "Ayo ambil tepat 6 Plankton Biru lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-hiu-paus-palung-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-hiu-paus-palung-q5",
+          "voicePrompt": "Ketuk suku kata DA lalu LAM supaya menjadi kata Dalam!"
+        },
+        {
+          "questionId": "tkb-hiu-paus-palung-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-hiu-paus-palung-q6",
+          "voicePrompt": "Mana Ubur-Ubur sahabat kita di bab ini?"
+        },
+        {
+          "questionId": "tkb-hiu-paus-palung-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-hiu-paus-palung-b1",
+          "voicePrompt": "Susun suku kata HI diikuti PO untuk kata Hipo!"
+        },
+        {
+          "questionId": "tkb-hiu-paus-palung-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-hiu-paus-palung-b2",
+          "voicePrompt": "Kali ini masukkan tepat 4 Plankton Biru ke keranjang lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-hiu-paus-palung-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-hiu-paus-palung-b3",
+          "voicePrompt": "Ketuk suku kata BIN lalu TIK menjadi Bintik!"
+        },
+        {
+          "questionId": "tkb-hiu-paus-palung-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-hiu-paus-palung-b4",
+          "voicePrompt": "Siapa teman laut utama yang tinggal di Palung dalam bercahaya?"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tkb-hiu-paus-palung?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tkb-hiu-paus-palung?kind=praise",
+        "dumaPraiseVoice": "Keren sekali! Kamu berhasil membantu Hiu Paus Hipo di palung dalam bercahaya!"
+      }
+    },
+    {
+      "chapterId": "tkb-lumba-kapal",
+      "levelId": "tkb",
+      "title": "Peta Bangkai Kapal Lumba",
+      "intip": [
+        {
+          "slideId": "tkb-lumba-kapal-slide-1",
+          "audioUrl": "/api/audio/intip/tkb-lumba-kapal-slide-1",
+          "narration": "Lumba Kecil Lino melompat riang di sekitar bangkai kapal tua yang penuh tulisan peta!"
+        },
+        {
+          "slideId": "tkb-lumba-kapal-slide-2",
+          "audioUrl": "/api/audio/intip/tkb-lumba-kapal-slide-2",
+          "narration": "Setiap ruang kapal bersejarah punya label kata. Lino membaca suku katanya satu demi satu."
+        },
+        {
+          "slideId": "tkb-lumba-kapal-slide-3",
+          "audioUrl": "/api/audio/intip/tkb-lumba-kapal-slide-3",
+          "narration": "Yuk susun benda peta dan kartu kata di Utak-atik bersama Lino!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tkb-lumba-kapal-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lumba-kapal-q1",
+          "voicePrompt": "Ketuk gambar Lumba-Lumba Kecil untuk memulai petualangan di Bangkai kapal bersejarah!"
+        },
+        {
+          "questionId": "tkb-lumba-kapal-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lumba-kapal-q2",
+          "voicePrompt": "Lumba-Lumba Kecil butuh 4 Penanda Peta. Ketuk 4 benda lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-lumba-kapal-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lumba-kapal-q3",
+          "voicePrompt": "Ketuk suku kata PE lalu TA untuk menyusun kata Peta!"
+        },
+        {
+          "questionId": "tkb-lumba-kapal-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lumba-kapal-q4",
+          "voicePrompt": "Ayo ambil tepat 6 Penanda Peta lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-lumba-kapal-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lumba-kapal-q5",
+          "voicePrompt": "Ketuk suku kata LUM lalu BA supaya menjadi kata Lumba!"
+        },
+        {
+          "questionId": "tkb-lumba-kapal-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-lumba-kapal-q6",
+          "voicePrompt": "Mana Ikan Kupu-Kupu sahabat kita di bab ini?"
+        },
+        {
+          "questionId": "tkb-lumba-kapal-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-lumba-kapal-b1",
+          "voicePrompt": "Susun suku kata DEK diikuti KAP untuk kata Dekap!"
+        },
+        {
+          "questionId": "tkb-lumba-kapal-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-lumba-kapal-b2",
+          "voicePrompt": "Kali ini masukkan tepat 3 Penanda Peta ke keranjang lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-lumba-kapal-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-lumba-kapal-b3",
+          "voicePrompt": "Ketuk suku kata LI lalu NO menjadi Lino!"
+        },
+        {
+          "questionId": "tkb-lumba-kapal-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-lumba-kapal-b4",
+          "voicePrompt": "Siapa teman laut utama yang tinggal di Bangkai kapal bersejarah?"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tkb-lumba-kapal?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tkb-lumba-kapal?kind=praise",
+        "dumaPraiseVoice": "Hebat! Kamu membantu Lumba Kecil Lino memetakan bangkai kapal bersejarah!"
+      }
+    },
+    {
+      "chapterId": "tkb-nautilus-arus",
+      "levelId": "tkb",
+      "title": "Pesan Arus Nautilus",
+      "intip": [
+        {
+          "slideId": "tkb-nautilus-arus-slide-1",
+          "audioUrl": "/api/audio/intip/tkb-nautilus-arus-slide-1",
+          "narration": "Nautilus Cendekia Nori mengantar botol pesan ke ujung terowongan arus hangat Laut Biru!"
+        },
+        {
+          "slideId": "tkb-nautilus-arus-slide-2",
+          "audioUrl": "/api/audio/intip/tkb-nautilus-arus-slide-2",
+          "narration": "Di bab penutup Laut Biru ini, kamu menggabungkan ketelitian hitung dan suku kata!"
+        },
+        {
+          "slideId": "tkb-nautilus-arus-slide-3",
+          "audioUrl": "/api/audio/intip/tkb-nautilus-arus-slide-3",
+          "narration": "Luar biasa! Mari bermain bebas terakhir di Utak-atik sebelum menolong Nori!"
+        }
+      ],
+      "bantu": [
+        {
+          "questionId": "tkb-nautilus-arus-q1",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-nautilus-arus-q1",
+          "voicePrompt": "Ketuk gambar Nautilus Purba untuk memulai petualangan di Terowongan arus hangat!"
+        },
+        {
+          "questionId": "tkb-nautilus-arus-q2",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-nautilus-arus-q2",
+          "voicePrompt": "Nautilus Purba butuh 5 Botol Pesan. Ketuk 5 benda lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-nautilus-arus-q3",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-nautilus-arus-q3",
+          "voicePrompt": "Ketuk suku kata PE lalu SAN untuk menyusun kata Pesan!"
+        },
+        {
+          "questionId": "tkb-nautilus-arus-q4",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-nautilus-arus-q4",
+          "voicePrompt": "Ayo ambil tepat 6 Botol Pesan lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-nautilus-arus-q5",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-nautilus-arus-q5",
+          "voicePrompt": "Ketuk suku kata A lalu RUS supaya menjadi kata Arus!"
+        },
+        {
+          "questionId": "tkb-nautilus-arus-q6",
+          "isBackup": false,
+          "audioUrl": "/api/audio/bantu/tkb-nautilus-arus-q6",
+          "voicePrompt": "Mana Hiu Paus sahabat kita di bab ini?"
+        },
+        {
+          "questionId": "tkb-nautilus-arus-b1",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-nautilus-arus-b1",
+          "voicePrompt": "Susun suku kata HA diikuti NGAT untuk kata Hangat!"
+        },
+        {
+          "questionId": "tkb-nautilus-arus-b2",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-nautilus-arus-b2",
+          "voicePrompt": "Kali ini masukkan tepat 3 Botol Pesan ke keranjang lalu tekan Selesai Ambil!"
+        },
+        {
+          "questionId": "tkb-nautilus-arus-b3",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-nautilus-arus-b3",
+          "voicePrompt": "Ketuk suku kata NO lalu RI menjadi Nori!"
+        },
+        {
+          "questionId": "tkb-nautilus-arus-b4",
+          "isBackup": true,
+          "audioUrl": "/api/audio/bantu/tkb-nautilus-arus-b4",
+          "voicePrompt": "Siapa teman laut utama yang tinggal di Terowongan arus hangat?"
+        }
+      ],
+      "jurnal": {
+        "animalAudioUrl": "/api/audio/jurnal/tkb-nautilus-arus?kind=animal",
+        "praiseAudioUrl": "/api/audio/jurnal/tkb-nautilus-arus?kind=praise",
+        "dumaPraiseVoice": "Luar biasa! Kamu sudah membantu Nautilus Nori mengirim pesan melintasi Laut Biru!"
+      }
     }
   ]
 }

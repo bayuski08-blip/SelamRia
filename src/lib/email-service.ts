@@ -275,7 +275,7 @@ export async function sendOrderConfirmationEmail(input: {
     <div style="font-family: Nunito, Arial, sans-serif; color: #0E2F44; max-width: 560px; margin: 0 auto;">
       <h2 style="color: #0E7C9B;">Terima kasih, Ayah &amp; Bunda!</h2>
       <p>Pembayaran untuk <strong>Paket ${input.planName}</strong> (${input.priceLabel}, ${input.durationDays} hari) dengan nomor pesanan <strong>${input.orderId}</strong> telah berstatus <strong>Lunas</strong>.</p>
-      <p>Seluruh 18 bab PAUD, TK A, dan TK B kini aktif untuk keluarga. Tidak ada perpanjangan otomatis diam-diam setelah masa akses selesai.</p>
+      <p>Seluruh 27 bab PAUD, TK A, dan TK B kini aktif untuk keluarga. Tidak ada perpanjangan otomatis diam-diam setelah masa akses selesai.</p>
       <p style="font-size: 14px; color: #4A6B80;">Email ini hanya dikirim ke alamat orang tua terdaftar tanpa data pribadi anak.</p>
     </div>
   `.trim();

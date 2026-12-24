@@ -138,13 +138,13 @@ export default function ClassChaptersHabitat({
         <div className="sr-wood-sign rounded-[22px] p-2">
           <div className="sr-plaque rounded-[14px] px-5 py-3">
             <span className="text-[13px] font-extrabold uppercase tracking-wider text-[#0E7C9B]">
-              {activeClass.ageGroup} ({activeClass.ageRange}) · 6 Bab Habitat Laut
+              {activeClass.ageGroup} ({activeClass.ageRange}) · 9 Bab Habitat Laut
             </span>
             <h2
               id="bab-kelas-title"
               className="sr-display mt-0.5 text-[26px] font-extrabold leading-tight text-[#0E2F44] sm:text-[32px]"
             >
-              Enam Sahabat di {activeClass.levelName}
+              Sembilan Sahabat di {activeClass.levelName}
             </h2>
           </div>
         </div>
@@ -155,7 +155,7 @@ export default function ClassChaptersHabitat({
             onClick={() => {
               playBubbleChime(soundOn, 1);
               speakGuidance(
-                `Ini enam bab hewan laut di kelas ${activeClass.ageGroup} ${activeClass.levelName}. Hewan yang menyala sudah kamu selesaikan bersama Duma.`,
+                `Ini sembilan bab hewan laut di kelas ${activeClass.ageGroup} ${activeClass.levelName}. Hewan yang menyala sudah kamu selesaikan bersama Duma.`,
                 soundOn
               );
             }}
@@ -213,23 +213,23 @@ export default function ClassChaptersHabitat({
         </div>
       )}
 
-      {/* 6 Sea Animals in their habitats connected by a winding bubble current */}
+      {/* 9 Sea Animals in their habitats connected by a winding bubble current */}
       <div className="relative z-10 mt-9">
         <svg
           aria-hidden="true"
-          viewBox="0 0 1000 820"
+          viewBox="0 0 1000 1160"
           className="pointer-events-none absolute inset-0 hidden h-full w-full lg:block"
           preserveAspectRatio="none"
         >
           <path
-            d="M 190 130 C 440 40, 560 220, 810 130 C 920 260, 900 420, 800 540 C 560 470, 440 650, 190 560"
+            d="M 190 130 C 440 40, 560 220, 810 130 C 920 260, 900 420, 800 540 C 560 470, 440 650, 190 560 C 80 690, 100 840, 200 970 C 440 900, 560 1080, 810 990"
             fill="none"
             stroke="rgba(255,255,255,0.28)"
             strokeWidth="20"
             strokeLinecap="round"
           />
           <path
-            d="M 190 130 C 440 40, 560 220, 810 130 C 920 260, 900 420, 800 540 C 560 470, 440 650, 190 560"
+            d="M 190 130 C 440 40, 560 220, 810 130 C 920 260, 900 420, 800 540 C 560 470, 440 650, 190 560 C 80 690, 100 840, 200 970 C 440 900, 560 1080, 810 990"
             fill="none"
             stroke="#FFFFFF"
             strokeWidth="7"

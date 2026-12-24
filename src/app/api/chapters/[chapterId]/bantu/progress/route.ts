@@ -43,15 +43,16 @@ async function loadChapterQuestionState(sessionKey: string, chapterId: string) {
   const solvedQuestionIds = chapterQuestions
     .map((q) => q.id)
     .filter((id) => solvedSet.has(id));
+  const sessionTarget = Math.min(6, chapterQuestions.length);
 
   return {
-    totalQuestions: chapterQuestions.length,
+    totalQuestions: sessionTarget,
+    bankSize: chapterQuestions.length,
     solvedQuestionIds,
     completedCount: solvedQuestionIds.length,
     bantuCompleted:
       Boolean(partRow) ||
-      (chapterQuestions.length > 0 &&
-        solvedQuestionIds.length >= chapterQuestions.length),
+      (sessionTarget > 0 && solvedQuestionIds.length >= sessionTarget),
   };
 }
 

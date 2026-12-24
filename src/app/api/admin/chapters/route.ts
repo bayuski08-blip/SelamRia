@@ -8,14 +8,24 @@ import {
   intipLessons,
   levels,
   questions,
+  utakAtikItems,
+  utakAtikSets,
 } from "@/db";
+import { ensureCatalogSeeded } from "@/db/seed-catalog";
 import { recordAdminAudit, requireAdminRoles } from "@/lib/admin-auth";
+import {
+  computeAndPersistAllChapterReadiness,
+  recomputeSingleChapterReadiness,
+} from "@/lib/chapter-readiness";
 
 export async function GET(req: Request) {
   await connection();
   try {
     const auth = await requireAdminRoles(["pemilik", "editor_materi"], req);
     if (!auth.ok) return auth.response;
+
+    await ensureCatalogSeeded();
+    const readinessMap = await computeAndPersistAllChapterReadiness();
 
     const levelRows = await db
       .select()
@@ -29,7 +39,11 @@ export async function GET(req: Request) {
       .select({ id: intipLessons.id, chapterId: intipLessons.chapterId })
       .from(intipLessons);
     const questionRows = await db
-      .select({ id: questions.id, chapterId: questions.chapterId })
+      .select({
+        id: questions.id,
+        chapterId: questions.chapterId,
+        isBackup: questions.isBackup,
+      })
       .from(questions);
 
     const lessonCountByChapter = new Map<string, number>();
@@ -57,20 +71,39 @@ export async function GET(req: Request) {
         placeTitle: lvl.placeTitle,
         sortOrder: lvl.sortOrder,
       })),
-      chapters: chapterRows.map((ch) => ({
-        id: ch.id,
-        levelId: ch.levelId,
-        title: ch.title,
-        animalName: ch.animalName,
-        animalKind: ch.animalKind,
-        habitatNote: ch.habitatNote,
-        voiceText: ch.voiceText,
-        stickerLabel: ch.stickerLabel,
-        isFreeTrial: ch.isFreeTrial,
-        sortOrder: ch.sortOrder,
-        intipSlideCount: lessonCountByChapter.get(ch.id) ?? 0,
-        bantuQuestionCount: questionCountByChapter.get(ch.id) ?? 0,
-      })),
+      chapters: chapterRows.map((ch) => {
+        const readiness = readinessMap.get(ch.id) ?? {
+          hasIntip: false,
+          hasUtakAtik: false,
+          activeQuestionCount: 0,
+          backupQuestionCount: 0,
+          hasIllustration: false,
+          hasAudio: false,
+          hasJurnal: false,
+          isReady: false,
+        };
+        return {
+          id: ch.id,
+          levelId: ch.levelId,
+          title: ch.title,
+          themeKey: ch.themeKey,
+          characterName: ch.characterName,
+          animalName: ch.animalName,
+          animalKind: ch.animalKind,
+          habitatNote: ch.habitatNote,
+          voiceText: ch.voiceText,
+          stickerLabel: ch.stickerLabel,
+          isFreeTrial: ch.isFreeTrial,
+          sortOrder: ch.sortOrder,
+          statusTerbit: ch.statusTerbit,
+          versiNaskah: ch.versiNaskah,
+          intipSlideCount: lessonCountByChapter.get(ch.id) ?? 0,
+          bantuQuestionCount: questionCountByChapter.get(ch.id) ?? 0,
+          activeQuestionCount: readiness.activeQuestionCount,
+          backupQuestionCount: readiness.backupQuestionCount,
+          readiness,
+        };
+      }),
     });
   } catch (err) {
     console.error("GET /api/admin/chapters error:", err);
@@ -91,6 +124,8 @@ export async function POST(req: Request) {
       id?: unknown;
       levelId?: unknown;
       title?: unknown;
+      themeKey?: unknown;
+      characterName?: unknown;
       animalName?: unknown;
       animalKind?: unknown;
       habitatNote?: unknown;
@@ -103,6 +138,14 @@ export async function POST(req: Request) {
     const title = typeof body.title === "string" ? body.title.trim() : "";
     const animalName =
       typeof body.animalName === "string" ? body.animalName.trim() : "";
+    const themeKey =
+      typeof body.themeKey === "string" && body.themeKey.trim()
+        ? body.themeKey.trim()
+        : null;
+    const characterName =
+      typeof body.characterName === "string" && body.characterName.trim()
+        ? body.characterName.trim()
+        : animalName;
     const animalKind =
       typeof body.animalKind === "string" && body.animalKind.trim()
         ? body.animalKind.trim()
@@ -168,14 +211,74 @@ export async function POST(req: Request) {
           id: chapterId,
           levelId,
           title,
+          themeKey: themeKey ?? chapterId,
+          characterName,
           animalName,
           animalKind,
           habitatNote,
           voiceText,
           stickerLabel,
           isFreeTrial,
+          statusTerbit: "draf",
           sortOrder: maxSort + 1,
         })
+        .run();
+
+      const utakSetId = `utak-${chapterId}`;
+      tx.insert(utakAtikSets)
+        .values({
+          id: utakSetId,
+          chapterId,
+          introNarration: `Ayo bermain bebas bersama ${animalName} di ${habitatNote}!`,
+          shortPrompt: `Sentuh dan kelompokkan teman laut bersama ${animalName}.`,
+          zonesJson: JSON.stringify([
+            {
+              id: "zone-a",
+              title: "Kelompok Kiri",
+              hint: "Area pertama",
+              bgGradient: "linear-gradient(180deg, #FFFFFF 0%, #CBEBF6 100%)",
+              borderColor: "#0E7C9B",
+            },
+            {
+              id: "zone-b",
+              title: "Kelompok Kanan",
+              hint: "Area kedua",
+              bgGradient: "linear-gradient(180deg, #FFFDF4 0%, #FDE7C6 100%)",
+              borderColor: "#F2A03D",
+            },
+          ]),
+        })
+        .run();
+
+      tx.insert(utakAtikItems)
+        .values([
+          {
+            id: `${chapterId}-toy-1`,
+            setId: utakSetId,
+            label: animalName,
+            kind: animalKind,
+            colorTag: "Tokoh Utama",
+            groupLabel: "Tokoh Utama",
+            sizeScale: "1",
+            pitchOffset: 1,
+            voiceReaction: `Halo! Aku ${animalName}!`,
+            initialZoneId: "tray",
+            sortOrder: 1,
+          },
+          {
+            id: `${chapterId}-toy-2`,
+            setId: utakSetId,
+            label: "Bintang Laut",
+            kind: "bintang-laut",
+            colorTag: "Sahabat",
+            groupLabel: "Sahabat",
+            sizeScale: "0.95",
+            pitchOffset: 2,
+            voiceReaction: "Kilau! Aku Bintang Laut!",
+            initialZoneId: "tray",
+            sortOrder: 2,
+          },
+        ])
         .run();
 
       const defaultParts = [
@@ -230,6 +333,8 @@ export async function POST(req: Request) {
       }
     });
 
+    const readiness = await recomputeSingleChapterReadiness(chapterId);
+
     await recordAdminAudit({
       adminUserId: auth.admin.id,
       actorName: auth.admin.name,
@@ -247,13 +352,17 @@ export async function POST(req: Request) {
           id: chapterId,
           levelId,
           title,
+          themeKey: themeKey ?? chapterId,
+          characterName,
           animalName,
           animalKind,
           habitatNote,
           voiceText,
           stickerLabel,
           isFreeTrial,
+          statusTerbit: "draf",
           sortOrder: maxSort + 1,
+          readiness,
         },
       },
       { status: 201 }

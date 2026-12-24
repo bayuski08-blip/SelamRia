@@ -89,7 +89,7 @@ export default function DeviceLoginClient() {
         });
         setSuccessInfo(
           data.message ??
-            `Akses keluarga aktif di perangkat ini untuk ${data.email ?? trimmedEmail}! Seluruh 18 bab (PAUD, TK A, TK B) kini terbuka.`
+            `Akses keluarga aktif di perangkat ini untuk ${data.email ?? trimmedEmail}! Seluruh 27 bab (PAUD, TK A, TK B) kini terbuka.`
         );
         return;
       }
@@ -115,7 +115,7 @@ export default function DeviceLoginClient() {
       accessCode: normalizedCode,
     });
     setSuccessInfo(
-      `Akses keluarga aktif di perangkat ini untuk ${trimmedEmail}! Seluruh 18 bab (PAUD, TK A, TK B) kini terbuka.`
+      `Akses keluarga aktif di perangkat ini untuk ${trimmedEmail}! Seluruh 27 bab (PAUD, TK A, TK B) kini terbuka.`
     );
   }
 
@@ -207,7 +207,7 @@ export default function DeviceLoginClient() {
                 className="mt-5 rounded-[22px] border-2 border-[#2BA699] bg-[#ECFCF6] p-5 text-[#0E4A36]"
               >
                 <strong className="sr-display block text-[21px] font-extrabold">
-                  Semua 18 Bab Aktif di Perangkat Ini!
+                  Semua 27 Bab Aktif di Perangkat Ini!
                 </strong>
                 <p className="mt-1 text-[15px] font-bold">
                   {successInfo ??

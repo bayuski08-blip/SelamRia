@@ -18,6 +18,17 @@ import {
   useAdminLocalState,
 } from "@/lib/admin-local-state";
 
+export interface ChapterReadinessSnapshot {
+  hasIntip: boolean;
+  hasUtakAtik: boolean;
+  activeQuestionCount: number;
+  backupQuestionCount: number;
+  hasIllustration: boolean;
+  hasAudio: boolean;
+  hasJurnal: boolean;
+  isReady: boolean;
+}
+
 const ANIMAL_CHOICES: Array<{ kind: SeaAnimalKind; label: string }> = [
   { kind: "penyu", label: "Penyu Hijau" },
   { kind: "ikan-badut", label: "Ikan Badut" },
@@ -31,19 +42,52 @@ const ANIMAL_CHOICES: Array<{ kind: SeaAnimalKind; label: string }> = [
   { kind: "kerang-mutiara", label: "Kerang Mutiara" },
   { kind: "pari-manta", label: "Pari Manta" },
   { kind: "lobster", label: "Lobster" },
+  { kind: "dugong", label: "Dugong Sahabat" },
+  { kind: "belut-pita", label: "Belut Pita" },
+  { kind: "ikan-kupukupu", label: "Ikan Kupu-Kupu" },
+  { kind: "anjing-laut", label: "Anjing Laut" },
+  { kind: "nautilus", label: "Nautilus" },
+  { kind: "hiu-paus", label: "Hiu Paus" },
 ];
+
+type AdminChapterItem = MockChapter & {
+  readiness?: ChapterReadinessSnapshot;
+};
+
+function ReadinessBadge({
+  ok,
+  label,
+}: {
+  ok: boolean;
+  label: string;
+}) {
+  return (
+    <span
+      className={`inline-flex items-center gap-1 rounded-full px-2.5 py-0.5 text-[11px] font-extrabold ${
+        ok
+          ? "bg-[#DCFCE7] text-[#14532D]"
+          : "bg-[#FEF3C7] text-[#92400E]"
+      }`}
+    >
+      <span>{ok ? "✓" : "○"}</span>
+      <span>{label}</span>
+    </span>
+  );
+}
 
 export default function AdminMateriClient() {
   const { activeRole, chapters } = useAdminLocalState();
   const profile = ADMIN_ROLE_PROFILES[activeRole];
 
   const [selectedLevel, setSelectedLevel] = useState<DiveClassId>("paud");
-  const [editingChapter, setEditingChapter] = useState<MockChapter | null>(
+  const [editingChapter, setEditingChapter] = useState<AdminChapterItem | null>(
     null
   );
   const [isCreating, setIsCreating] = useState(false);
 
   const [titleDraft, setTitleDraft] = useState("");
+  const [themeKeyDraft, setThemeKeyDraft] = useState("");
+  const [characterNameDraft, setCharacterNameDraft] = useState("");
   const [animalNameDraft, setAnimalNameDraft] = useState("");
   const [animalKindDraft, setAnimalKindDraft] =
     useState<SeaAnimalKind>("penyu");
@@ -54,7 +98,7 @@ export default function AdminMateriClient() {
   const [publishStatusDraft, setPublishStatusDraft] =
     useState<ChapterPublishStatus>("draf");
   const [statusNotice, setStatusNotice] = useState<string | null>(null);
-  const [serverChapters, setServerChapters] = useState<MockChapter[] | null>(
+  const [serverChapters, setServerChapters] = useState<AdminChapterItem[] | null>(
     null
   );
 
@@ -70,6 +114,8 @@ export default function AdminMateriClient() {
               levelId: DiveClassId;
               sortOrder: number;
               title: string;
+              themeKey?: string | null;
+              characterName?: string | null;
               animalName: string;
               animalKind: SeaAnimalKind;
               habitatNote: string;
@@ -78,6 +124,7 @@ export default function AdminMateriClient() {
               isFreeTrial: boolean;
               statusTerbit?: ChapterPublishStatus;
               versiNaskah?: number;
+              readiness?: ChapterReadinessSnapshot;
             }>;
           } | null
         ) => {
@@ -88,6 +135,8 @@ export default function AdminMateriClient() {
               classId: c.levelId,
               sortOrder: c.sortOrder,
               title: c.title,
+              themeKey: c.themeKey ?? c.id,
+              characterName: c.characterName ?? c.animalName,
               animalName: c.animalName,
               animalKind: c.animalKind,
               habitatNote: c.habitatNote,
@@ -98,6 +147,7 @@ export default function AdminMateriClient() {
               stickerLabel: c.stickerLabel,
               publishStatus: c.statusTerbit ?? "terbit",
               scriptVersion: c.versiNaskah ?? 1,
+              readiness: c.readiness,
             }))
           );
         }
@@ -108,15 +158,29 @@ export default function AdminMateriClient() {
     };
   }, []);
 
-  const displayedChapters = serverChapters ?? chapters;
+  const displayedChapters: AdminChapterItem[] = serverChapters ?? chapters;
   const classChapters = displayedChapters
     .filter((ch) => ch.classId === selectedLevel)
     .sort((a, b) => a.sortOrder - b.sortOrder);
 
-  function openEditModal(ch: MockChapter) {
+  const readyCount = displayedChapters.filter(
+    (c) => c.readiness?.isReady ?? true
+  ).length;
+  const totalQuestionsPool = displayedChapters.reduce(
+    (acc, c) =>
+      acc +
+      (c.readiness
+        ? c.readiness.activeQuestionCount + c.readiness.backupQuestionCount
+        : 10),
+    0
+  );
+
+  function openEditModal(ch: AdminChapterItem) {
     setIsCreating(false);
     setEditingChapter(ch);
     setTitleDraft(ch.title);
+    setThemeKeyDraft(ch.themeKey ?? ch.id);
+    setCharacterNameDraft(ch.characterName ?? ch.animalName);
     setAnimalNameDraft(ch.animalName);
     setAnimalKindDraft(ch.animalKind);
     setHabitatDraft(ch.habitatNote);
@@ -131,6 +195,8 @@ export default function AdminMateriClient() {
     setIsCreating(true);
     setEditingChapter(null);
     setTitleDraft("");
+    setThemeKeyDraft("");
+    setCharacterNameDraft("Sahabat Laut Baru");
     setAnimalNameDraft("Sahabat Laut Baru");
     setAnimalKindDraft("penyu");
     setHabitatDraft("Terumbu karang cerah");
@@ -153,13 +219,15 @@ export default function AdminMateriClient() {
           .replace(/[^a-z0-9]+/g, "-")
           .replace(/^-|-$/g, "")}-${Date.now().toString(36).slice(-3)}`;
 
-    const nextChapter: MockChapter = {
+    const nextChapter: AdminChapterItem = {
       id,
       classId: editingChapter?.classId ?? selectedLevel,
       sortOrder: editingChapter
         ? editingChapter.sortOrder
         : classChapters.length + 1,
       title: titleDraft.trim(),
+      themeKey: themeKeyDraft.trim() || id,
+      characterName: characterNameDraft.trim() || animalNameDraft.trim(),
       animalName: animalNameDraft.trim(),
       animalKind: animalKindDraft,
       habitatNote: habitatDraft.trim() || "Laut tenang",
@@ -172,6 +240,7 @@ export default function AdminMateriClient() {
       scriptVersion: editingChapter
         ? (editingChapter.scriptVersion ?? 1) + 1
         : 1,
+      readiness: editingChapter?.readiness,
     };
 
     try {
@@ -183,6 +252,8 @@ export default function AdminMateriClient() {
             id: nextChapter.id,
             levelId: nextChapter.classId,
             title: nextChapter.title,
+            themeKey: nextChapter.themeKey,
+            characterName: nextChapter.characterName,
             animalName: nextChapter.animalName,
             animalKind: nextChapter.animalKind,
             habitatNote: nextChapter.habitatNote,
@@ -204,6 +275,8 @@ export default function AdminMateriClient() {
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               title: nextChapter.title,
+              themeKey: nextChapter.themeKey,
+              characterName: nextChapter.characterName,
               animalName: nextChapter.animalName,
               animalKind: nextChapter.animalKind,
               habitatNote: nextChapter.habitatNote,
@@ -262,7 +335,7 @@ export default function AdminMateriClient() {
   }
 
   async function handleReorderChapter(
-    ch: MockChapter,
+    ch: AdminChapterItem,
     direction: "up" | "down"
   ) {
     const idx = classChapters.findIndex((c) => c.id === ch.id);
@@ -313,13 +386,13 @@ export default function AdminMateriClient() {
           <div className="flex flex-wrap items-start justify-between gap-4 border-b-2 border-[#E4F1F8] pb-5">
             <div>
               <span className="inline-flex rounded-full bg-[#CBEBF6] px-3.5 py-1 text-[12px] font-extrabold uppercase tracking-wider text-[#0E2F44]">
-                Editor Materi · Kurikulum Bebas Data Pembeli
+                Editor Materi · Kurikulum 27 Bab (Bebas Data Pembeli)
               </span>
               <h1 className="sr-display mt-2 text-[28px] font-extrabold text-[#0E2F44] sm:text-[34px]">
-                Daftar &amp; Urutan Bab Materi
+                Daftar Bab &amp; Status Kelengkapan
               </h1>
               <p className="mt-1 text-[15px] font-semibold text-[#4A6B80]">
-                Tambah, ubah, atur urutan bab tiap jenjang, atau buka editor soal Bantu &amp; media. Data pembeli tidak pernah ditampilkan di area ini.
+                Kelola 9 bab per jenjang, pantau kelengkapan (Intip, Utak-atik, soal tayang &amp; cadangan, ilustrasi, audio, jurnal), dan sunting materi tanpa ubah kode.
               </p>
             </div>
 
@@ -332,11 +405,39 @@ export default function AdminMateriClient() {
             </button>
           </div>
 
+          {/* 27-Chapter Readiness Summary Strip */}
+          <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-3">
+            <div className="rounded-[18px] border-2 border-[#C6DEEB] bg-[#F2F8FB] p-4">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#4A6B80]">
+                Total Bab Kurikulum
+              </span>
+              <strong className="sr-display mt-0.5 block text-[26px] font-extrabold text-[#0E2F44]">
+                {displayedChapters.length} Bab
+              </strong>
+            </div>
+            <div className="rounded-[18px] border-2 border-[#A7F3D0] bg-[#ECFDF5] p-4">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#065F46]">
+                Bab Lengkap &amp; Siap Terbit
+              </span>
+              <strong className="sr-display mt-0.5 block text-[26px] font-extrabold text-[#064E3B]">
+                {readyCount} / {displayedChapters.length} Bab
+              </strong>
+            </div>
+            <div className="rounded-[18px] border-2 border-[#C6DEEB] bg-[#F2F8FB] p-4">
+              <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#0E7C9B]">
+                Total Bank Soal Bantu
+              </span>
+              <strong className="sr-display mt-0.5 block text-[26px] font-extrabold text-[#0E2F44]">
+                {totalQuestionsPool} Butir
+              </strong>
+            </div>
+          </div>
+
           {/* Level Tabs */}
           <div className="mt-5 flex flex-wrap gap-2.5">
             {DIVE_CLASSES.map((cls) => {
               const active = cls.id === selectedLevel;
-              const countInLevel = chapters.filter(
+              const countInLevel = displayedChapters.filter(
                 (c) => c.classId === cls.id
               ).length;
               return (
@@ -404,7 +505,20 @@ export default function AdminMateriClient() {
                     required
                     value={titleDraft}
                     onChange={(e) => setTitleDraft(e.target.value)}
-                    placeholder="Contoh: Penyu dan Warna Laut"
+                    placeholder="Contoh: Bekal Padang Lamun"
+                    className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 text-[15px] font-bold text-[#0E2F44]"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                    Tokoh Cerita Khas Bab
+                  </span>
+                  <input
+                    type="text"
+                    value={characterNameDraft}
+                    onChange={(e) => setCharacterNameDraft(e.target.value)}
+                    placeholder="Contoh: Dugong Muda Didi"
                     className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 text-[15px] font-bold text-[#0E2F44]"
                   />
                 </label>
@@ -443,14 +557,27 @@ export default function AdminMateriClient() {
 
                 <label className="block">
                   <span className="text-[13px] font-extrabold text-[#0E2F44]">
-                    Habitat &amp; Label Stiker
+                    Habitat &amp; Latar Tema Unik
                   </span>
                   <input
                     type="text"
                     value={habitatDraft}
                     onChange={(e) => setHabitatDraft(e.target.value)}
-                    placeholder="Laguna lamun dangkal"
+                    placeholder="Padang lamun hijau"
                     className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 text-[15px] font-bold text-[#0E2F44]"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                    Kunci Tema Unik (Theme Key)
+                  </span>
+                  <input
+                    type="text"
+                    value={themeKeyDraft}
+                    onChange={(e) => setThemeKeyDraft(e.target.value)}
+                    placeholder="padang-lamun-hijau"
+                    className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 font-mono text-[14px] font-bold text-[#0E2F44]"
                   />
                 </label>
 
@@ -468,7 +595,19 @@ export default function AdminMateriClient() {
 
                 <label className="block">
                   <span className="text-[13px] font-extrabold text-[#0E2F44]">
-                    Status Kelengkapan Bab (K4)
+                    Label Stiker Jurnal
+                  </span>
+                  <input
+                    type="text"
+                    value={stickerLabelDraft}
+                    onChange={(e) => setStickerLabelDraft(e.target.value)}
+                    className="mt-1 min-h-[44px] w-full rounded-[14px] border-2 border-[#C6DEEB] bg-white px-3.5 py-2 text-[15px] font-bold text-[#0E2F44]"
+                  />
+                </label>
+
+                <label className="block">
+                  <span className="text-[13px] font-extrabold text-[#0E2F44]">
+                    Status Penerbitan Bab
                   </span>
                   <select
                     value={publishStatusDraft}
@@ -513,21 +652,21 @@ export default function AdminMateriClient() {
             </form>
           )}
 
-          {/* Ordered Chapter Rows */}
+          {/* Ordered Chapter Rows + Readiness Checklist */}
           <div className="mt-6 space-y-3">
             {classChapters.map((ch, idx) => (
               <article
                 key={ch.id}
-                className="flex flex-col justify-between gap-4 rounded-[22px] border-2 border-[#C6DEEB] bg-[#F2F8FB] p-4 sm:flex-row sm:items-center"
+                className="flex flex-col justify-between gap-4 rounded-[22px] border-2 border-[#C6DEEB] bg-[#F2F8FB] p-4 lg:flex-row lg:items-center"
               >
-                <div className="flex items-center gap-3.5">
-                  <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E7C9B] text-[16px] font-extrabold text-white">
+                <div className="flex items-start gap-3.5">
+                  <span className="mt-1 inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[#0E7C9B] text-[16px] font-extrabold text-white">
                     {ch.sortOrder}
                   </span>
-                  <div className="rounded-[16px] border border-[#C6DEEB] bg-white p-1.5">
+                  <div className="shrink-0 rounded-[16px] border border-[#C6DEEB] bg-white p-1.5">
                     <SeaAnimalIllustration kind={ch.animalKind} size={52} />
                   </div>
-                  <div>
+                  <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
                       <h2 className="sr-display text-[20px] font-extrabold text-[#0E2F44]">
                         {ch.title}
@@ -554,8 +693,26 @@ export default function AdminMateriClient() {
                       )}
                     </div>
                     <p className="text-[13px] font-bold text-[#4A6B80]">
-                      {ch.animalName} · {ch.habitatNote}
+                      {ch.characterName ?? ch.animalName} · {ch.habitatNote}
                     </p>
+
+                    {ch.readiness && (
+                      <div className="mt-2 flex flex-wrap gap-1.5">
+                        <ReadinessBadge ok={ch.readiness.hasIntip} label="Intip" />
+                        <ReadinessBadge ok={ch.readiness.hasUtakAtik} label="Utak-atik" />
+                        <ReadinessBadge
+                          ok={ch.readiness.activeQuestionCount >= 6}
+                          label={`Tayang ${ch.readiness.activeQuestionCount}/6`}
+                        />
+                        <ReadinessBadge
+                          ok={ch.readiness.backupQuestionCount >= 4}
+                          label={`Cadangan ${ch.readiness.backupQuestionCount}/4`}
+                        />
+                        <ReadinessBadge ok={ch.readiness.hasIllustration} label="Ilustrasi" />
+                        <ReadinessBadge ok={ch.readiness.hasAudio} label="Audio" />
+                        <ReadinessBadge ok={ch.readiness.hasJurnal} label="Jurnal" />
+                      </div>
+                    )}
                   </div>
                 </div>
 

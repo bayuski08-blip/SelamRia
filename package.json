@@ -14,9 +14,6 @@
     "db:seed": "npx tsx src/db/seed.ts",
     "audio:prepare": "npx tsx src/scripts/prepare-audio-assets.ts"
   },
-  "engines": {
-    "node": ">=20.0.0"
-  },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
     "drizzle-orm": "^0.45.4",

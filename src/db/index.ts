@@ -1,5 +1,5 @@
 import type Database from "better-sqlite3";
-import { drizzle } from "drizzle-orm/better-sqlite3";
+import { drizzle, type BetterSQLite3Database } from "drizzle-orm/better-sqlite3";
 import {
   ensureSqliteMigrated,
   openConfiguredSqlite,
@@ -7,25 +7,46 @@ import {
 } from "./bootstrap";
 import * as schema from "./schema";
 
-const dbFilePath = resolveSqliteDbPath();
+export type SelamriaDatabase = BetterSQLite3Database<typeof schema>;
 
 const globalForDb = globalThis as unknown as {
-  __selamriaSqlite?: Database.Database;
-  __selamriaMigratedPath?: string;
+  __selamriaDbState?: {
+    sqlite: Database.Database;
+    db: SelamriaDatabase;
+    dbFilePath: string;
+  };
 };
 
-export const sqlite =
-  globalForDb.__selamriaSqlite ?? openConfiguredSqlite(dbFilePath);
+function getOrInitDbState() {
+  const dbFilePath = resolveSqliteDbPath();
+  const existing = globalForDb.__selamriaDbState;
+  if (existing && existing.dbFilePath === dbFilePath) {
+    return existing;
+  }
 
-if (process.env.NODE_ENV !== "production") {
-  globalForDb.__selamriaSqlite = sqlite;
+  const sqlite = openConfiguredSqlite(dbFilePath);
+  const instance = drizzle(sqlite, { schema });
+  ensureSqliteMigrated(sqlite, instance);
+
+  const state = { sqlite, db: instance, dbFilePath };
+  globalForDb.__selamriaDbState = state;
+  return state;
 }
 
-export const db = drizzle(sqlite, { schema });
-
-if (globalForDb.__selamriaMigratedPath !== dbFilePath) {
-  ensureSqliteMigrated(sqlite, db);
-  globalForDb.__selamriaMigratedPath = dbFilePath;
+export function getSqlite(): Database.Database {
+  return getOrInitDbState().sqlite;
 }
+
+/**
+ * Lazy SQLite Drizzle proxy so Next.js build workers never open native `better-sqlite3`
+ * handles during static page data collection; initializes once on first actual query.
+ */
+export const db: SelamriaDatabase = new Proxy({} as SelamriaDatabase, {
+  get(_target, prop) {
+    const instance = getOrInitDbState().db;
+    const value = Reflect.get(instance, prop, instance);
+    return typeof value === "function" ? value.bind(instance) : value;
+  },
+});
 
 export * from "./schema";

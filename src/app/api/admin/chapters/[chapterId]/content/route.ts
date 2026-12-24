@@ -1,0 +1,252 @@
+import crypto from "node:crypto";
+import { NextResponse, connection } from "next/server";
+import { eq } from "drizzle-orm";
+import {
+  chapters,
+  db,
+  intipLessons,
+  questionOptions,
+  questions,
+} from "@/db";
+import { recordAdminAudit, requireAdminRoles } from "@/lib/admin-auth";
+
+interface IncomingIntipSlide {
+  id?: string;
+  title: string;
+  shortLine: string;
+  narration: string;
+  audioUrl?: string | null;
+  badge?: string;
+  animalKind?: string;
+  accentColor?: string;
+  backdropGradient?: string;
+}
+
+interface IncomingQuestionOption {
+  id?: string;
+  label: string;
+  animalKind?: string;
+  imageUrl?: string | null;
+  sizeScale?: string | null;
+  syllable?: string | null;
+  isCorrect: boolean;
+}
+
+interface IncomingQuestion {
+  id?: string;
+  type: string;
+  helpedAnimal?: string;
+  helpedAnimalName?: string;
+  shortPrompt: string;
+  voicePrompt: string;
+  promptAudioUrl?: string | null;
+  praiseFeedback: string;
+  gentleRetryFeedback: string;
+  targetCount?: number | null;
+  targetSyllables?: string[] | null;
+  targetOrderIds?: string[] | null;
+  options: IncomingQuestionOption[];
+}
+
+export async function PUT(
+  req: Request,
+  context: { params: Promise<{ chapterId: string }> }
+) {
+  await connection();
+  try {
+    const auth = await requireAdminRoles(["pemilik", "editor_materi"], req);
+    if (!auth.ok) return auth.response;
+
+    const { chapterId } = await context.params;
+    const [chapter] = await db
+      .select()
+      .from(chapters)
+      .where(eq(chapters.id, chapterId))
+      .limit(1);
+
+    if (!chapter) {
+      return NextResponse.json(
+        { error: "Bab tidak ditemukan." },
+        { status: 404 }
+      );
+    }
+
+    const body = (await req.json().catch(() => ({}))) as {
+      intipSlides?: IncomingIntipSlide[];
+      questions?: IncomingQuestion[];
+    };
+
+    const hasSlides = Array.isArray(body.intipSlides);
+    const hasQuestions = Array.isArray(body.questions);
+
+    if (!hasSlides && !hasQuestions) {
+      return NextResponse.json(
+        { error: "Kirim minimal intipSlides atau questions untuk diperbarui." },
+        { status: 400 }
+      );
+    }
+
+    if (hasQuestions) {
+      for (let i = 0; i < body.questions!.length; i += 1) {
+        const q = body.questions![i];
+        if (!q.shortPrompt?.trim() || !q.voicePrompt?.trim()) {
+          return NextResponse.json(
+            { error: `Soal ke-${i + 1} wajib memiliki shortPrompt dan voicePrompt.` },
+            { status: 400 }
+          );
+        }
+        if (!Array.isArray(q.options) || q.options.length < 2) {
+          return NextResponse.json(
+            { error: `Soal ke-${i + 1} minimal memiliki 2 pilihan jawaban.` },
+            { status: 400 }
+          );
+        }
+      }
+    }
+
+    let savedSlideCount = 0;
+    let savedQuestionCount = 0;
+
+    db.transaction((tx) => {
+      if (hasSlides && body.intipSlides) {
+        const slides = body.intipSlides;
+        savedSlideCount = slides.length;
+        tx.delete(intipLessons)
+          .where(eq(intipLessons.chapterId, chapterId))
+          .run();
+
+        slides.forEach((slide, idx) => {
+          const slideId =
+            slide.id?.trim() ||
+            `${chapterId}-slide-${idx + 1}-${crypto.randomBytes(2).toString("hex")}`;
+          tx.insert(intipLessons)
+            .values({
+              id: slideId,
+              chapterId,
+              sortOrder: idx + 1,
+              title: slide.title.trim(),
+              shortLine: slide.shortLine.trim(),
+              narration: slide.narration.trim(),
+              audioUrl: slide.audioUrl ?? null,
+              badge: slide.badge?.trim() || `Bagian ${idx + 1}`,
+              animalKind: slide.animalKind?.trim() || chapter.animalKind,
+              accentColor: slide.accentColor?.trim() || "#0E7C9B",
+              backdropGradient:
+                slide.backdropGradient?.trim() ||
+                "linear-gradient(135deg, #E4F1F8 0%, #FFFFFF 100%)",
+            })
+            .run();
+        });
+      }
+
+      if (hasQuestions && body.questions) {
+        const incomingQuestions = body.questions;
+        savedQuestionCount = incomingQuestions.length;
+
+        // Offset existing questions' sortOrder to prevent UNIQUE(chapter_id, sort_order) collisions
+        const existingQuestions = tx
+          .select({ id: questions.id })
+          .from(questions)
+          .where(eq(questions.chapterId, chapterId))
+          .all();
+
+        existingQuestions.forEach((eqRow, idx) => {
+          tx.update(questions)
+            .set({ sortOrder: 1000 + idx })
+            .where(eq(questions.id, eqRow.id))
+            .run();
+        });
+
+        const retainedQuestionIds = new Set<string>();
+
+        incomingQuestions.forEach((q, idx) => {
+          const qId =
+            q.id?.trim() ||
+            `${chapterId}-q${idx + 1}-${crypto.randomBytes(2).toString("hex")}`;
+          retainedQuestionIds.add(qId);
+
+          const isExisting = existingQuestions.some((row) => row.id === qId);
+          const qValues = {
+            chapterId,
+            sortOrder: idx + 1,
+            type: q.type || "pilih_gambar",
+            helpedAnimal: q.helpedAnimal?.trim() || chapter.animalKind,
+            helpedAnimalName: q.helpedAnimalName?.trim() || chapter.animalName,
+            shortPrompt: q.shortPrompt.trim(),
+            voicePrompt: q.voicePrompt.trim(),
+            promptAudioUrl: q.promptAudioUrl ?? null,
+            praiseFeedback:
+              q.praiseFeedback?.trim() || "Wah, hebat sekali! Terima kasih ya!",
+            gentleRetryFeedback:
+              q.gentleRetryFeedback?.trim() ||
+              "Yuk coba perhatikan lagi pelan-pelan ya.",
+            targetCount: q.targetCount ?? null,
+            targetSyllablesJson: q.targetSyllables
+              ? JSON.stringify(q.targetSyllables)
+              : null,
+            targetOrderIdsJson: q.targetOrderIds
+              ? JSON.stringify(q.targetOrderIds)
+              : null,
+          };
+
+          if (isExisting) {
+            tx.update(questions).set(qValues).where(eq(questions.id, qId)).run();
+          } else {
+            tx.insert(questions).values({ id: qId, ...qValues }).run();
+          }
+
+          tx.delete(questionOptions)
+            .where(eq(questionOptions.questionId, qId))
+            .run();
+
+          q.options.forEach((opt, optIdx) => {
+            tx.insert(questionOptions)
+              .values({
+                id:
+                  opt.id?.trim() ||
+                  `${qId}-opt-${optIdx + 1}-${crypto.randomBytes(2).toString("hex")}`,
+                questionId: qId,
+                label: opt.label.trim(),
+                animalKind: opt.animalKind?.trim() || chapter.animalKind,
+                imageUrl: opt.imageUrl ?? null,
+                sizeScale: opt.sizeScale ?? null,
+                syllable: opt.syllable ?? null,
+                sortOrder: optIdx + 1,
+                isCorrect: Boolean(opt.isCorrect),
+              })
+              .run();
+          });
+        });
+
+        for (const existingRow of existingQuestions) {
+          if (!retainedQuestionIds.has(existingRow.id)) {
+            tx.delete(questions).where(eq(questions.id, existingRow.id)).run();
+          }
+        }
+      }
+    });
+
+    await recordAdminAudit({
+      adminUserId: auth.admin.id,
+      actorName: auth.admin.name,
+      actorRole: auth.admin.role,
+      action: `Menyimpan materi bab "${chapter.title}" (${savedQuestionCount} soal, ${savedSlideCount} slide media)`,
+      targetType: hasQuestions ? "question" : "intip_lesson",
+      targetId: chapterId,
+      details: { savedSlideCount, savedQuestionCount },
+    });
+
+    return NextResponse.json({
+      ok: true,
+      chapterId,
+      savedSlideCount,
+      savedQuestionCount,
+    });
+  } catch (err) {
+    console.error("PUT /api/admin/chapters/[chapterId]/content error:", err);
+    return NextResponse.json(
+      { error: "Gagal menyimpan soal, pilihan jawaban, atau media bab." },
+      { status: 500 }
+    );
+  }
+}

@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SelamRia Plan 2 — Prototipe Peta Penyelaman &amp; Wajah Baru Duma</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-background: #f2f8fb;
+        --color-surface: #ffffff;
+        --color-surface-raised: #e4f1f8;
+        --color-text: #0e2f44;
+        --color-text-muted: #4a6b80;
+        --color-border: #c6deeb;
+        --color-primary: #0e7c9b;
+        --color-primary-soft: #cbebf6;
+        --color-on-primary: #ffffff;
+        --color-accent: #f2a03d;
+        --color-on-accent: #3a2000;
+        --color-accent-soft: #fde7c6;
+        --color-focus-ring: #0e7c9b;
+        --ocean-surface: #5fd9d0;
+        --ocean-mid: #1c9db8;
+        --ocean-deep: #0f5c8c;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Nunito", system-ui, sans-serif;
+        color: var(--color-text);
+        background: linear-gradient(
+          180deg,
+          var(--ocean-surface) 0%,
+          #3cc2c8 20%,
+          var(--ocean-mid) 48%,
+          #147aa2 74%,
+          var(--ocean-deep) 100%
+        );
+        min-height: 100vh;
+        overflow-x: hidden;
+      }
+
+      h1,
+      h2,
+      h3,
+      .display {
+        font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+        margin: 0;
+      }
+
+      /* Prototype switcher ribbon (preview-only) */
+      .proto-bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 18px;
+        background: rgba(14, 47, 68, 0.94);
+        color: #ffffff;
+        border-bottom: 2px solid rgba(255, 255, 255, 0.16);
+      }
+
+      .proto-bar-links {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+
+      .proto-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 800;
+        color: #e4f1f8;
+        background: rgba(255, 255, 255, 0.12);
+        transition: background 150ms ease;
+      }
+
+      .proto-link.active {
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+      }
+
+      .ocean-canvas {
+        position: relative;
+        max-width: 1120px;
+        margin: 0 auto;
+        padding: 20px 18px 80px;
+      }
+
+      /* Floating ambient bubbles */
+      .bubble-deco {
+        position: fixed;
+        border-radius: 999px;
+        border: 2px solid rgba(255, 255, 255, 0.65);
+        background: rgba(255, 255, 255, 0.18);
+        pointer-events: none;
+        animation: floatUp 5.4s ease-in-out infinite;
+      }
+
+      @keyframes floatUp {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-10px);
+        }
+      }
+
+      @keyframes dumaBob {
+        0%,
+        100% {
+          transform: translateY(0) rotate(0deg);
+        }
+        50% {
+          transform: translateY(-8px) rotate(1.4deg);
+        }
+      }
+
+      .duma-motion {
+        animation: dumaBob 3.6s ease-in-out infinite;
+      }
+
+      body.reduced-motion *,
+      body.reduced-motion .duma-motion,
+      body.reduced-motion .bubble-deco {
+        animation: none !important;
+        transition: none !important;
+      }
+
+      /* Child Ocean Header */
+      .ocean-header {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        padding: 12px 18px;
+        border-radius: 28px;
+        background: rgba(255, 255, 255, 0.92);
+        border: 2px solid rgba(255, 255, 255, 0.98);
+        box-shadow: 0 14px 28px -16px rgba(14, 47, 68, 0.35);
+      }
+
+      .brand-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 22px;
+        font-weight: 800;
+        color: var(--color-text);
+      }
+
+      .header-controls {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .tap-btn {
+        min-height: 64px;
+        min-width: 64px;
+        padding: 10px 20px;
+        border-radius: 999px;
+        border: 2px solid var(--color-border);
+        background: var(--color-surface);
+        color: var(--color-text);
+        font-family: "Nunito", sans-serif;
+        font-size: 16px;
+        font-weight: 800;
+        cursor: pointer;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        box-shadow: 0 6px 0 -2px rgba(14, 47, 68, 0.16);
+        transition: transform 140ms ease, background 140ms ease;
+      }
+
+      .tap-btn:hover {
+        transform: translateY(-2px);
+        background: var(--color-primary-soft);
+      }
+
+      .tap-btn:focus-visible {
+        outline: 4px solid var(--color-accent);
+        outline-offset: 3px;
+      }
+
+      .tap-btn-primary {
+        background: var(--color-primary);
+        border-color: #085970;
+        color: var(--color-on-primary);
+        box-shadow: 0 8px 0 -2px #084a5e;
+      }
+
+      .tap-btn-primary:hover {
+        background: #0b6984;
+      }
+
+      .tap-btn-accent {
+        background: var(--color-accent);
+        border-color: #b76f15;
+        color: var(--color-on-accent);
+        box-shadow: 0 8px 0 -2px #9a5a0d;
+      }
+
+      .tap-btn-accent:hover {
+        background: #f6ad4f;
+      }
+
+      /* Clay & Wood Surfaces */
+      .clay-stage {
+        margin-top: 22px;
+        border-radius: 32px;
+        padding: 26px;
+        background: rgba(255, 255, 255, 0.94);
+        border: 2px solid rgba(255, 255, 255, 0.98);
+        box-shadow:
+          0 20px 38px -18px rgba(14, 47, 68, 0.42),
+          inset 0 -6px 0 rgba(198, 222, 235, 0.55);
+      }
+
+      .wood-sign {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        padding: 10px 22px;
+        border-radius: 20px;
+        background: linear-gradient(180deg, #e0a96d 0%, #c6874a 100%);
+        border: 3px solid #8e5827;
+        color: #fffaf0;
+        font-family: "Baloo 2", sans-serif;
+        font-size: 20px;
+        font-weight: 800;
+        box-shadow: 0 9px 0 -2px rgba(72, 41, 16, 0.36);
+      }
+
+      .plaque {
+        background: #fffaf0;
+        border: 2px solid #e6cfa8;
+        border-radius: 20px;
+        padding: 14px 18px;
+      }
+
+      /* Duma Hero Split */
+      .hero-grid {
+        display: grid;
+        grid-template-columns: 300px 1fr;
+        gap: 24px;
+        align-items: center;
+      }
+
+      @media (max-width: 820px) {
+        .hero-grid {
+          grid-template-columns: 1fr;
+          text-align: center;
+        }
+      }
+
+      .pose-pills {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .pose-pill {
+        min-height: 48px;
+        padding: 8px 16px;
+        border-radius: 999px;
+        border: 2px solid var(--color-border);
+        background: var(--color-surface-raised);
+        color: var(--color-text);
+        font-weight: 800;
+        font-size: 14px;
+        cursor: pointer;
+      }
+
+      .pose-pill[aria-pressed="true"] {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #ffffff;
+      }
+
+      .human-voice-pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        background: #dcfce7;
+        color: #14532d;
+        font-size: 13px;
+        font-weight: 800;
+      }
+
+      /* Curved Class Current */
+      .current-section {
+        margin-top: 30px;
+        text-align: center;
+      }
+
+      .current-stream {
+        margin-top: 18px;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 18px;
+      }
+
+      @media (max-width: 860px) {
+        .current-stream {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .current-island {
+        position: relative;
+        min-height: 196px;
+        padding: 20px;
+        border-radius: 42px 28px 46px 26px;
+        border: 3px solid rgba(255, 255, 255, 0.92);
+        background: rgba(242, 248, 251, 0.92);
+        cursor: pointer;
+        text-align: left;
+        transition: transform 160ms ease, box-shadow 160ms ease;
+        box-shadow: 0 14px 28px -16px rgba(14, 47, 68, 0.45);
+      }
+
+      .current-island:hover {
+        transform: translateY(-4px);
+      }
+
+      .current-island[aria-pressed="true"] {
+        background: #ffffff;
+        border-color: var(--color-accent);
+        box-shadow:
+          0 0 0 4px var(--color-accent-soft),
+          0 18px 34px -16px rgba(14, 47, 68, 0.5);
+      }
+
+      /* Organic Habitat Path (6 Chapters per level — not boxed grid) */
+      .habitat-stage {
+        margin-top: 28px;
+        border-radius: 36px;
+        padding: 26px;
+        background: rgba(14, 47, 68, 0.24);
+        border: 2px solid rgba(255, 255, 255, 0.32);
+        color: #ffffff;
+      }
+
+      .habitat-nodes {
+        margin-top: 20px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 18px;
+      }
+
+      .chapter-bubble {
+        width: 310px;
+        min-height: 158px;
+        padding: 18px;
+        border-radius: 44px;
+        border: 3px solid rgba(255, 255, 255, 0.92);
+        background: rgba(255, 255, 255, 0.95);
+        color: var(--color-text);
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        cursor: pointer;
+        text-align: left;
+        transition: transform 160ms ease;
+        box-shadow: 0 14px 26px -14px rgba(14, 47, 68, 0.5);
+      }
+
+      .chapter-bubble:nth-child(even) {
+        transform: translateY(10px);
+      }
+
+      .chapter-bubble:hover {
+        transform: translateY(-4px);
+      }
+
+      .chapter-bubble.draft {
+        background: rgba(228, 241, 248, 0.84);
+        border-style: dashed;
+      }
+
+      .status-badge {
+        display: inline-flex;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 800;
+      }
+
+      .badge-free {
+        background: var(--color-accent-soft);
+        color: var(--color-on-accent);
+      }
+
+      .badge-ready {
+        background: #dcfce7;
+        color: #14532d;
+      }
+
+      .badge-draft {
+        background: #e2e8f0;
+        color: #334155;
+      }
+
+      .sr-footer-note {
+        margin-top: 28px;
+        border-radius: 24px;
+        padding: 18px 22px;
+        background: rgba(255, 255, 255, 0.92);
+        color: var(--color-text);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      class="bubble-deco"
+      style="left: 4%; bottom: 16%; width: 32px; height: 32px"
+      aria-hidden="true"
+    ></div>
+    <div
+      class="bubble-deco"
+      style="right: 6%; top: 28%; width: 22px; height: 22px; animation-delay: 1.4s"
+      aria-hidden="true"
+    ></div>
+
+    <!-- Prototype Page Switcher (preview-only) -->
+    <nav class="proto-bar" aria-label="Navigasi Prototipe Plan 2">
+      <div style="font-weight: 800; font-size: 14px">
+        Prototipe HTML · SelamRia Plan 2 (Siap Rilis Publik)
+      </div>
+      <div class="proto-bar-links">
+        <a class="proto-link active" href="index.html">1. Peta &amp; Duma Baru</a>
+        <a class="proto-link" href="paket-legal.html"
+          >2. Paket Final, Legal &amp; Midtrans</a
+        >
+        <a class="proto-link" href="admin-masuk.html"
+          >3. Pintu Masuk Admin &amp; Aset 18 Bab</a
+        >
+      </div>
+    </nav>
+
+    <main class="ocean-canvas">
+      <!-- Child-Friendly Ocean Header -->
+      <header class="ocean-header">
+        <div class="brand-pill">
+          <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+            <circle cx="32" cy="32" r="30" fill="#CBEBF6" />
+            <path
+              d="M14 36 C16 24 28 18 40 20 C49 22 54 28 54 35 C54 43 46 48 34 48 C22 48 12 43 14 36 Z"
+              fill="#779DB5"
+            />
+            <circle cx="43" cy="30" r="3" fill="#0E2F44" />
+            <ellipse cx="49" cy="36" rx="6" ry="5" fill="#BBD6E6" />
+            <path
+              d="M32 22 C35 30 37 39 34 47"
+              stroke="#F07B5C"
+              stroke-width="6"
+              stroke-linecap="round"
+            />
+          </svg>
+          <span>SelamRia</span>
+        </div>
+
+        <div class="header-controls">
+          <button
+            type="button"
+            class="tap-btn tap-btn-primary"
+            id="btn-dengar-lagi"
+          >
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 9v6h4l5 4V5L8 9H4z"
+                fill="#FFFFFF"
+              />
+              <path
+                d="M16 8.5c1.6 1.8 1.6 5.2 0 7M19 6c2.7 3.2 2.7 8.8 0 12"
+                stroke="#FFFFFF"
+                stroke-width="2.4"
+                stroke-linecap="round"
+                fill="none"
+              />
+            </svg>
+            Dengar lagi
+          </button>
+
+          <button
+            type="button"
+            class="tap-btn"
+            id="btn-motion-toggle"
+            aria-pressed="false"
+          >
+            Kurangi gerakan: Mati
+          </button>
+
+          <a
+            href="paket-legal.html"
+            class="tap-btn"
+            style="text-decoration: none"
+          >
+            Area Orang Tua
+          </a>
+        </div>
+      </header>
+
+      <!-- D1: Duma Character Refresh Showcase -->
+      <section class="clay-stage" aria-labelledby="hero-title">
+        <div class="hero-grid">
+          <div style="text-align: center">
+            <!-- Expressive Clay-Toy Dugong SVG (Plan 2 Refresh) -->
+            <div id="duma-svg-wrap" class="duma-motion" style="display: inline-block">
+              <svg
+                id="duma-svg"
+                width="260"
+                height="230"
+                viewBox="0 0 260 230"
+                role="img"
+                aria-label="Duma, dugong sahabat anak berwarna abu-abu kebiruan dengan syal koral hangat"
+              >
+                <defs>
+                  <radialGradient id="dumaGrad2" cx="40%" cy="30%" r="70%">
+                    <stop offset="0%" stop-color="#B0D2E5" />
+                    <stop offset="58%" stop-color="#7EA6BE" />
+                    <stop offset="100%" stop-color="#567C96" />
+                  </radialGradient>
+                  <radialGradient id="bellyGrad2" cx="50%" cy="35%" r="65%">
+                    <stop offset="0%" stop-color="#F1FAFF" />
+                    <stop offset="100%" stop-color="#C8E1EE" />
+                  </radialGradient>
+                  <linearGradient id="scarfGrad2" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#FFA487" />
+                    <stop offset="100%" stop-color="#E76849" />
+                  </linearGradient>
+                </defs>
+
+                <!-- Soft sea shadow -->
+                <ellipse cx="130" cy="212" rx="84" ry="11" fill="#0B476D" opacity="0.18" />
+
+                <!-- Forked rounded dugong tail (curved playful sweep) -->
+                <path
+                  id="duma-tail"
+                  d="M52 142 C28 128 14 102 6 115 C1 128 20 142 33 150 C18 160 8 176 18 184 C32 190 48 166 60 156 Z"
+                  fill="url(#dumaGrad2)"
+                />
+
+                <!-- Plump curving dugong body -->
+                <path
+                  d="M46 138 C52 84 104 52 158 58 C202 63 232 95 232 134 C232 170 202 196 150 198 C98 200 40 176 46 138 Z"
+                  fill="url(#dumaGrad2)"
+                />
+
+                <!-- Warm belly patch -->
+                <path
+                  d="M80 148 C90 124 122 114 156 120 C190 126 208 144 202 168 C196 190 162 195 128 192 C94 188 72 168 80 148 Z"
+                  fill="url(#bellyGrad2)"
+                />
+
+                <!-- Expressive rounded dugong snout -->
+                <ellipse cx="212" cy="138" rx="28" ry="22" fill="#90B6CD" />
+                <ellipse cx="215" cy="142" rx="22" ry="16" fill="#C7DFEC" />
+                <circle cx="209" cy="129" r="2.6" fill="#35556A" />
+                <circle cx="222" cy="130" r="2.6" fill="#35556A" />
+
+                <!-- Dynamic mouth per pose -->
+                <path
+                  id="duma-mouth"
+                  d="M197 148 C205 157 220 157 228 148"
+                  stroke="#213D50"
+                  stroke-width="3.6"
+                  stroke-linecap="round"
+                  fill="none"
+                />
+
+                <!-- Big joyful eyes + rosy cheek -->
+                <circle cx="185" cy="108" r="9.5" fill="#0E2F44" />
+                <circle cx="182" cy="105" r="3.4" fill="#FFFFFF" />
+                <circle cx="188" cy="111" r="1.4" fill="#FFFFFF" />
+                <ellipse cx="176" cy="125" rx="11" ry="6.5" fill="#FF9A84" opacity="0.78" />
+
+                <!-- Flowing Coral Scarf -->
+                <path
+                  d="M144 70 C158 100 168 142 156 176 C142 180 132 172 135 156 C140 128 134 96 125 74 Z"
+                  fill="url(#scarfGrad2)"
+                />
+                <path
+                  d="M134 156 C116 168 96 172 86 184 C98 192 120 184 140 172 Z"
+                  fill="#F07B5C"
+                />
+
+                <!-- Expressive Flipper (changes angle per pose) -->
+                <ellipse
+                  id="duma-flipper"
+                  cx="166"
+                  cy="154"
+                  rx="24"
+                  ry="13"
+                  transform="rotate(-24 166 154)"
+                  fill="#87AFC7"
+                />
+
+                <!-- Optional sparkle star for "memuji" -->
+                <path
+                  id="duma-star"
+                  d="M220 64 L224 74 L234 78 L224 82 L220 92 L216 82 L206 78 L216 74 Z"
+                  fill="#F2A03D"
+                  opacity="0"
+                />
+              </svg>
+            </div>
+            <div style="margin-top: 6px; font-size: 13px; font-weight: 800; color: #4A6B80">
+              Duma (Dugong Abu-abu Kebiruan) · 4 Ekspresi Baru
+            </div>
+          </div>
+
+          <div>
+            <span class="human-voice-pill">
+              Rekaman Suara Manusia (id-ID) · Bukan Suara Sintetis
+            </span>
+
+            <h1
+              id="hero-title"
+              class="display"
+              style="font-size: 38px; line-height: 1.15; margin-top: 10px"
+            >
+              Halo, Sahabat Laut! Mau menyelam bersama Duma?
+            </h1>
+
+            <div class="plaque" style="margin-top: 14px">
+              <strong id="duma-speech-title" style="font-size: 18px">
+                Pose Menyapa:
+              </strong>
+              <p
+                id="duma-speech-text"
+                style="margin: 6px 0 0; font-size: 17px; color: #27485E; font-weight: 700"
+              >
+                “Selamat datang di SelamRia! Ketuk salah satu arus kelas di bawah untuk mulai bermain tanpa nilai dan tanpa terburu-buru.”
+              </p>
+            </div>
+
+            <div class="pose-pills" role="group" aria-label="Pilih ekspresi Duma">
+              <button type="button" class="pose-pill" data-pose="sapa" aria-pressed="true">
+                Menyapa
+              </button>
+              <button type="button" class="pose-pill" data-pose="tunjuk" aria-pressed="false">
+                Menunjuk Jalur
+              </button>
+              <button type="button" class="pose-pill" data-pose="semangat" aria-pressed="false">
+                Menyemangati
+              </button>
+              <button type="button" class="pose-pill" data-pose="puji" aria-pressed="false">
+                Memuji di Jurnal
+              </button>
+            </div>
+
+            <div style="margin-top: 18px; display: flex; flex-wrap: wrap; gap: 12px">
+              <a
+                href="#arus-kelas"
+                class="tap-btn tap-btn-accent"
+                style="text-decoration: none"
+              >
+                Mulai Menyelam
+              </a>
+              <span
+                id="audio-status"
+                style="align-self: center; font-size: 14px; font-weight: 800; color: #0E7C9B"
+              >
+                Audio siap: narasi-duma-sapaan.mp3 (2,8 detik)
+              </span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Class Current Selector (3 Levels) -->
+      <section id="arus-kelas" class="current-section">
+        <div class="wood-sign">Pilih Kedalaman Arus (3 Jenjang · 18 Bab Penuh)</div>
+
+        <div class="current-stream">
+          <button
+            type="button"
+            class="current-island"
+            data-level="paud"
+            aria-pressed="true"
+          >
+            <div style="font-size: 13px; font-weight: 800; color: #0E7C9B">
+              Pantai Dangkal · 3–4 tahun
+            </div>
+            <h2 class="display" style="font-size: 28px; margin-top: 4px">PAUD</h2>
+            <p style="margin: 6px 0 0; font-size: 15px; font-weight: 700; color: #4A6B80">
+              Ketuk &amp; hitung lembut, pilih gambar hewan laut bersuara.
+            </p>
+            <div style="margin-top: 12px">
+              <span class="status-badge badge-ready">6 Bab Tersedia</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="current-island"
+            data-level="tka"
+            aria-pressed="false"
+          >
+            <div style="font-size: 13px; font-weight: 800; color: #9A5A0D">
+              Taman Karang · 4–5 tahun
+            </div>
+            <h2 class="display" style="font-size: 28px; margin-top: 4px">TK A</h2>
+            <p style="margin: 6px 0 0; font-size: 15px; font-weight: 700; color: #4A6B80">
+              Urutkan besar ke kecil &amp; tebak teman terumbu karang.
+            </p>
+            <div style="margin-top: 12px">
+              <span class="status-badge badge-ready">5 Terbit · 1 Draf</span>
+            </div>
+          </button>
+
+          <button
+            type="button"
+            class="current-island"
+            data-level="tkb"
+            aria-pressed="false"
+          >
+            <div style="font-size: 13px; font-weight: 800; color: #0E7C9B">
+              Laut Biru · 5–6 tahun
+            </div>
+            <h2 class="display" style="font-size: 28px; margin-top: 4px">TK B</h2>
+            <p style="margin: 6px 0 0; font-size: 15px; font-weight: 700; color: #4A6B80">
+              Ambil sejumlah kerang &amp; susun suku kata bersuara.
+            </p>
+            <div style="margin-top: 12px">
+              <span class="status-badge badge-ready">6 Bab Tersedia</span>
+            </div>
+          </button>
+        </div>
+      </section>
+
+      <!-- K1, K2, K4: Organic Chapter Path showing Terbit vs Draf -->
+      <section class="habitat-stage" aria-live="polite">
+        <div
+          style="
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+          "
+        >
+          <div>
+            <h2 id="habitat-title" class="display" style="font-size: 30px">
+              6 Bab Pantai Dangkal (PAUD)
+            </h2>
+            <p style="margin: 4px 0 0; font-size: 15px; font-weight: 700; opacity: 0.94">
+              Hanya bab berstatus <strong>Terbit</strong> (suara manusia &amp; ilustrasi lengkap) yang dapat dimainkan anak. Bab Draf tampil lembut “Sedang disiapkan”.
+            </p>
+          </div>
+          <span class="status-badge badge-free" style="font-size: 14px; padding: 8px 14px">
+            4 Bagian Tetap: Intip → Utak-atik → Bantu → Jurnal
+          </span>
+        </div>
+
+        <div id="chapter-nodes" class="habitat-nodes"></div>
+      </section>
+
+      <!-- Privacy & Child-safe Footer (Zero Admin Links here) -->
+      <footer class="sr-footer-note">
+        <div>
+          <strong style="font-size: 16px">Janji Privasi Anak SelamRia:</strong>
+          <span style="font-size: 14px; font-weight: 700; color: #4A6B80">
+            Tanpa nama asli anak, tanpa foto, tanpa iklan, dan tanpa batas waktu yang menakutkan.
+          </span>
+        </div>
+        <div style="display: flex; flex-wrap: wrap; gap: 10px">
+          <a href="paket-legal.html" class="tap-btn" style="text-decoration: none; min-height: 48px">
+            Kebijakan Privasi &amp; Paket Orang Tua
+          </a>
+        </div>
+      </footer>
+    </main>
+
+    <script>
+      const POSES = {
+        sapa: {
+          title: "Pose Menyapa:",
+          speech:
+            "“Selamat datang di SelamRia! Ketuk salah satu arus kelas di bawah untuk mulai bermain tanpa nilai dan tanpa terburu-buru.”",
+          audio: "narasi-duma-sapaan.mp3 (2,8 detik)",
+          flipperTransform: "rotate(-24 166 154)",
+          mouth: "M197 148 C205 157 220 157 228 148",
+          starOpacity: "0",
+        },
+        tunjuk: {
+          title: "Pose Menunjuk Jalur:",
+          speech:
+            "“Yuk lihat arus Pantai Dangkal di sebelah kanan! Di sana ada Penyu Hijau yang siap bermain warna bersamamu.”",
+          audio: "narasi-duma-tunjuk-jalur.mp3 (3,1 detik)",
+          flipperTransform: "rotate(12 166 154)",
+          mouth: "M198 148 C208 153 220 152 227 146",
+          starOpacity: "0",
+        },
+        semangat: {
+          title: "Pose Menyemangati (Bantu):",
+          speech:
+            "“Tidak apa-apa kok! Yuk kita dengarkan lagi pelan-pelan dan coba sekali lagi bersama Duma.”",
+          audio: "narasi-duma-semangat.mp3 (2,6 detik)",
+          flipperTransform: "rotate(-40 166 154)",
+          mouth: "M198 149 C206 155 218 155 226 149",
+          starOpacity: "0",
+        },
+        puji: {
+          title: "Pose Memuji di Jurnal:",
+          speech:
+            "“Hore! Penyu Hijau senang sekali dibantu olehmu. Stiker berkilau ini sekarang masuk ke Buku Kerangmu!”",
+          audio: "narasi-duma-jurnal-puji.mp3 (3,4 detik)",
+          flipperTransform: "rotate(-48 166 154)",
+          mouth: "M195 145 C206 161 220 161 230 145",
+          starOpacity: "1",
+        },
+      };
+
+      const LEVEL_CHAPTERS = {
+        paud: {
+          heading: "6 Bab Pantai Dangkal (PAUD)",
+          items: [
+            { title: "Kenal Penyu & Warna", animal: "Penyu Hijau", color: "#5EC28E", free: true, status: "terbit" },
+            { title: "Hitung Ikan Badut", animal: "Ikan Badut", color: "#F28B50", free: false, status: "terbit" },
+            { title: "Bintang Laut Ceria", animal: "Bintang Laut", color: "#F2A03D", free: false, status: "terbit" },
+            { title: "Kepiting Suka Bentuk", animal: "Kepiting Kecil", color: "#E76849", free: false, status: "terbit" },
+            { title: "Gurita Punya Lengan", animal: "Gurita Muda", color: "#9C7BD6", free: false, status: "terbit" },
+            { title: "Lumba-lumba Melompat", animal: "Lumba-lumba", color: "#4BA3D8", free: false, status: "terbit" },
+          ],
+        },
+        tka: {
+          heading: "6 Bab Taman Karang (TK A)",
+          items: [
+            { title: "Urutkan Kerang Karang", animal: "Kerang Mutiara", color: "#E68BB0", free: true, status: "terbit" },
+            { title: "Pola Kuda Laut", animal: "Kuda Laut", color: "#F2A03D", free: false, status: "terbit" },
+            { title: "Kelompok Ikan Terumbu", animal: "Ikan Kupu-kupu", color: "#34A6C9", free: false, status: "terbit" },
+            { title: "Besar Kecil Udang", animal: "Udang Karang", color: "#F07B5C", free: false, status: "terbit" },
+            { title: "Irama Ombak Ubur-ubur", animal: "Ubur-ubur", color: "#8B84E8", free: false, status: "terbit" },
+            { title: "Jejak Pari Manta", animal: "Pari Manta", color: "#4C7C9B", free: false, status: "draf" },
+          ],
+        },
+        tkb: {
+          heading: "6 Bab Laut Biru (TK B)",
+          items: [
+            { title: "Susun Kata Paus Biru", animal: "Paus Biru", color: "#2D85BA", free: true, status: "terbit" },
+            { title: "Jaring Hitung Narwhal", animal: "Narwhal", color: "#6898BE", free: false, status: "terbit" },
+            { title: "Suku Kata Cumi-cumi", animal: "Cumi-cumi", color: "#DE7A99", free: false, status: "terbit" },
+            { title: "Belut Laut Membagi Sama", animal: "Belut Pita", color: "#3BB39E", free: false, status: "terbit" },
+            { title: "Peta Terumbu Penyu", animal: "Penyu Belimbing", color: "#52A878", free: false, status: "terbit" },
+            { title: "Menjaga Lautan Bersama", animal: "Dugong Duma", color: "#7EA6BE", free: false, status: "terbit" },
+          ],
+        },
+      };
+
+      const audioStatusEl = document.getElementById("audio-status");
+
+      function renderAnimalBadgeSvg(color) {
+        return `
+          <svg width="64" height="64" viewBox="0 0 64 64" aria-hidden="true" style="flex:none">
+            <circle cx="32" cy="32" r="30" fill="${color}26" stroke="${color}" stroke-width="2.5"/>
+            <ellipse cx="34" cy="34" rx="16" ry="11" fill="${color}"/>
+            <path d="M18 34 L9 26 L9 42 Z" fill="${color}"/>
+            <circle cx="42" cy="31" r="2.6" fill="#0E2F44"/>
+            <circle cx="41.4" cy="30.2" r="1" fill="#FFFFFF"/>
+            <path d="M39 38 C42 40 45 40 47 38" stroke="#0E2F44" stroke-width="2" stroke-linecap="round" fill="none"/>
+          </svg>
+        `;
+      }
+
+      function renderChapters(levelKey) {
+        const data = LEVEL_CHAPTERS[levelKey];
+        document.getElementById("habitat-title").textContent = data.heading;
+        const container = document.getElementById("chapter-nodes");
+        container.innerHTML = data.items
+          .map((item, idx) => {
+            const isDraft = item.status === "draf";
+            return `
+              <button type="button" class="chapter-bubble ${isDraft ? "draft" : ""}" onclick="playChapterVoice('${item.title}', ${isDraft})">
+                ${renderAnimalBadgeSvg(item.color)}
+                <div>
+                  <div style="display:flex;flex-wrap:wrap;gap:6px;margin-bottom:4px">
+                    <span class="status-badge ${isDraft ? "badge-draft" : "badge-ready"}">
+                      ${isDraft ? "Draf · Sedang disiapkan" : `Bab ${idx + 1} · Terbit`}
+                    </span>
+                    ${item.free ? '<span class="status-badge badge-free">Coba Gratis</span>' : ""}
+                  </div>
+                  <div class="display" style="font-size:19px;font-weight:800;line-height:1.15">${item.title}</div>
+                  <div style="font-size:13px;font-weight:700;color:#4A6B80;margin-top:2px">Sahabat: ${item.animal}</div>
+                </div>
+              </button>
+            `;
+          })
+          .join("");
+      }
+
+      window.playChapterVoice = function (title, isDraft) {
+        audioStatusEl.textContent = isDraft
+          ? `Bab "${title}" masih draf (menunggu audio manusia final) — tidak menampilkan error.`
+          : `Memutar suara manusia untuk bab "${title}" → membuka Intip.`;
+      };
+
+      document.querySelectorAll(".pose-pill").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const poseKey = btn.getAttribute("data-pose");
+          const pose = POSES[poseKey];
+          document.querySelectorAll(".pose-pill").forEach((p) => p.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          document.getElementById("duma-speech-title").textContent = pose.title;
+          document.getElementById("duma-speech-text").textContent = pose.speech;
+          audioStatusEl.textContent = `Audio siap: ${pose.audio}`;
+          document.getElementById("duma-flipper").setAttribute("transform", pose.flipperTransform);
+          document.getElementById("duma-mouth").setAttribute("d", pose.mouth);
+          document.getElementById("duma-star").setAttribute("opacity", pose.starOpacity);
+        });
+      });
+
+      document.querySelectorAll(".current-island").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const lvl = btn.getAttribute("data-level");
+          document.querySelectorAll(".current-island").forEach((i) => i.setAttribute("aria-pressed", "false"));
+          btn.setAttribute("aria-pressed", "true");
+          renderChapters(lvl);
+          audioStatusEl.textContent = `Menampilkan 6 bab untuk ${lvl.toUpperCase()} dengan narasi suara manusia.`;
+        });
+      });
+
+      document.getElementById("btn-dengar-lagi").addEventListener("click", () => {
+        const activeText = document.getElementById("duma-speech-text").textContent;
+        audioStatusEl.textContent = "Memutar ulang suara manusia Duma: " + activeText.slice(0, 48) + "…";
+      });
+
+      document.getElementById("btn-motion-toggle").addEventListener("click", (e) => {
+        const active = document.body.classList.toggle("reduced-motion");
+        e.currentTarget.setAttribute("aria-pressed", active ? "true" : "false");
+        e.currentTarget.textContent = active ? "Kurangi gerakan: Aktif" : "Kurangi gerakan: Mati";
+      });
+
+      renderChapters("paud");
+    </script>
+  </body>
+</html>

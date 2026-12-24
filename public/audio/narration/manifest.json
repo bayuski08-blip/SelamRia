@@ -1,0 +1,107 @@
+{
+  "version": 1,
+  "lang": "id-ID",
+  "originalOnly": true,
+  "noFailureBuzzers": true,
+  "directories": {
+    "effects": "/audio/effects",
+    "screens": "/audio/narration/screens",
+    "intip": "/audio/narration/intip",
+    "bantu": "/audio/narration/bantu",
+    "jurnal": "/audio/narration/jurnal"
+  },
+  "effects": [
+    {
+      "id": "bubble_tap",
+      "fileName": "bubble_tap.wav",
+      "publicPath": "/audio/effects/bubble_tap.wav",
+      "bytes": 9304
+    },
+    {
+      "id": "bubble_advance",
+      "fileName": "bubble_advance.wav",
+      "publicPath": "/audio/effects/bubble_advance.wav",
+      "bytes": 11510
+    },
+    {
+      "id": "ripple_try_again",
+      "fileName": "ripple_try_again.wav",
+      "publicPath": "/audio/effects/ripple_try_again.wav",
+      "bytes": 13714
+    },
+    {
+      "id": "shell_sparkle",
+      "fileName": "shell_sparkle.wav",
+      "publicPath": "/audio/effects/shell_sparkle.wav",
+      "bytes": 17242
+    },
+    {
+      "id": "coral_praise",
+      "fileName": "coral_praise.wav",
+      "publicPath": "/audio/effects/coral_praise.wav",
+      "bytes": 19226
+    },
+    {
+      "id": "syllable_pop",
+      "fileName": "syllable_pop.wav",
+      "publicPath": "/audio/effects/syllable_pop.wav",
+      "bytes": 7100
+    },
+    {
+      "id": "word_bloom",
+      "fileName": "word_bloom.wav",
+      "publicPath": "/audio/effects/word_bloom.wav",
+      "bytes": 20330
+    },
+    {
+      "id": "dive_splash",
+      "fileName": "dive_splash.wav",
+      "publicPath": "/audio/effects/dive_splash.wav",
+      "bytes": 15478
+    }
+  ],
+  "screens": [
+    {
+      "screenKind": "beranda",
+      "screenLabel": "Beranda & Peta Penyelaman",
+      "expectedStaticFile": "/audio/narration/screens/beranda.wav",
+      "defaultVoiceText": "Hai, aku Duma! Selamat datang di SelamRia. Yuk, pilih teman selam dan kelasmu untuk mulai menyelam!"
+    },
+    {
+      "screenKind": "kelas",
+      "screenLabel": "Peta Bab Kelas",
+      "expectedStaticFile": "/audio/narration/screens/kelas.wav",
+      "defaultVoiceText": "Ini enam sahabat laut di kelasmu. Ketuk hewan laut untuk membuka empat kegiatan serunya!"
+    },
+    {
+      "screenKind": "bab",
+      "screenLabel": "Empat Benda Bab",
+      "expectedStaticFile": "/audio/narration/screens/bab.wav",
+      "defaultVoiceText": "Di bab ini ada empat benda seru: Teropong Intip, Peti Utak-atik, Jaring Bantu, dan Buku Kerang Jurnal."
+    },
+    {
+      "screenKind": "intip",
+      "screenLabel": "Intip (Teropong)",
+      "expectedStaticFile": "/audio/narration/screens/intip.wav",
+      "defaultVoiceText": "Dengarkan cerita bergambar dari Duma pelan-pelan, lalu ketuk Lanjut saat kamu sudah siap."
+    },
+    {
+      "screenKind": "utak-atik",
+      "screenLabel": "Utak-atik (Peti Mainan)",
+      "expectedStaticFile": "/audio/narration/screens/utak-atik.wav",
+      "defaultVoiceText": "Sentuh, geser, atau kelompokkan mainan laut sesukamu. Semua cara bermain selalu benar!"
+    },
+    {
+      "screenKind": "bantu",
+      "screenLabel": "Bantu (Jaring Penolong)",
+      "expectedStaticFile": "/audio/narration/screens/bantu.wav",
+      "defaultVoiceText": "Dengarkan pertanyaan Duma pelan-pelan, lalu bantu sahabat laut memilih jawaban. Tidak ada nyawa dan tidak ada batas waktu."
+    },
+    {
+      "screenKind": "jurnal",
+      "screenLabel": "Jurnal (Buku Kerang)",
+      "expectedStaticFile": "/audio/narration/screens/jurnal.wav",
+      "defaultVoiceText": "Wah, kamu hebat sekali hari ini! Ketuk stiker berkilau dan sahabat laut untuk mendengar pujian Duma."
+    }
+  ]
+}

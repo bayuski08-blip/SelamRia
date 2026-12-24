@@ -1,0 +1,397 @@
+@import "tailwindcss";
+
+:root {
+  /* DESIGN.md tokens */
+  --color-background: #f2f8fb;
+  --color-surface: #ffffff;
+  --color-surface-raised: #e4f1f8;
+  --color-text: #0e2f44;
+  --color-text-muted: #4a6b80;
+  --color-border: #c6deeb;
+  --color-primary: #0e7c9b;
+  --color-primary-soft: #cbebf6;
+  --color-on-primary: #ffffff;
+  --color-accent: #f2a03d;
+  --color-on-accent: #3a2000;
+  --color-accent-soft: #fde7c6;
+  --color-focus-ring: #0e7c9b;
+
+  /* PRD v8 ocean depth & clay palette */
+  --ocean-surface: #5fd9d0;
+  --ocean-mid: #1c9db8;
+  --ocean-deep: #0f5c8c;
+  --coral-warm: #f07b5c;
+  --coral-soft: #ffd9cc;
+  --wood-light: #d79e63;
+  --wood-dark: #8e5827;
+  --plaque-bg: #fffaf0;
+
+  /* Typography */
+  --text-caption: 14px;
+  --text-label-md: 16px;
+  --text-body-sm: 16px;
+  --text-body-md: 18px;
+  --text-body-lg: 22px;
+  --text-heading-sm: 22px;
+  --text-heading-md: 30px;
+  --text-heading-lg: 44px;
+
+  /* Spacing */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+
+  /* Radius */
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 28px;
+  --radius-pill: 999px;
+}
+
+@theme inline {
+  --color-background: var(--color-background);
+  --color-foreground: var(--color-text);
+  --font-sans: var(--font-body), "Nunito", system-ui, sans-serif;
+  --font-display: var(--font-display), "Baloo 2", "Nunito", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--ocean-surface);
+  color: var(--color-text);
+  font-family: var(--font-body), "Nunito", system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+.sr-display {
+  font-family: var(--font-display), "Baloo 2", "Nunito", system-ui, sans-serif;
+}
+
+/* Full ocean depth canvas */
+.sr-ocean-world {
+  background: linear-gradient(
+    180deg,
+    var(--ocean-surface) 0%,
+    #3cc2c8 18%,
+    var(--ocean-mid) 44%,
+    #147aa2 72%,
+    var(--ocean-deep) 100%
+  );
+  position: relative;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* Clay-toy surface relief */
+.sr-clay-panel {
+  background: rgba(255, 255, 255, 0.94);
+  border: 2px solid rgba(255, 255, 255, 0.98);
+  box-shadow:
+    0 18px 36px -18px rgba(14, 47, 68, 0.42),
+    inset 0 -6px 0 rgba(198, 222, 235, 0.55),
+    inset 0 4px 10px rgba(255, 255, 255, 0.95);
+}
+
+.sr-wood-sign {
+  background: linear-gradient(180deg, #e0a96d 0%, #c6874a 100%);
+  border: 3px solid #8e5827;
+  box-shadow:
+    0 10px 0 -2px rgba(72, 41, 16, 0.36),
+    inset 0 3px 0 rgba(255, 236, 206, 0.6);
+}
+
+.sr-plaque {
+  background: var(--plaque-bg);
+  color: var(--color-text);
+  border: 2px solid #e6cfa8;
+  box-shadow: inset 0 -2px 0 rgba(214, 184, 138, 0.45);
+}
+
+/* Interactive states (DESIGN.md focus & tap conventions) */
+.sr-tap-btn {
+  min-height: 64px;
+  transition:
+    transform 160ms ease-out,
+    box-shadow 160ms ease-out,
+    filter 160ms ease-out,
+    background-color 160ms ease-out;
+}
+
+.sr-tap-btn:hover:not(:disabled) {
+  transform: translateY(-3px);
+  filter: brightness(1.03);
+}
+
+.sr-tap-btn:active:not(:disabled) {
+  transform: translateY(1px) scale(0.98);
+}
+
+.sr-tap-btn:focus-visible,
+.sr-icon-btn:focus-visible,
+.sr-scene-card:focus-visible,
+.sr-animal-node:focus-visible,
+.sr-object-tile:focus-visible {
+  outline: 4px solid #fff6d6;
+  box-shadow: 0 0 0 7px var(--color-focus-ring);
+}
+
+.sr-icon-btn {
+  min-width: 48px;
+  min-height: 48px;
+  transition:
+    background-color 140ms ease-out,
+    transform 140ms ease-out,
+    border-color 140ms ease-out;
+}
+
+.sr-icon-btn:hover {
+  transform: translateY(-2px);
+}
+
+.sr-icon-btn:active {
+  transform: translateY(1px);
+}
+
+.sr-scene-card {
+  transition:
+    transform 200ms ease-out,
+    filter 200ms ease-out;
+}
+
+.sr-scene-card:hover {
+  transform: translateY(-5px);
+}
+
+.sr-scene-card:active {
+  transform: translateY(-1px) scale(0.99);
+}
+
+.sr-animal-node {
+  transition:
+    transform 180ms ease-out,
+    filter 180ms ease-out;
+}
+
+.sr-animal-node:hover {
+  transform: translateY(-4px) scale(1.02);
+}
+
+.sr-animal-node:active {
+  transform: translateY(0) scale(0.98);
+}
+
+.sr-object-tile {
+  min-height: 112px;
+  transition:
+    transform 180ms cubic-bezier(0.34, 1.56, 0.64, 1),
+    box-shadow 180ms ease-out;
+}
+
+.sr-object-tile:hover {
+  transform: translateY(-5px) scale(1.02);
+}
+
+.sr-object-tile:active {
+  transform: translateY(1px) scale(0.97);
+}
+
+/* Gentle underwater motion */
+@keyframes sr-bob {
+  0%,
+  100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-7px);
+  }
+}
+
+@keyframes sr-wave-flipper {
+  0%,
+  100% {
+    transform: rotate(0deg);
+  }
+  30% {
+    transform: rotate(-8deg);
+  }
+  70% {
+    transform: rotate(8deg);
+  }
+}
+
+@keyframes sr-bubble-rise {
+  0% {
+    transform: translateY(0px) scale(0.95);
+    opacity: 0.45;
+  }
+  50% {
+    transform: translateY(-14px) scale(1.05);
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateY(-28px) scale(0.98);
+    opacity: 0.35;
+  }
+}
+
+@keyframes sr-sway {
+  0%,
+  100% {
+    transform: rotate(-3deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
+}
+
+@keyframes sr-fish-drift {
+  0%,
+  100% {
+    transform: translateX(0px) translateY(0px);
+  }
+  50% {
+    transform: translateX(18px) translateY(-4px);
+  }
+}
+
+.sr-bob {
+  animation: sr-bob 3.6s ease-in-out infinite;
+}
+
+.sr-wave {
+  animation: sr-wave-flipper 1.6s ease-in-out infinite;
+  transform-origin: center;
+}
+
+.sr-bubble {
+  animation: sr-bubble-rise 4.4s ease-in-out infinite;
+}
+
+.sr-sway {
+  animation: sr-sway 5.2s ease-in-out infinite;
+  transform-origin: bottom center;
+}
+
+.sr-fish-drift {
+  animation: sr-fish-drift 7.5s ease-in-out infinite;
+}
+
+@keyframes sr-bounce-pop {
+  0% {
+    transform: scale(1);
+  }
+  35% {
+    transform: scale(1.07) translateY(-6px);
+  }
+  68% {
+    transform: scale(0.97) translateY(2px);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.sr-bounce-pop {
+  animation: sr-bounce-pop 420ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+@keyframes sr-intip-glide {
+  0%,
+  100% {
+    transform: translateY(0px) translateX(0px) rotate(-1.5deg);
+  }
+  50% {
+    transform: translateY(-9px) translateX(7px) rotate(1.5deg);
+  }
+}
+
+@keyframes sr-sunray-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.62;
+  }
+}
+
+.sr-intip-glide {
+  animation: sr-intip-glide 4.8s ease-in-out infinite;
+}
+
+.sr-sunray-pulse {
+  animation: sr-sunray-pulse 5.6s ease-in-out infinite;
+}
+
+/* Reduced motion support: both OS preference & in-app parent/child toggle */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .sr-bob,
+  .sr-wave,
+  .sr-bubble,
+  .sr-sway,
+  .sr-fish-drift,
+  .sr-bounce-pop,
+  .sr-intip-glide,
+  .sr-sunray-pulse {
+    animation: none !important;
+  }
+  .sr-tap-btn,
+  .sr-icon-btn,
+  .sr-scene-card,
+  .sr-animal-node,
+  .sr-object-tile {
+    transition: none !important;
+  }
+}
+
+[data-reduced-motion="true"] .sr-bob,
+[data-reduced-motion="true"] .sr-wave,
+[data-reduced-motion="true"] .sr-bubble,
+[data-reduced-motion="true"] .sr-sway,
+[data-reduced-motion="true"] .sr-fish-drift,
+[data-reduced-motion="true"] .sr-bounce-pop,
+[data-reduced-motion="true"] .sr-intip-glide,
+[data-reduced-motion="true"] .sr-sunray-pulse,
+[data-reduced-motion="true"] .animate-pulse,
+[data-reduced-motion="true"] .animate-bounce,
+[data-reduced-motion="true"] .animate-ping {
+  animation: none !important;
+}
+
+html[data-reduced-motion="true"] {
+  scroll-behavior: auto !important;
+}
+
+[data-reduced-motion="true"] .sr-tap-btn,
+[data-reduced-motion="true"] .sr-icon-btn,
+[data-reduced-motion="true"] .sr-scene-card,
+[data-reduced-motion="true"] .sr-animal-node,
+[data-reduced-motion="true"] .sr-object-tile,
+[data-reduced-motion="true"] .sr-tap-btn:hover,
+[data-reduced-motion="true"] .sr-icon-btn:hover,
+[data-reduced-motion="true"] .sr-scene-card:hover,
+[data-reduced-motion="true"] .sr-animal-node:hover,
+[data-reduced-motion="true"] .sr-object-tile:hover,
+[data-reduced-motion="true"] .sr-tap-btn:active,
+[data-reduced-motion="true"] .sr-icon-btn:active,
+[data-reduced-motion="true"] .sr-scene-card:active,
+[data-reduced-motion="true"] .sr-animal-node:active,
+[data-reduced-motion="true"] .sr-object-tile:active {
+  transition: none !important;
+  transform: none !important;
+}

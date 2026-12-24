@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>SelamRia Plan 2 — Prototipe Paket Final, Legal Berversi &amp; Midtrans</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@600;700;800;900&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --color-background: #f2f8fb;
+        --color-surface: #ffffff;
+        --color-surface-raised: #e4f1f8;
+        --color-text: #0e2f44;
+        --color-text-muted: #4a6b80;
+        --color-border: #c6deeb;
+        --color-primary: #0e7c9b;
+        --color-primary-soft: #cbebf6;
+        --color-on-primary: #ffffff;
+        --color-accent: #f2a03d;
+        --color-on-accent: #3a2000;
+        --color-accent-soft: #fde7c6;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Nunito", system-ui, sans-serif;
+        background: var(--color-background);
+        color: var(--color-text);
+      }
+
+      h1,
+      h2,
+      h3,
+      .display {
+        font-family: "Baloo 2", "Nunito", system-ui, sans-serif;
+        margin: 0;
+      }
+
+      .proto-bar {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 10px;
+        padding: 10px 18px;
+        background: rgba(14, 47, 68, 0.96);
+        color: #ffffff;
+      }
+
+      .proto-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 6px 14px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 14px;
+        font-weight: 800;
+        color: #e4f1f8;
+        background: rgba(255, 255, 255, 0.12);
+      }
+
+      .proto-link.active {
+        background: var(--color-accent);
+        color: var(--color-on-accent);
+      }
+
+      .container {
+        max-width: 1080px;
+        margin: 0 auto;
+        padding: 26px 18px 64px;
+      }
+
+      .panel {
+        background: var(--color-surface);
+        border: 2px solid var(--color-border);
+        border-radius: 28px;
+        padding: 24px;
+        box-shadow: 0 12px 28px -18px rgba(14, 47, 68, 0.25);
+      }
+
+      .plan-grid {
+        margin-top: 20px;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 14px;
+      }
+
+      @media (max-width: 920px) {
+        .plan-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      @media (max-width: 560px) {
+        .plan-grid {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      .plan-card {
+        border: 2px solid var(--color-border);
+        border-radius: 22px;
+        padding: 18px;
+        background: var(--color-background);
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        gap: 12px;
+      }
+
+      .plan-card.selected {
+        border-color: var(--color-primary);
+        background: #ffffff;
+        box-shadow: 0 0 0 3px var(--color-primary-soft);
+      }
+
+      .btn {
+        min-height: 48px;
+        padding: 10px 18px;
+        border-radius: 999px;
+        border: 2px solid var(--color-border);
+        background: #ffffff;
+        color: var(--color-text);
+        font-family: "Nunito", sans-serif;
+        font-size: 14px;
+        font-weight: 800;
+        cursor: pointer;
+      }
+
+      .btn-primary {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #ffffff;
+      }
+
+      .btn-accent {
+        background: var(--color-accent);
+        border-color: #c2781a;
+        color: var(--color-on-accent);
+      }
+
+      .legal-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 14px;
+      }
+
+      .legal-tab {
+        min-height: 42px;
+        padding: 8px 14px;
+        border-radius: 999px;
+        border: 2px solid var(--color-border);
+        background: var(--color-surface-raised);
+        font-weight: 800;
+        font-size: 13px;
+        cursor: pointer;
+      }
+
+      .legal-tab[aria-selected="true"] {
+        background: var(--color-primary);
+        border-color: var(--color-primary);
+        color: #ffffff;
+      }
+    </style>
+  </head>
+  <body>
+    <nav class="proto-bar" aria-label="Navigasi Prototipe Plan 2">
+      <div style="font-weight: 800; font-size: 14px">
+        Prototipe HTML · SelamRia Plan 2 (Siap Rilis Publik)
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px">
+        <a class="proto-link" href="index.html">1. Peta &amp; Duma Baru</a>
+        <a class="proto-link active" href="paket-legal.html"
+          >2. Paket Final, Legal &amp; Midtrans</a
+        >
+        <a class="proto-link" href="admin-masuk.html"
+          >3. Pintu Masuk Admin &amp; Aset 18 Bab</a
+        >
+      </div>
+    </nav>
+
+    <main class="container">
+      <!-- Parent Header -->
+      <header
+        style="
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: 12px;
+          margin-bottom: 18px;
+        "
+      >
+        <div>
+          <span
+            style="
+              display: inline-block;
+              padding: 4px 12px;
+              border-radius: 999px;
+              background: var(--color-accent-soft);
+              color: var(--color-on-accent);
+              font-size: 12px;
+              font-weight: 800;
+            "
+            >Area Orang Tua · Gerbang Terbuka (Produksi)</span
+          >
+          <h1 class="display" style="font-size: 34px; margin-top: 4px">
+            Paket Keluarga Final &amp; Dokumen Legal Berversi
+          </h1>
+        </div>
+        <a href="index.html" class="btn" style="text-decoration: none; display: inline-flex; align-items: center">
+          Kembali ke Peta Anak
+        </a>
+      </header>
+
+      <!-- Final Package Cards (P5) -->
+      <section class="panel">
+        <h2 class="display" style="font-size: 24px">
+          Pilih Paket Akses SelamRia (18 Bab · 3 Jenjang · Tanpa Iklan)
+        </h2>
+        <p style="margin: 6px 0 0; color: var(--color-text-muted); font-weight: 700">
+          Harga bersifat final dan konsisten di halaman paket, checkout, Midtrans Snap produksi, serta email konfirmasi. Tidak ada perpanjangan otomatis diam-diam.
+        </p>
+
+        <div class="plan-grid" id="plan-grid">
+          <div class="plan-card">
+            <div>
+              <span style="font-size: 12px; font-weight: 800; color: #14532d">Coba Gratis</span>
+              <h3 class="display" style="font-size: 24px; margin-top: 4px">Coba</h3>
+              <div style="font-size: 26px; font-weight: 900; margin-top: 6px">Gratis</div>
+              <p style="font-size: 13px; color: var(--color-text-muted); font-weight: 700">
+                1 bab pembuka per jenjang (PAUD, TK A, TK B) lengkap sampai Jurnal.
+              </p>
+            </div>
+            <a href="index.html" class="btn" style="text-decoration: none; text-align: center">
+              Mainkan Bab Gratis
+            </a>
+          </div>
+
+          <div class="plan-card" data-plan="bulanan" data-label="Bulanan — 30 hari — Rp29.000">
+            <div>
+              <span style="font-size: 12px; font-weight: 800; color: var(--color-primary)">30 hari</span>
+              <h3 class="display" style="font-size: 24px; margin-top: 4px">Bulanan</h3>
+              <div style="font-size: 26px; font-weight: 900; margin-top: 6px">Rp29.000</div>
+              <p style="font-size: 13px; color: var(--color-text-muted); font-weight: 700">
+                Semua 18 bab + suara manusia + lembar aktivitas cetak.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary select-plan-btn">Pilih Bulanan</button>
+          </div>
+
+          <div class="plan-card selected" data-plan="semester" data-label="Semester — 180 hari — Rp129.000">
+            <div>
+              <span
+                style="
+                  display: inline-block;
+                  padding: 3px 10px;
+                  border-radius: 999px;
+                  background: var(--color-accent-soft);
+                  color: var(--color-on-accent);
+                  font-size: 11px;
+                  font-weight: 800;
+                "
+                >Paling Hemat Keluarga</span
+              >
+              <h3 class="display" style="font-size: 24px; margin-top: 4px">Semester</h3>
+              <div style="font-size: 26px; font-weight: 900; margin-top: 6px">Rp129.000</div>
+              <p style="font-size: 13px; color: var(--color-text-muted); font-weight: 700">
+                180 hari akses penuh + kode akses multi-perangkat.
+              </p>
+            </div>
+            <button type="button" class="btn btn-accent select-plan-btn">Terpilih (Semester)</button>
+          </div>
+
+          <div class="plan-card" data-plan="tahunan" data-label="Tahunan — 365 hari — Rp219.000">
+            <div>
+              <span style="font-size: 12px; font-weight: 800; color: var(--color-primary)">365 hari</span>
+              <h3 class="display" style="font-size: 24px; margin-top: 4px">Tahunan</h3>
+              <div style="font-size: 26px; font-weight: 900; margin-top: 6px">Rp219.000</div>
+              <p style="font-size: 13px; color: var(--color-text-muted); font-weight: 700">
+                Pendamping belajar penuh sepanjang tahun tanpa tagihan berulang.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary select-plan-btn">Pilih Tahunan</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- R1 & R2: Versioned Legal Documents + Parent Consent -->
+      <section class="panel" style="margin-top: 22px">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 10px; align-items: center">
+          <div>
+            <h2 class="display" style="font-size: 24px">
+              Halaman Legal, Privasi Anak &amp; Aturan Pengembalian (Satu Klik)
+            </h2>
+            <p style="margin: 4px 0 0; font-size: 14px; color: var(--color-text-muted); font-weight: 700">
+              Setiap dokumen mencantumkan versi dan tanggal berlaku yang tercatat pada persetujuan orang tua (<code>consents</code>).
+            </p>
+          </div>
+          <span
+            id="legal-version-pill"
+            style="
+              padding: 6px 14px;
+              border-radius: 999px;
+              background: var(--color-primary-soft);
+              font-size: 13px;
+              font-weight: 800;
+            "
+            >Versi v2.0 · Berlaku 23 Des 2026</span
+          >
+        </div>
+
+        <div class="legal-tabs" role="tablist">
+          <button type="button" class="legal-tab" role="tab" aria-selected="true" data-doc="privasi">
+            Kebijakan Privasi (Privasi Anak)
+          </button>
+          <button type="button" class="legal-tab" role="tab" aria-selected="false" data-doc="syarat">
+            Syarat &amp; Ketentuan
+          </button>
+          <button type="button" class="legal-tab" role="tab" aria-selected="false" data-doc="pembayaran">
+            Aturan Pembayaran &amp; Pengembalian
+          </button>
+          <button type="button" class="legal-tab" role="tab" aria-selected="false" data-doc="kontak">
+            Kontak &amp; Bantuan
+          </button>
+        </div>
+
+        <article
+          id="legal-body"
+          style="
+            margin-top: 14px;
+            border-radius: 18px;
+            background: var(--color-background);
+            border: 2px solid var(--color-border);
+            padding: 18px;
+            font-size: 15px;
+            line-height: 1.55;
+            font-weight: 600;
+          "
+        ></article>
+      </section>
+
+      <!-- P1 & P2: Production Checkout & Midtrans Snap (No Simulation Labels) -->
+      <section class="panel" style="margin-top: 22px">
+        <h2 class="display" style="font-size: 24px">
+          Checkout Orang Tua → Midtrans Snap (Mode Produksi)
+        </h2>
+        <p id="selected-plan-summary" style="margin: 6px 0 0; font-weight: 800; color: var(--color-primary)">
+          Paket dipilih: Semester — 180 hari — Rp129.000
+        </p>
+
+        <div
+          style="
+            margin-top: 14px;
+            border-radius: 16px;
+            background: var(--color-accent-soft);
+            padding: 14px 16px;
+            color: var(--color-on-accent);
+            font-size: 14px;
+            font-weight: 700;
+          "
+        >
+          <strong>Aturan Pengembalian Dana:</strong> Tidak ada pengembalian dana apabila pembeli berubah pikiran. Pengembalian dana penuh tetap berlaku khusus untuk kasus <strong>pembayaran ganda</strong> atau <strong>akses gagal aktif</strong>.
+        </div>
+
+        <form id="checkout-form" style="margin-top: 16px; display: grid; gap: 14px; max-width: 560px">
+          <label style="font-size: 14px; font-weight: 800">
+            Email Orang Tua (untuk konfirmasi, kode akses &amp; pengingat H-7 / H-1)
+            <input
+              type="email"
+              id="parent-email"
+              required
+              value="ayah.bunda@contoh.id"
+              style="
+                margin-top: 6px;
+                width: 100%;
+                min-height: 48px;
+                border-radius: 14px;
+                border: 2px solid var(--color-border);
+                padding: 10px 14px;
+                font-size: 15px;
+                font-weight: 700;
+              "
+            />
+          </label>
+
+          <label style="display: flex; align-items: flex-start; gap: 10px; font-size: 14px; font-weight: 700">
+            <input type="checkbox" id="consent-check" style="margin-top: 4px; width: 20px; height: 20px" />
+            <span>
+              Saya telah membaca dan menyetujui <strong>Kebijakan Privasi (v2.0)</strong>, <strong>Syarat &amp; Ketentuan (v2.0)</strong>, serta aturan pengembalian dana sebelum membayar melalui Midtrans Snap.
+            </span>
+          </label>
+
+          <div style="display: flex; flex-wrap: wrap; gap: 12px; align-items: center">
+            <button type="submit" class="btn btn-primary" style="min-height: 52px; padding: 12px 24px">
+              Bayar Aman via Midtrans Snap
+            </button>
+          </div>
+        </form>
+
+        <div
+          id="checkout-result"
+          style="display: none; margin-top: 16px; border-radius: 16px; padding: 16px; font-size: 14px; font-weight: 700"
+        ></div>
+      </section>
+    </main>
+
+    <script>
+      const LEGAL_DOCS = {
+        privasi: {
+          version: "Versi v2.0 · Berlaku 23 Des 2026",
+          html: "<strong>Kebijakan Privasi &amp; Perlindungan Data Anak SelamRia:</strong> SelamRia hanya mengumpulkan alamat email orang tua untuk pengiriman kode akses dan tanda terima pembayaran. Aplikasi tidak pernah meminta, menyimpan, atau memprofilkan nama asli anak, tanggal lahir, maupun foto anak. Selaras dengan prinsip kehati-hatian UU 27/2022 dan PP 17/2025 (bukan nasihat hukum).",
+        },
+        syarat: {
+          version: "Versi v2.0 · Berlaku 23 Des 2026",
+          html: "<strong>Syarat &amp; Ketentuan Penggunaan:</strong> Satu kode akses berlaku untuk perangkat keluarga selama durasi paket yang dipilih (30, 180, atau 365 hari). Masa aktif tidak diperpanjang otomatis sehingga tidak ada tagihan mendadak. Pengingat dikirim ke email orang tua pada H-7, H-1, dan saat masa akses berakhir.",
+        },
+        pembayaran: {
+          version: "Versi v2.0 · Berlaku 23 Des 2026",
+          html: "<strong>Aturan Pembayaran &amp; Pengembalian Dana:</strong> Pembayaran diproses melalui Midtrans Snap mode produksi. Status pesanan mengikuti konfirmasi webhook resmi (Menunggu, Lunas, Gagal, Kedaluwarsa, Dibatalkan, Dikembalikan). Tidak ada pengembalian dana bila pembeli berubah pikiran; pengembalian dana penuh diberikan hanya untuk pembayaran ganda atau akses gagal aktif.",
+        },
+        kontak: {
+          version: "Versi v2.0 · Berlaku 23 Des 2026",
+          html: "<strong>Kontak &amp; Bantuan Keluarga:</strong> Butuh kirim ulang kode akses atau kendala aktivasi pembayaran? Hubungi tim Dukungan SelamRia di <strong>halo@selamria.com</strong> dengan menyertakan nomor pesanan (SLR-...) dan email orang tua terdaftar.",
+        },
+      };
+
+      function showDoc(key) {
+        const doc = LEGAL_DOCS[key];
+        document.getElementById("legal-version-pill").textContent = doc.version;
+        document.getElementById("legal-body").innerHTML = doc.html;
+      }
+
+      document.querySelectorAll(".legal-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".legal-tab").forEach((t) => t.setAttribute("aria-selected", "false"));
+          tab.setAttribute("aria-selected", "true");
+          showDoc(tab.getAttribute("data-doc"));
+        });
+      });
+
+      document.querySelectorAll(".select-plan-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const card = btn.closest(".plan-card");
+          document.querySelectorAll(".plan-card").forEach((c) => {
+            c.classList.remove("selected");
+            const b = c.querySelector(".select-plan-btn");
+            if (b) {
+              b.className = "btn btn-primary select-plan-btn";
+              b.textContent = "Pilih " + c.querySelector("h3").textContent;
+            }
+          });
+          card.classList.add("selected");
+          btn.className = "btn btn-accent select-plan-btn";
+          btn.textContent = "Terpilih (" + card.querySelector("h3").textContent + ")";
+          document.getElementById("selected-plan-summary").textContent =
+            "Paket dipilih: " + card.getAttribute("data-label");
+        });
+      });
+
+      document.getElementById("checkout-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const consent = document.getElementById("consent-check").checked;
+        const email = document.getElementById("parent-email").value.trim();
+        const box = document.getElementById("checkout-result");
+        box.style.display = "block";
+        if (!consent) {
+          box.style.background = "#FEE2E2";
+          box.style.color = "#7F1D1D";
+          box.textContent =
+            "Mohon centang persetujuan dokumen legal (v2.0) dan aturan pengembalian dana sebelum membuka Midtrans Snap.";
+          return;
+        }
+        box.style.background = "#DCFCE7";
+        box.style.color = "#14532D";
+        box.innerHTML =
+          `Persetujuan versi <code>v2.0</code> tercatat untuk <strong>${email}</strong>. Jendela <strong>Midtrans Snap Produksi</strong> siap dibuka; setelah webhook Lunas terverifikasi SHA-512, kode akses dikirim ke kotak masuk email Anda dan tampil di halaman status pesanan.`;
+      });
+
+      showDoc("privasi");
+    </script>
+  </body>
+</html>

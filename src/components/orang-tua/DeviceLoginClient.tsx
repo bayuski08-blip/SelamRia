@@ -13,8 +13,12 @@ import {
 } from "@/lib/parent-local-state";
 import { useDiveLocalState } from "@/lib/local-progress";
 
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+function isValidParentIdentifier(val: string): boolean {
+  const trimmed = val.trim();
+  return (
+    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(trimmed) ||
+    /^[a-z0-9._-]{2,40}$/i.test(trimmed)
+  );
 }
 
 function isValidAccessCodeFormat(code: string): boolean {
@@ -40,8 +44,8 @@ export default function DeviceLoginClient() {
     const trimmedEmail = emailInput.trim();
     const normalizedCode = codeInput.trim().toUpperCase();
 
-    if (!isValidEmail(trimmedEmail)) {
-      setFormError("Masukkan alamat email orang tua yang terdaftar.");
+    if (!isValidParentIdentifier(trimmedEmail)) {
+      setFormError("Masukkan email atau username orang tua yang terdaftar.");
       return;
     }
 
@@ -73,18 +77,19 @@ export default function DeviceLoginClient() {
       });
       const data = (await apiRes.json()) as {
         redeemed?: boolean;
+        email?: string;
         error?: string;
         message?: string;
       };
 
       if (apiRes.ok && data.redeemed) {
         activateDeviceWithParentCode({
-          email: trimmedEmail,
+          email: data.email ?? trimmedEmail,
           accessCode: normalizedCode,
         });
         setSuccessInfo(
           data.message ??
-            `Akses keluarga aktif di perangkat ini untuk ${trimmedEmail}! Seluruh 18 bab (PAUD, TK A, TK B) kini terbuka.`
+            `Akses keluarga aktif di perangkat ini untuk ${data.email ?? trimmedEmail}! Seluruh 18 bab (PAUD, TK A, TK B) kini terbuka.`
         );
         return;
       }
@@ -116,9 +121,9 @@ export default function DeviceLoginClient() {
 
   async function handleResendAccessCode() {
     const trimmedEmail = emailInput.trim();
-    if (!isValidEmail(trimmedEmail)) {
+    if (!isValidParentIdentifier(trimmedEmail)) {
       setFormError(
-        "Isi email terdaftar orang tua terlebih dahulu sebelum meminta kirim ulang kode akses."
+        "Isi email atau username terdaftar orang tua terlebih dahulu sebelum meminta kirim ulang kode akses."
       );
       return;
     }
@@ -226,16 +231,16 @@ export default function DeviceLoginClient() {
               <div>
                 <label htmlFor="device-login-email" className="block">
                   <span className="text-[16px] font-extrabold text-[#0E2F44]">
-                    Email Terdaftar Orang Tua
+                    Email atau Username Orang Tua
                   </span>
                   <input
                     id="device-login-email"
-                    type="email"
+                    type="text"
                     required
-                    autoComplete="email"
+                    autoComplete="username email"
                     value={emailInput}
                     onChange={(e) => setEmailInput(e.target.value)}
-                    placeholder="bunda.rina@email.com"
+                    placeholder="viny / bunda.rina@email.com"
                     className="mt-2 min-h-[56px] w-full rounded-[18px] border-2 border-[#C6DEEB] bg-[#F2F8FB] px-4 py-3 text-[18px] font-bold text-[#0E2F44] outline-none transition focus:border-[#0E7C9B] focus:bg-white"
                   />
                 </label>

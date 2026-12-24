@@ -12,6 +12,8 @@ import { ACTIVITY_SHEETS } from "@/data/activity-sheets";
 import { ADMIN_ROLE_PROFILES } from "@/data/admin-mock";
 import { LEGAL_DOCUMENTS } from "@/data/legal-documents";
 import {
+  accessCodes,
+  accessGrants,
   activitySheets,
   adminAuditLogs,
   adminUsers,
@@ -23,10 +25,13 @@ import {
   legalDocuments,
   levels,
   mediaAssets,
+  orders,
+  parents,
   plans,
   questionOptions,
   questions,
 } from "@/db";
+import { hashAccessCode } from "@/lib/access-grant";
 import { hashAdminPassword } from "@/lib/admin-password";
 
 let seededPromise: Promise<void> | null = null;
@@ -75,6 +80,11 @@ export async function runCatalogSeed(): Promise<void> {
     const existingMedia = await db
       .select({ id: mediaAssets.id })
       .from(mediaAssets);
+    const existingDemoViny = await db
+      .select({ id: parents.id, username: parents.username })
+      .from(parents)
+      .where(eq(parents.email, "vinykusbinawati26@gmail.com"))
+      .limit(1);
     if (
       existingChapters.length >= 18 &&
       existingLessons.length >= 54 &&
@@ -85,7 +95,9 @@ export async function runCatalogSeed(): Promise<void> {
       existingAdmins.length >= 3 &&
       existingAdmins.every((a) => Boolean(a.username)) &&
       existingLegal.length >= 4 &&
-      existingMedia.length >= 36
+      existingMedia.length >= 36 &&
+      existingDemoViny.length >= 1 &&
+      Boolean(existingDemoViny[0]?.username)
     ) {
       return;
     }
@@ -432,4 +444,81 @@ export async function runCatalogSeed(): Promise<void> {
       detailsJson: JSON.stringify({ rolesSeeded: ["pemilik", "editor_materi", "dukungan"] }),
     })
     .onConflictDoNothing();
+
+  // Ensure the full-demo parent account exists (username: viny, email: vinykusbinawati26@gmail.com)
+  const demoParentEmail = "vinykusbinawati26@gmail.com";
+  const demoParentUsername = "viny";
+  const demoAccessCode = "SLR-VINY-2026";
+  const [existingDemoParent] = await db
+    .select()
+    .from(parents)
+    .where(eq(parents.email, demoParentEmail))
+    .limit(1);
+
+  if (!existingDemoParent) {
+    const now = new Date();
+    const demoParentId = "par-demo-viny";
+    const demoOrderId = "ord-demo-viny";
+    const demoGrantId = "grant-demo-viny";
+    const demoEndsAt = new Date(now.getTime() + 365 * 24 * 60 * 60 * 1000);
+
+    await db
+      .insert(parents)
+      .values({
+        id: demoParentId,
+        username: demoParentUsername,
+        email: demoParentEmail,
+        createdAt: now,
+      })
+      .onConflictDoNothing();
+
+    await db
+      .insert(orders)
+      .values({
+        id: demoOrderId,
+        parentId: demoParentId,
+        planId: "tahunan",
+        midtransOrderId: "SLR-DEMO-VINY",
+        paymentChannel: "Aktivasi Demo Penuh",
+        status: "lunas",
+        amountIdr: 0,
+        paymentMode: "demo_penuh",
+        supportNotesJson: JSON.stringify([
+          "Akun orang tua full demo (@viny) — seluruh 18 bab terbuka 365 hari.",
+        ]),
+        paidAt: now,
+        createdAt: now,
+        updatedAt: now,
+      })
+      .onConflictDoNothing();
+
+    await db
+      .insert(accessGrants)
+      .values({
+        id: demoGrantId,
+        parentId: demoParentId,
+        orderId: demoOrderId,
+        startsAt: now,
+        endsAt: demoEndsAt,
+        status: "aktif",
+      })
+      .onConflictDoNothing();
+
+    await db
+      .insert(accessCodes)
+      .values({
+        id: "code-demo-viny",
+        parentId: demoParentId,
+        orderId: demoOrderId,
+        codeHash: hashAccessCode(demoAccessCode),
+        codeHint: "SLR-VI••••",
+        createdAt: now,
+      })
+      .onConflictDoNothing();
+  } else if (!existingDemoParent.username) {
+    await db
+      .update(parents)
+      .set({ username: demoParentUsername })
+      .where(eq(parents.id, existingDemoParent.id));
+  }
 }

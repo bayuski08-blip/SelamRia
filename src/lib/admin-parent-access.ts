@@ -21,6 +21,7 @@ export type ParentAccessState = "aktif" | "berakhir" | "dicabut" | "belum_aktif"
 
 export interface ParentAccessOverviewItem {
   parentId: string;
+  username: string | null;
   email: string;
   createdAt: string;
   accessStatus: ParentAccessState;
@@ -219,6 +220,7 @@ export async function listParentAccessOverviews(options?: {
 
     return {
       parentId: p.id,
+      username: p.username ?? null,
       email: p.email,
       createdAt: p.createdAt.toISOString(),
       accessStatus: computed.status,
@@ -275,6 +277,7 @@ export async function listParentAccessOverviews(options?: {
     }
     if (q) {
       const hay = [
+        item.username ?? "",
         item.email,
         item.activeCodeHint ?? "",
         item.latestOrder?.midtransOrderId ?? "",
@@ -295,6 +298,7 @@ export async function listParentAccessOverviews(options?: {
  */
 export async function grantManualParentAccessByOwner(input: {
   email: string;
+  username?: string;
   durationDays: number;
   planId?: string;
   note?: string;
@@ -302,6 +306,7 @@ export async function grantManualParentAccessByOwner(input: {
   admin: AuthenticatedAdmin;
 }): Promise<{
   parentId: string;
+  username: string | null;
   email: string;
   orderId: string;
   midtransOrderId: string;
@@ -311,6 +316,7 @@ export async function grantManualParentAccessByOwner(input: {
   deliveryStatus: string;
 }> {
   const email = input.email.trim().toLowerCase();
+  const cleanUsername = input.username?.trim().toLowerCase() || null;
   const durationDays = Math.max(1, Math.min(730, Math.round(input.durationDays)));
   const planId = pickPlanIdForDuration(durationDays, input.planId);
   const now = new Date();
@@ -328,6 +334,7 @@ export async function grantManualParentAccessByOwner(input: {
     const newParentId = `par_${crypto.randomUUID()}`;
     await db.insert(parents).values({
       id: newParentId,
+      username: cleanUsername,
       email,
       createdAt: now,
     });
@@ -337,6 +344,12 @@ export async function grantManualParentAccessByOwner(input: {
       .where(eq(parents.id, newParentId))
       .limit(1);
     parent = inserted;
+  } else if (cleanUsername && !parent.username) {
+    await db
+      .update(parents)
+      .set({ username: cleanUsername })
+      .where(eq(parents.id, parent.id));
+    parent = { ...parent, username: cleanUsername };
   }
 
   // If parent already has an active grant, extend from its endsAt; otherwise start from now
@@ -442,6 +455,7 @@ export async function grantManualParentAccessByOwner(input: {
 
   return {
     parentId: parent.id,
+    username: parent.username ?? null,
     email: parent.email,
     orderId: orderRecordId,
     midtransOrderId,

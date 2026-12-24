@@ -34,6 +34,7 @@ export async function POST(req: Request) {
 
     const body = (await req.json().catch(() => ({}))) as {
       email?: unknown;
+      username?: unknown;
       durationDays?: unknown;
       planId?: unknown;
       note?: unknown;
@@ -42,6 +43,10 @@ export async function POST(req: Request) {
 
     const email =
       typeof body.email === "string" ? body.email.trim().toLowerCase() : "";
+    const username =
+      typeof body.username === "string" && body.username.trim()
+        ? body.username.trim().toLowerCase()
+        : undefined;
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
       return NextResponse.json(
         { error: "Alamat email orang tua wajib valid." },
@@ -66,6 +71,7 @@ export async function POST(req: Request) {
 
     const result = await grantManualParentAccessByOwner({
       email,
+      username,
       durationDays: rawDays,
       planId,
       note,

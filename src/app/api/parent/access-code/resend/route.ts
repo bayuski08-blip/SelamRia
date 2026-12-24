@@ -3,8 +3,9 @@ import { ensureCatalogSeeded } from "@/db/seed-catalog";
 import { rotateAndResendParentAccessCode } from "@/lib/access-grant";
 import { isParentGateUnlocked } from "@/lib/parent-gate";
 
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+function isValidParentIdentifier(raw: string): boolean {
+  const val = raw.trim();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || /^[a-z0-9._-]{2,40}$/i.test(val);
 }
 
 export async function POST(request: Request) {
@@ -24,17 +25,18 @@ export async function POST(request: Request) {
     await ensureCatalogSeeded();
     const body = (await request.json().catch(() => null)) as {
       email?: string;
+      username?: string;
     } | null;
 
-    const email = body?.email?.trim() ?? "";
-    if (!isValidEmail(email)) {
+    const identifier = (body?.email ?? body?.username ?? "").trim();
+    if (!isValidParentIdentifier(identifier)) {
       return NextResponse.json(
-        { error: "Masukkan alamat email orang tua yang valid." },
+        { error: "Masukkan email atau username orang tua yang valid." },
         { status: 400 }
       );
     }
 
-    const result = await rotateAndResendParentAccessCode(email);
+    const result = await rotateAndResendParentAccessCode(identifier);
     if (!result.ok) {
       return NextResponse.json(
         { error: result.error },

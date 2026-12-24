@@ -8,8 +8,9 @@ import {
 import { isParentGateUnlocked } from "@/lib/parent-gate";
 import { attachSessionCookie, resolveSessionKey } from "@/lib/session-cookie";
 
-function isValidEmail(email: string): boolean {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+function isValidParentIdentifier(raw: string): boolean {
+  const val = raw.trim();
+  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(val) || /^[a-z0-9._-]{2,40}$/i.test(val);
 }
 
 export async function GET() {
@@ -49,22 +50,23 @@ export async function POST(request: Request) {
     await ensureCatalogSeeded();
     const body = (await request.json().catch(() => null)) as {
       email?: string;
+      username?: string;
       accessCode?: string;
     } | null;
 
-    const email = body?.email?.trim() ?? "";
+    const identifier = (body?.email ?? body?.username ?? "").trim();
     const accessCode = body?.accessCode?.trim() ?? "";
 
-    if (!isValidEmail(email) || !accessCode) {
+    if (!isValidParentIdentifier(identifier) || !accessCode) {
       return NextResponse.json(
-        { error: "Email orang tua dan kode akses wajib diisi." },
+        { error: "Email atau username orang tua dan kode akses wajib diisi." },
         { status: 400 }
       );
     }
 
     const { sessionKey, isNew } = await resolveSessionKey(true);
     const result = await redeemParentAccessCode({
-      email,
+      email: identifier,
       accessCode,
       sessionKey,
     });

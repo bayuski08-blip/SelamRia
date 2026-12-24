@@ -4,7 +4,7 @@ import {
   ensureSqliteMigrated,
   openConfiguredSqlite,
   resolveSqliteDbPath,
-} from "./bootstrap";
+} from "./bootstrap.mjs";
 import * as schema from "./schema";
 
 export type SelamriaDatabase = BetterSQLite3Database<typeof schema>;

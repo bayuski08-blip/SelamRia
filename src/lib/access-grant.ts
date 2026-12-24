@@ -1,5 +1,5 @@
 import crypto from "node:crypto";
-import { and, desc, eq, isNull } from "drizzle-orm";
+import { and, desc, eq, isNull, or } from "drizzle-orm";
 import { cookies } from "next/headers";
 import { NextResponse } from "next/server";
 import { accessCodes, accessGrants, db, parents, parentSettings } from "@/db";
@@ -234,20 +234,20 @@ export async function redeemParentAccessCode(input: {
       error: string;
     }
 > {
-  const email = input.email.trim().toLowerCase();
+  const identifier = input.email.trim().toLowerCase();
   const normalizedCode = input.accessCode.trim().toUpperCase();
 
   const [parent] = await db
     .select()
     .from(parents)
-    .where(eq(parents.email, email))
+    .where(or(eq(parents.email, identifier), eq(parents.username, identifier)))
     .limit(1);
 
   if (!parent) {
     return {
       ok: false,
       status: 404,
-      error: "Email orang tua tidak ditemukan. Pastikan memakai email yang terdaftar saat pembelian.",
+      error: "Email atau username orang tua tidak ditemukan. Pastikan sesuai dengan data terdaftar.",
     };
   }
 
@@ -348,18 +348,18 @@ export async function rotateAndResendParentAccessCode(rawEmail: string): Promise
       error: string;
     }
 > {
-  const email = rawEmail.trim().toLowerCase();
+  const identifier = rawEmail.trim().toLowerCase();
   const [parent] = await db
     .select()
     .from(parents)
-    .where(eq(parents.email, email))
+    .where(or(eq(parents.email, identifier), eq(parents.username, identifier)))
     .limit(1);
 
   if (!parent) {
     return {
       ok: false,
       status: 404,
-      error: "Email orang tua tidak ditemukan di sistem kami.",
+      error: "Email atau username orang tua tidak ditemukan di sistem kami.",
     };
   }
 

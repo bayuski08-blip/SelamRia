@@ -1,7 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { NextResponse, connection } from "next/server";
-import { resolveMediaUploadsRoot } from "@/db/bootstrap";
+import { resolveMediaUploadsRoot } from "@/db/bootstrap.mjs";
 
 const MIME_BY_EXT: Record<string, string> = {
   ".mp3": "audio/mpeg",

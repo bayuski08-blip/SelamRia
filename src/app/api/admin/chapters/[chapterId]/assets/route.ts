@@ -7,7 +7,7 @@ import { chapters, db, mediaAssets } from "@/db";
 import {
   isPersistentUploadsOutsidePublic,
   resolveMediaUploadsRoot,
-} from "@/db/bootstrap";
+} from "@/db/bootstrap.mjs";
 import { recordAdminAudit, requireAdminRoles } from "@/lib/admin-auth";
 
 const ALLOWED_PARTS = new Set([

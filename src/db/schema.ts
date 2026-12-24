@@ -10,6 +10,7 @@ import {
  */
 export const parents = sqliteTable("parents", {
   id: text("id").primaryKey(),
+  username: text("username").unique(),
   email: text("email").notNull().unique(),
   createdAt: integer("created_at", { mode: "timestamp" })
     .notNull()

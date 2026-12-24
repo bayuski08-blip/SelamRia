@@ -161,6 +161,7 @@ export default function AdminParentAccessClient() {
     const q = searchQuery.trim().toLowerCase();
     if (!q) return true;
     const hay = [
+      item.username ?? "",
       item.email,
       item.activeCodeHint ?? "",
       item.latestOrder?.midtransOrderId ?? "",
@@ -564,9 +565,16 @@ export default function AdminParentAccessClient() {
                     }`}
                   >
                     <div className="flex flex-wrap items-center justify-between gap-2">
-                      <strong className="text-[15px] font-extrabold text-[#0E2F44]">
-                        {item.email}
-                      </strong>
+                      <div className="min-w-0">
+                        <strong className="text-[15px] font-extrabold text-[#0E2F44]">
+                          {item.email}
+                        </strong>
+                        {item.username && (
+                          <span className="ml-2 rounded-full bg-white px-2 py-0.5 font-mono text-[11px] font-bold text-[#0E7C9B]">
+                            @{item.username}
+                          </span>
+                        )}
+                      </div>
                       <span
                         className="rounded-full px-2.5 py-0.5 text-[11px] font-extrabold"
                         style={{ background: badge.bg, color: badge.text }}
@@ -608,6 +616,11 @@ export default function AdminParentAccessClient() {
                           <h3 className="break-all text-[19px] font-extrabold text-[#0E2F44]">
                             {activeParent.email}
                           </h3>
+                          {activeParent.username && (
+                            <p className="font-mono text-[12px] font-bold text-[#4A6B80]">
+                              Username: @{activeParent.username}
+                            </p>
+                          )}
                         </div>
                         <span
                           className="shrink-0 rounded-full px-3 py-1 text-[12px] font-extrabold"

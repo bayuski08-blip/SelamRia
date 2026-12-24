@@ -238,7 +238,7 @@ export const INITIAL_ADMIN_EMAIL_LOGS: AdminMockEmailLog[] = [
 ];
 
 export interface AdminNavItem {
-  id: "beranda" | "materi" | "pesanan" | "email" | "paket" | "akun";
+  id: "beranda" | "materi" | "pesanan" | "akses" | "email" | "paket" | "akun";
   href: string;
   label: string;
   description: string;
@@ -266,6 +266,13 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
     label: "Pesanan & Akses",
     description: "Cari pesanan, kirim kode & pengembalian dana",
     allowedRoles: ["pemilik", "dukungan"],
+  },
+  {
+    id: "akses",
+    href: "/admin/akses",
+    label: "Akses Orang Tua",
+    description: "Kelola akses keluarga, perpanjangan, kode & cabut akses",
+    allowedRoles: ["pemilik"],
   },
   {
     id: "email",

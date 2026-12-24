@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   ADMIN_ROLE_PROFILES,
@@ -132,8 +133,26 @@ export default function AdminDashboardClient() {
               </p>
             </div>
 
-            <div className="rounded-[18px] bg-[#E8FBF4] px-4 py-2.5 text-[13px] font-extrabold text-[#0E4A36]">
-              Prinsip Privasi: 0 Data Pribadi Anak
+            <div className="flex flex-wrap items-center gap-2">
+              {activeRole === "pemilik" && (
+                <>
+                  <Link
+                    href="/admin/akses"
+                    className="inline-flex min-h-[40px] items-center rounded-full bg-[#0E7C9B] px-4 py-2 text-[13px] font-extrabold text-white hover:bg-[#0B6680]"
+                  >
+                    Kelola Akses Orang Tua
+                  </Link>
+                  <Link
+                    href="/admin/akun"
+                    className="inline-flex min-h-[40px] items-center rounded-full border-2 border-[#C6DEEB] bg-[#F2F8FB] px-4 py-2 text-[13px] font-extrabold text-[#0E2F44] hover:border-[#0E7C9B]"
+                  >
+                    Tim Admin
+                  </Link>
+                </>
+              )}
+              <div className="rounded-[18px] bg-[#E8FBF4] px-4 py-2.5 text-[13px] font-extrabold text-[#0E4A36]">
+                Prinsip Privasi: 0 Data Pribadi Anak
+              </div>
             </div>
           </div>
 

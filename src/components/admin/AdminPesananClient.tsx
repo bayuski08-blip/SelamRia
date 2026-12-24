@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState } from "react";
 import {
   ADMIN_ROLE_PROFILES,
@@ -87,7 +88,7 @@ export default function AdminPesananClient() {
           supportNotes: string[];
         }>;
       };
-      if (data.orders && data.orders.length > 0) {
+      if (data.orders) {
         setServerOrders(
           data.orders.map((o) => ({
             orderId: o.orderId,
@@ -143,7 +144,7 @@ export default function AdminPesananClient() {
             }>;
           } | null
         ) => {
-          if (!active || !data?.orders || data.orders.length === 0) return;
+          if (!active || !data?.orders) return;
           setServerOrders(
             data.orders.map((o) => ({
               orderId: o.orderId,
@@ -204,8 +205,18 @@ export default function AdminPesananClient() {
               </p>
             </div>
 
-            <div className="rounded-[16px] bg-[#E4F1F8] px-4 py-2 text-[13px] font-extrabold text-[#0E2F44]">
-              Harga &amp; Materi: Hanya Baca
+            <div className="flex flex-wrap items-center gap-2">
+              {activeRole === "pemilik" && (
+                <Link
+                  href="/admin/akses"
+                  className="inline-flex min-h-[38px] items-center rounded-full bg-[#0E7C9B] px-4 py-1.5 text-[13px] font-extrabold text-white hover:bg-[#0B6680]"
+                >
+                  Kelola Akses Orang Tua →
+                </Link>
+              )}
+              <div className="rounded-[16px] bg-[#E4F1F8] px-4 py-2 text-[13px] font-extrabold text-[#0E2F44]">
+                Harga &amp; Materi: Hanya Baca
+              </div>
             </div>
           </div>
 

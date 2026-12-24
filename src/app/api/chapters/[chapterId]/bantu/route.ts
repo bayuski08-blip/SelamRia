@@ -53,9 +53,9 @@ export async function GET(
       .where(chapterCondition)
       .limit(1);
 
-    if (!chapter) {
+    if (!chapter || chapter.statusTerbit !== "terbit") {
       return NextResponse.json(
-        { error: "Bab untuk jenjang tersebut tidak ditemukan" },
+        { error: "Bab tidak ditemukan atau belum diterbitkan" },
         { status: 404 }
       );
     }

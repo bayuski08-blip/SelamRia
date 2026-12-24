@@ -54,7 +54,10 @@ function normalizeAnimalKind(kind: string | null | undefined): SeaAnimalKind {
  * Resolves a chapter and its dive class from the SQLite database for chapters
  * created dynamically from the Admin Panel (outside the static mock seed).
  */
-export async function resolveDynamicChapterFromDb(chapterId: string): Promise<{
+export async function resolveDynamicChapterFromDb(
+  chapterId: string,
+  options?: { includeDrafts?: boolean }
+): Promise<{
   diveClass: DiveClassPlace;
   chapter: MockChapter;
 } | null> {
@@ -71,6 +74,9 @@ export async function resolveDynamicChapterFromDb(chapterId: string): Promise<{
     .limit(1);
 
   if (!row) return null;
+  if (!options?.includeDrafts && row.statusTerbit !== "terbit") {
+    return null;
+  }
 
   const classId = normalizeClassId(row.levelId);
   const diveClass =

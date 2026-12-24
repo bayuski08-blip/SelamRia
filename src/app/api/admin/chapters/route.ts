@@ -6,6 +6,7 @@ import {
   chapters,
   db,
   intipLessons,
+  jurnalEntries,
   levels,
   questions,
   utakAtikItems,
@@ -331,6 +332,27 @@ export async function POST(req: Request) {
           })
           .run();
       }
+
+      tx.insert(jurnalEntries)
+        .values({
+          id: `jurnal-${chapterId}`,
+          chapterId,
+          stickerTitle: stickerLabel,
+          stickerNote: `Kenang-kenangan lembut dari ${title} bersama ${animalName}.`,
+          stickerVoice: `Selamat! Stiker ${stickerLabel} masuk ke Jurnal Lautmu!`,
+          animalKind,
+          animalName,
+          animalMemory: `${animalName} berterima kasih sudah bermain bersama di ${habitatNote}.`,
+          animalVoice: `Terima kasih teman kecilku! Sampai jumpa lagi bersama ${animalName}!`,
+          animalAudioUrl: null,
+          dumaPraiseTitle: `Hebat di ${title}!`,
+          dumaPraiseText: `Kamu belajar dengan tenang bersama ${animalName}. Duma bangga padamu!`,
+          dumaPraiseVoice: `Hebat sekali! Kamu menyelesaikan bab ${title} bersama ${animalName} dengan ceria!`,
+          praiseAudioUrl: null,
+          accentColor: "#0E7C9B",
+          softBg: "#E3F6FC",
+        })
+        .run();
     });
 
     const readiness = await recomputeSingleChapterReadiness(chapterId);

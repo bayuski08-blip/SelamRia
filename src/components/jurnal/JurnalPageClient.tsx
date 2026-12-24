@@ -44,7 +44,9 @@ export default function JurnalPageClient({
   } = useDiveLocalState();
   const isChapterLocked = chapter.isLockedMock && !familyAccessActive;
   const { isSpeaking } = useSpeechStatus();
-  const entry = getJurnalEntryForChapter(chapter);
+  const defaultEntry = getJurnalEntryForChapter(chapter);
+  const [liveEntry, setLiveEntry] = useState(defaultEntry);
+  const entry = liveEntry;
   const [stickerPopped, setStickerPopped] = useState(false);
   const [stickerReacted, setStickerReacted] = useState(false);
   const [animalPopped, setAnimalPopped] = useState(false);
@@ -55,8 +57,26 @@ export default function JurnalPageClient({
     fetch(`/api/chapters/${encodeURIComponent(chapter.id)}/jurnal`)
       .then((res) => (res.ok ? res.json() : null))
       .then((data) => {
-        if (active && typeof data?.recordedAudioUrl === "string") {
+        if (!active || !data) return;
+        if (typeof data.recordedAudioUrl === "string") {
           setRecordedAudioUrl(data.recordedAudioUrl);
+        }
+        if (data.entry && typeof data.entry.stickerTitle === "string") {
+          setLiveEntry((prev) => ({
+            ...prev,
+            stickerTitle: data.entry.stickerTitle,
+            stickerNote: data.entry.stickerNote || prev.stickerNote,
+            stickerVoice: data.entry.stickerVoice || prev.stickerVoice,
+            animalKind: (data.entry.animalKind || prev.animalKind) as typeof prev.animalKind,
+            animalName: data.entry.animalName || prev.animalName,
+            animalMemory: data.entry.animalMemory || prev.animalMemory,
+            animalVoice: data.entry.animalVoice || prev.animalVoice,
+            dumaPraiseTitle: data.entry.dumaPraiseTitle || prev.dumaPraiseTitle,
+            dumaPraiseText: data.entry.dumaPraiseText || prev.dumaPraiseText,
+            dumaPraiseVoice: data.entry.dumaPraiseVoice || prev.dumaPraiseVoice,
+            accentColor: data.entry.accentColor || prev.accentColor,
+            softBg: data.entry.softBg || prev.softBg,
+          }));
         }
       })
       .catch(() => {});

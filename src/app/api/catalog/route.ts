@@ -1,6 +1,6 @@
 import { NextResponse } from "next/server";
 import { connection } from "next/server";
-import { asc, eq } from "drizzle-orm";
+import { and, asc, eq } from "drizzle-orm";
 import { chapterParts, chapters, db, levels } from "@/db";
 import { ensureCatalogSeeded } from "@/db/seed-catalog";
 import { resolveDeviceFamilyAccess } from "@/lib/access-grant";
@@ -22,9 +22,18 @@ export async function GET(request: Request) {
       ? await db
           .select()
           .from(chapters)
-          .where(eq(chapters.levelId, levelFilter))
+          .where(
+            and(
+              eq(chapters.levelId, levelFilter),
+              eq(chapters.statusTerbit, "terbit")
+            )
+          )
           .orderBy(asc(chapters.sortOrder))
-      : await db.select().from(chapters).orderBy(asc(chapters.sortOrder));
+      : await db
+          .select()
+          .from(chapters)
+          .where(eq(chapters.statusTerbit, "terbit"))
+          .orderBy(asc(chapters.sortOrder));
 
     const partRows = await db
       .select()

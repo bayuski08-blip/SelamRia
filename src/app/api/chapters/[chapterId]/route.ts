@@ -25,9 +25,9 @@ export async function GET(
       .where(eq(chapters.id, chapterId))
       .limit(1);
 
-    if (!chapter) {
+    if (!chapter || chapter.statusTerbit !== "terbit") {
       return NextResponse.json(
-        { error: "Bab tidak ditemukan" },
+        { error: "Bab tidak ditemukan atau belum diterbitkan" },
         { status: 404 }
       );
     }

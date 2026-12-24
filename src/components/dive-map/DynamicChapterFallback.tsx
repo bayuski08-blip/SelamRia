@@ -69,7 +69,9 @@ async function DynamicChapterDbLoader({
   chapterId: string;
   target: ChapterRouteTarget;
 }) {
-  const resolved = await resolveDynamicChapterFromDb(chapterId);
+  const resolved = await resolveDynamicChapterFromDb(chapterId, {
+    includeDrafts: target === "admin-editor",
+  });
   if (!resolved) {
     notFound();
   }

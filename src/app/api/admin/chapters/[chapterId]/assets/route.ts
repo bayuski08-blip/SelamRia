@@ -4,6 +4,10 @@ import path from "node:path";
 import { NextResponse, connection } from "next/server";
 import { desc, eq } from "drizzle-orm";
 import { chapters, db, mediaAssets } from "@/db";
+import {
+  isPersistentUploadsOutsidePublic,
+  resolveMediaUploadsRoot,
+} from "@/db/bootstrap";
 import { recordAdminAudit, requireAdminRoles } from "@/lib/admin-auth";
 
 const ALLOWED_PARTS = new Set([
@@ -125,18 +129,20 @@ export async function POST(
       const ext =
         path.extname(file.name) || (jenis === "audio" ? ".mp3" : ".webp");
       const safeName = `${sanitizeFileSegment(kunci)}-${Date.now().toString(36)}${ext}`;
+      const chapterSeg = sanitizeFileSegment(chapterId);
       const uploadDir = path.join(
-        process.cwd(),
-        "public",
-        "uploads",
+        resolveMediaUploadsRoot(),
         "media",
-        sanitizeFileSegment(chapterId)
+        chapterSeg
       );
       await fs.mkdir(uploadDir, { recursive: true });
       await fs.writeFile(path.join(uploadDir, safeName), buf);
 
       const cdnBase = process.env.MEDIA_CDN_BASE_URL?.trim()?.replace(/\/+$/, "");
-      const relPath = `/uploads/media/${sanitizeFileSegment(chapterId)}/${safeName}`;
+      const urlPrefix = isPersistentUploadsOutsidePublic()
+        ? "/api/uploads"
+        : "/uploads";
+      const relPath = `${urlPrefix}/media/${chapterSeg}/${safeName}`;
       url = cdnBase ? `${cdnBase}${relPath}` : relPath;
     } else {
       const body = (await req.json().catch(() => ({}))) as {

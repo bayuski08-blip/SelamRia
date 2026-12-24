@@ -339,7 +339,11 @@ export async function runCatalogSeed(): Promise<void> {
 
     await db
       .update(adminUsers)
-      .set({ username })
+      .set({
+        username,
+        name: profile.name,
+        email: profile.email,
+      })
       .where(eq(adminUsers.id, profile.id));
   }
 

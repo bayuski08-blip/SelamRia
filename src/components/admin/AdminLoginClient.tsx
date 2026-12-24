@@ -120,7 +120,7 @@ export default function AdminLoginClient() {
               autoComplete="username"
               value={username}
               onChange={(e) => setUsername(e.target.value)}
-              placeholder="bayust / pemilik@selamria.com"
+              placeholder="username"
               className="mt-1.5 min-h-[50px] w-full rounded-[16px] border-2 border-[#C6DEEB] bg-[#F2F8FB] px-4 py-2.5 text-[15px] font-bold text-[#0E2F44] outline-none focus:border-[#0E7C9B] focus:bg-white"
             />
           </label>

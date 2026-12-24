@@ -46,7 +46,8 @@ export async function GET(
       .limit(1);
 
     const isUploadedHumanAudio = Boolean(
-      uploadedIntipAudio?.url?.startsWith("/uploads/")
+      uploadedIntipAudio?.url?.startsWith("/uploads/") ||
+        uploadedIntipAudio?.url?.startsWith("/api/uploads/")
     );
 
     return NextResponse.json({

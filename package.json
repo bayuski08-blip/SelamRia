@@ -5,12 +5,17 @@
   "scripts": {
     "dev": "next dev",
     "build": "next build",
-    "start": "next start",
+    "start": "node scripts/railway-start.mjs",
+    "start:next": "next start",
     "lint": "eslint",
     "db:generate": "drizzle-kit generate",
     "db:push": "drizzle-kit push",
+    "db:migrate": "node scripts/db-migrate.mjs",
     "db:seed": "npx tsx src/db/seed.ts",
     "audio:prepare": "npx tsx src/scripts/prepare-audio-assets.ts"
+  },
+  "engines": {
+    "node": ">=20.0.0"
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",

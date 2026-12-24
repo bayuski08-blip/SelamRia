@@ -12,11 +12,14 @@ export interface AdminUserProfile {
   forbiddenSummary: string;
 }
 
+export const SOLE_OWNER_USERNAME = "bayust";
+export const SOLE_OWNER_EMAIL = "bayu.ski08@gmail.com";
+
 export const ADMIN_ROLE_PROFILES: Record<AdminRoleKey, AdminUserProfile> = {
   pemilik: {
     id: "adm-pemilik-1",
-    name: "Nadia Pratama",
-    email: "pemilik@selamria.com",
+    name: "Bayu",
+    email: SOLE_OWNER_EMAIL,
     role: "pemilik",
     roleLabel: "Pemilik",
     allowedSummary:
@@ -235,7 +238,7 @@ export const INITIAL_ADMIN_EMAIL_LOGS: AdminMockEmailLog[] = [
 ];
 
 export interface AdminNavItem {
-  id: "beranda" | "materi" | "pesanan" | "email" | "paket";
+  id: "beranda" | "materi" | "pesanan" | "email" | "paket" | "akun";
   href: string;
   label: string;
   description: string;
@@ -276,6 +279,13 @@ export const ADMIN_NAV_ITEMS: AdminNavItem[] = [
     href: "/admin/paket",
     label: "Harga & Paket",
     description: "Atur harga paket keluarga (khusus Pemilik)",
+    allowedRoles: ["pemilik"],
+  },
+  {
+    id: "akun",
+    href: "/admin/akun",
+    label: "Tim Admin",
+    description: "Kelola akun Editor Materi, Dukungan & Pemilik tunggal",
     allowedRoles: ["pemilik"],
   },
 ];

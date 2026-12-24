@@ -94,7 +94,8 @@ export async function GET(
       .limit(1);
 
     const isUploadedHumanAudio = Boolean(
-      uploadedBantuAudio?.url?.startsWith("/uploads/")
+      uploadedBantuAudio?.url?.startsWith("/uploads/") ||
+        uploadedBantuAudio?.url?.startsWith("/api/uploads/")
     );
 
     return NextResponse.json({
